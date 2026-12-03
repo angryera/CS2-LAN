@@ -1,0 +1,223 @@
+fileFormatVersion: 2
+guid: 10d475fccad44844399b6cc1905917af
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Maps\de_inferno\parts\de_inferno_part_025.bin
+    assetPath: Assets\Maps\de_inferno\parts\de_inferno_part_025.bin
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\default_ao_tga_559f1ac6_orm_171884568.png
+    assetPath: Assets\Maps\de_inferno\parts\default_ao_tga_559f1ac6_orm_171884568.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\default_normal_tga_7be39f77.png
+    assetPath: Assets\Maps\de_inferno\parts\default_normal_tga_7be39f77.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pictures_09_color_tga_75095508.png
+    assetPath: Assets\Maps\de_inferno\parts\pictures_09_color_tga_75095508.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pictures_09_rough_tga_a8f1a5a.png
+    assetPath: Assets\Maps\de_inferno\parts\pictures_09_rough_tga_a8f1a5a.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\bar_stool_01_color_tga_b8c11fcf.png
+    assetPath: Assets\Maps\de_inferno\parts\bar_stool_01_color_tga_b8c11fcf.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\bar_stool_01_normal_tga_4e08aa7b.png
+    assetPath: Assets\Maps\de_inferno\parts\bar_stool_01_normal_tga_4e08aa7b.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\cress_plant_kit_01_color_psd_eab6293d.png
+    assetPath: Assets\Maps\de_inferno\parts\cress_plant_kit_01_color_psd_eab6293d.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\cress_plant_kit_01_normal_tga_b558cae.png
+    assetPath: Assets\Maps\de_inferno\parts\cress_plant_kit_01_normal_tga_b558cae.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\cress_plant_kit_01_ao_tga_b298212_orm_2788472195.png
+    assetPath: Assets\Maps\de_inferno\parts\cress_plant_kit_01_ao_tga_b298212_orm_2788472195.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\hammerkit_01_color_psd_bff96b46.png
+    assetPath: Assets\Maps\de_inferno\parts\hammerkit_01_color_psd_bff96b46.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\hammerkit_01_normal_tga_dd160f09.png
+    assetPath: Assets\Maps\de_inferno\parts\hammerkit_01_normal_tga_dd160f09.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\inferno_metalgates_01a_color_tga_bf89355f.png
+    assetPath: Assets\Maps\de_inferno\parts\inferno_metalgates_01a_color_tga_bf89355f.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\inferno_metalgates_01a_normal_tga_ddba0c37.png
+    assetPath: Assets\Maps\de_inferno\parts\inferno_metalgates_01a_normal_tga_ddba0c37.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\mailbox_letter_01_color_tga_6ec69d68.png
+    assetPath: Assets\Maps\de_inferno\parts\mailbox_letter_01_color_tga_6ec69d68.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\mailbox_letter_01_normal_tga_cbb878a7.png
+    assetPath: Assets\Maps\de_inferno\parts\mailbox_letter_01_normal_tga_cbb878a7.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\metalbucket_01_color_tga_f0ecb394.png
+    assetPath: Assets\Maps\de_inferno\parts\metalbucket_01_color_tga_f0ecb394.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\metalbucket_01_normal_tga_3c6afae7.png
+    assetPath: Assets\Maps\de_inferno\parts\metalbucket_01_normal_tga_3c6afae7.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pan_1_2_color_tga_3dbe344.png
+    assetPath: Assets\Maps\de_inferno\parts\pan_1_2_color_tga_3dbe344.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pan_1_2_normal_tga_1b668330.png
+    assetPath: Assets\Maps\de_inferno\parts\pan_1_2_normal_tga_1b668330.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pan_1_2_ao_tga_dcfbc527_orm_2468106569.png
+    assetPath: Assets\Maps\de_inferno\parts\pan_1_2_ao_tga_dcfbc527_orm_2468106569.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pan_3_2_color_tga_69110241.png
+    assetPath: Assets\Maps\de_inferno\parts\pan_3_2_color_tga_69110241.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pan_3_2_tga_284a86dd.png
+    assetPath: Assets\Maps\de_inferno\parts\pan_3_2_tga_284a86dd.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pan_3_2_ao_tga_a8fca437_orm_1209171242.png
+    assetPath: Assets\Maps\de_inferno\parts\pan_3_2_ao_tga_a8fca437_orm_1209171242.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\picture_01_frame_color_tga_a5a2d16c.png
+    assetPath: Assets\Maps\de_inferno\parts\picture_01_frame_color_tga_a5a2d16c.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\picture_01_frame_normal_tga_a159ce4c.png
+    assetPath: Assets\Maps\de_inferno\parts\picture_01_frame_normal_tga_a159ce4c.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\planter_kit_05_color_tga_16ace6bb.png
+    assetPath: Assets\Maps\de_inferno\parts\planter_kit_05_color_tga_16ace6bb.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\planter_kit_05_normal_tga_a23f13c2.png
+    assetPath: Assets\Maps\de_inferno\parts\planter_kit_05_normal_tga_a23f13c2.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\plate_kit_01_b_color_tga_e9b9e9a4.png
+    assetPath: Assets\Maps\de_inferno\parts\plate_kit_01_b_color_tga_e9b9e9a4.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\plate_kit_01_b_normal_tga_71d507ee.png
+    assetPath: Assets\Maps\de_inferno\parts\plate_kit_01_b_normal_tga_71d507ee.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\wine_bottle_01_a_color_psd_694eab4c.png
+    assetPath: Assets\Maps\de_inferno\parts\wine_bottle_01_a_color_psd_694eab4c.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\wine_bottle_01_a_normal_tga_b525f1e4.png
+    assetPath: Assets\Maps\de_inferno\parts\wine_bottle_01_a_normal_tga_b525f1e4.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\wine_bottle_01_a_dusty_color_psd_cf228cba.png
+    assetPath: Assets\Maps\de_inferno\parts\wine_bottle_01_a_dusty_color_psd_cf228cba.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\wine_bottle_01_a_dusty_normal_tga_6282b409.png
+    assetPath: Assets\Maps\de_inferno\parts\wine_bottle_01_a_dusty_normal_tga_6282b409.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\inferno_glass_01_normal_tga_b44f5c94.png
+    assetPath: Assets\Maps\de_inferno\parts\inferno_glass_01_normal_tga_b44f5c94.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\watermelon01a_color_tga_f2281138.png
+    assetPath: Assets\Maps\de_inferno\parts\watermelon01a_color_tga_f2281138.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\watermelon01a_normal_tga_dacff64f.png
+    assetPath: Assets\Maps\de_inferno\parts\watermelon01a_normal_tga_dacff64f.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\gardening_tools_01_color_psd_f9c801d4.png
+    assetPath: Assets\Maps\de_inferno\parts\gardening_tools_01_color_psd_f9c801d4.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\gardening_tools_01_normal_tga_35993841.png
+    assetPath: Assets\Maps\de_inferno\parts\gardening_tools_01_normal_tga_35993841.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\ceramic_kit_01_color_tga_9c102f13.png
+    assetPath: Assets\Maps\de_inferno\parts\ceramic_kit_01_color_tga_9c102f13.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\ceramic_kit_01_normal_tga_90ffef8d.png
+    assetPath: Assets\Maps\de_inferno\parts\ceramic_kit_01_normal_tga_90ffef8d.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\ceramic_kit_02_color_tga_6d3a38eb.png
+    assetPath: Assets\Maps\de_inferno\parts\ceramic_kit_02_color_tga_6d3a38eb.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\ceramic_kit_02_normal_tga_f69f1da7.png
+    assetPath: Assets\Maps\de_inferno\parts\ceramic_kit_02_normal_tga_f69f1da7.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\drill_electric_02_color_psd_f0806c3c.png
+    assetPath: Assets\Maps\de_inferno\parts\drill_electric_02_color_psd_f0806c3c.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\drill_electric_02_normal_tga_d4a2a90.png
+    assetPath: Assets\Maps\de_inferno\parts\drill_electric_02_normal_tga_d4a2a90.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\tapemeasure_01_color_psd_4e055f92.png
+    assetPath: Assets\Maps\de_inferno\parts\tapemeasure_01_color_psd_4e055f92.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\tapemeasure_01_normal_tga_8f51e998.png
+    assetPath: Assets\Maps\de_inferno\parts\tapemeasure_01_normal_tga_8f51e998.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\wateringcan_01_color_tga_d3e57b8.png
+    assetPath: Assets\Maps\de_inferno\parts\wateringcan_01_color_tga_d3e57b8.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\wateringcan_01_normal_tga_a66edfe2.png
+    assetPath: Assets\Maps\de_inferno\parts\wateringcan_01_normal_tga_a66edfe2.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\banana01a_color_tga_2866d50c.png
+    assetPath: Assets\Maps\de_inferno\parts\banana01a_color_tga_2866d50c.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\banana01a_normal_tga_1382c140.png
+    assetPath: Assets\Maps\de_inferno\parts\banana01a_normal_tga_1382c140.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\banana01a_vmat_g_tambientocclusion_9782fd5c_orm_236671150.png
+    assetPath: Assets\Maps\de_inferno\parts\banana01a_vmat_g_tambientocclusion_9782fd5c_orm_236671150.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\dish_soap_color_tga_40ce97b4.png
+    assetPath: Assets\Maps\de_inferno\parts\dish_soap_color_tga_40ce97b4.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\default_ao_tga_559f1ac6_orm_4094959476.png
+    assetPath: Assets\Maps\de_inferno\parts\default_ao_tga_559f1ac6_orm_4094959476.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\espresso_maker_01_color_tga_d64b3252.png
+    assetPath: Assets\Maps\de_inferno\parts\espresso_maker_01_color_tga_d64b3252.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\espresso_maker_01_normal_tga_3336ad02.png
+    assetPath: Assets\Maps\de_inferno\parts\espresso_maker_01_normal_tga_3336ad02.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pictures_06_color_tga_659a1b79.png
+    assetPath: Assets\Maps\de_inferno\parts\pictures_06_color_tga_659a1b79.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\pictures_06_rough_tga_99830351.png
+    assetPath: Assets\Maps\de_inferno\parts\pictures_06_rough_tga_99830351.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\break_wooden_door_01_color_psd_b3d938a7.png
+    assetPath: Assets\Maps\de_inferno\parts\break_wooden_door_01_color_psd_b3d938a7.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\break_wooden_door_01_normal_psd_6cc30a5f.png
+    assetPath: Assets\Maps\de_inferno\parts\break_wooden_door_01_normal_psd_6cc30a5f.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\bust_male_02_color_tga_fae5d7b6.png
+    assetPath: Assets\Maps\de_inferno\parts\bust_male_02_color_tga_fae5d7b6.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\bust_male_02_normal_tga_ef1f7a24.png
+    assetPath: Assets\Maps\de_inferno\parts\bust_male_02_normal_tga_ef1f7a24.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\bust_female_02_color_tga_8af3e713.png
+    assetPath: Assets\Maps\de_inferno\parts\bust_female_02_color_tga_8af3e713.png
+  - type: 1
+    originalUri: Assets\Maps\de_inferno\parts\bust_female_02_normal_tga_e416b1e2.png
+    assetPath: Assets\Maps\de_inferno\parts\bust_female_02_normal_tga_e416b1e2.png
+  reportItems:
+  - type: 2
+    code: 41
+    messages: []

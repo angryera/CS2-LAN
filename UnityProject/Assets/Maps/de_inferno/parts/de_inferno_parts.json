@@ -1,0 +1,184 @@
+{
+  "source": "D:\\Work\\CS2\\.local\\map-exports\\de_inferno\\e5f2bbf361d0459391a2c7d934f0de80\\de_inferno.gltf",
+  "sourceBinBytes": 866487628,
+  "maxBinMiB": 50.0,
+  "maxMeshNodes": 300,
+  "maxVertices": 5000000,
+  "parts": [
+    {
+      "gltf": "de_inferno_part_001.gltf",
+      "bin": "de_inferno_part_001.bin",
+      "meshNodes": 300,
+      "vertices": 38479,
+      "binBytes": 2899440
+    },
+    {
+      "gltf": "de_inferno_part_002.gltf",
+      "bin": "de_inferno_part_002.bin",
+      "meshNodes": 300,
+      "vertices": 275930,
+      "binBytes": 25244288
+    },
+    {
+      "gltf": "de_inferno_part_003.gltf",
+      "bin": "de_inferno_part_003.bin",
+      "meshNodes": 300,
+      "vertices": 446659,
+      "binBytes": 46981368
+    },
+    {
+      "gltf": "de_inferno_part_004.gltf",
+      "bin": "de_inferno_part_004.bin",
+      "meshNodes": 300,
+      "vertices": 501332,
+      "binBytes": 51496816
+    },
+    {
+      "gltf": "de_inferno_part_005.gltf",
+      "bin": "de_inferno_part_005.bin",
+      "meshNodes": 254,
+      "vertices": 602186,
+      "binBytes": 46526080
+    },
+    {
+      "gltf": "de_inferno_part_006.gltf",
+      "bin": "de_inferno_part_006.bin",
+      "meshNodes": 300,
+      "vertices": 620479,
+      "binBytes": 46355296
+    },
+    {
+      "gltf": "de_inferno_part_007.gltf",
+      "bin": "de_inferno_part_007.bin",
+      "meshNodes": 279,
+      "vertices": 519278,
+      "binBytes": 52428520
+    },
+    {
+      "gltf": "de_inferno_part_008.gltf",
+      "bin": "de_inferno_part_008.bin",
+      "meshNodes": 249,
+      "vertices": 527941,
+      "binBytes": 52413160
+    },
+    {
+      "gltf": "de_inferno_part_009.gltf",
+      "bin": "de_inferno_part_009.bin",
+      "meshNodes": 300,
+      "vertices": 280006,
+      "binBytes": 28416032
+    },
+    {
+      "gltf": "de_inferno_part_010.gltf",
+      "bin": "de_inferno_part_010.bin",
+      "meshNodes": 300,
+      "vertices": 78468,
+      "binBytes": 8367336
+    },
+    {
+      "gltf": "de_inferno_part_011.gltf",
+      "bin": "de_inferno_part_011.bin",
+      "meshNodes": 300,
+      "vertices": 212859,
+      "binBytes": 20321192
+    },
+    {
+      "gltf": "de_inferno_part_012.gltf",
+      "bin": "de_inferno_part_012.bin",
+      "meshNodes": 300,
+      "vertices": 179411,
+      "binBytes": 17832856
+    },
+    {
+      "gltf": "de_inferno_part_013.gltf",
+      "bin": "de_inferno_part_013.bin",
+      "meshNodes": 201,
+      "vertices": 529114,
+      "binBytes": 52295912
+    },
+    {
+      "gltf": "de_inferno_part_014.gltf",
+      "bin": "de_inferno_part_014.bin",
+      "meshNodes": 300,
+      "vertices": 124846,
+      "binBytes": 12335024
+    },
+    {
+      "gltf": "de_inferno_part_015.gltf",
+      "bin": "de_inferno_part_015.bin",
+      "meshNodes": 300,
+      "vertices": 179410,
+      "binBytes": 18990688
+    },
+    {
+      "gltf": "de_inferno_part_016.gltf",
+      "bin": "de_inferno_part_016.bin",
+      "meshNodes": 300,
+      "vertices": 336690,
+      "binBytes": 24425216
+    },
+    {
+      "gltf": "de_inferno_part_017.gltf",
+      "bin": "de_inferno_part_017.bin",
+      "meshNodes": 300,
+      "vertices": 499071,
+      "binBytes": 47316096
+    },
+    {
+      "gltf": "de_inferno_part_018.gltf",
+      "bin": "de_inferno_part_018.bin",
+      "meshNodes": 300,
+      "vertices": 373677,
+      "binBytes": 32716008
+    },
+    {
+      "gltf": "de_inferno_part_019.gltf",
+      "bin": "de_inferno_part_019.bin",
+      "meshNodes": 300,
+      "vertices": 176041,
+      "binBytes": 16268432
+    },
+    {
+      "gltf": "de_inferno_part_020.gltf",
+      "bin": "de_inferno_part_020.bin",
+      "meshNodes": 292,
+      "vertices": 559430,
+      "binBytes": 48937680
+    },
+    {
+      "gltf": "de_inferno_part_021.gltf",
+      "bin": "de_inferno_part_021.bin",
+      "meshNodes": 300,
+      "vertices": 547774,
+      "binBytes": 50516328
+    },
+    {
+      "gltf": "de_inferno_part_022.gltf",
+      "bin": "de_inferno_part_022.bin",
+      "meshNodes": 300,
+      "vertices": 463864,
+      "binBytes": 43158488
+    },
+    {
+      "gltf": "de_inferno_part_023.gltf",
+      "bin": "de_inferno_part_023.bin",
+      "meshNodes": 300,
+      "vertices": 386544,
+      "binBytes": 33624040
+    },
+    {
+      "gltf": "de_inferno_part_024.gltf",
+      "bin": "de_inferno_part_024.bin",
+      "meshNodes": 300,
+      "vertices": 88947,
+      "binBytes": 1613516
+    },
+    {
+      "gltf": "de_inferno_part_025.gltf",
+      "bin": "de_inferno_part_025.bin",
+      "meshNodes": 145,
+      "vertices": 56040,
+      "binBytes": 1526792
+    }
+  ]
+}
