@@ -1,4 +1,4 @@
-# CS2 kill-flag HUD assets
+# CS2 LAN kill-flag HUD assets
 
 The Unity-ready art in `UnityProject/Assets/Resources/Hud/KillFlags/` is
 exported from the locally installed CS2 archive

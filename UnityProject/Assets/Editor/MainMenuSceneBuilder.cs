@@ -222,11 +222,11 @@ public static class MainMenuSceneBuilder
 
         Box(root, "Gold marker", Gold, -864, 345, 3, 110);
         Label(root, "Mode", "COUNTER-STRIKE 2", 17, bold, Gold, -600, 432, 480, 32);
-        Label(root, "Title", "CS2", 106, bold, White, -600, 345, 480, 130);
+        Label(root, "Title", "CS2 LAN", 106, bold, White, -600, 345, 480, 130);
         Label(root, "Subtitle", "LOCAL PLAY  /  LAN", 22, regular, White, -600, 264, 480, 42);
         Label(root, "Menu guidance", "Play with bots or start a match\non your local network.", 22, regular, Muted,
             -600, -315, 480, 80);
-        Label(root, "Footer", "CS2", 15, regular, Muted, -600, -486, 480, 30);
+        Label(root, "Footer", "CS2 LAN", 15, regular, Muted, -600, -486, 480, 30);
         Text version = Label(root, "Build version", "BUILD " + Application.version + "  /  LOCAL & LAN", 15,
             regular, Muted, 385, -486, 900, 30);
         version.alignment = TextAnchor.MiddleRight;

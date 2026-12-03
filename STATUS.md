@@ -1,4 +1,4 @@
-# Project status
+# CS2 LAN status
 
 Updated 2026-12-03. This page summarizes the implementation and checks documented in this repository; it is not a new gameplay test.
 

@@ -1,6 +1,6 @@
-# CS2 Unity viewer
+# CS2 LAN
 
-A first-person Unity viewer for Counter-Strike 2's Dust2, Inferno, and Nuke maps, plus a small `$2000$` arena. It includes offline matches with bots and an early LAN elimination mode.
+CS2 LAN is a first-person Unity project with Counter-Strike 2's Dust2, Inferno, and Nuke maps, plus a small `$2000$` arena. It includes offline matches with bots and an early LAN elimination mode.
 
 ## Open the project
 

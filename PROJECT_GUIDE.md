@@ -1,4 +1,4 @@
-# CS2 project guide
+# CS2 LAN project guide
 
 A local first-person viewer for the official Counter-Strike 2 Dust2, Inferno, and Nuke maps, plus a compact `$2000$` test arena. The Unity project imports the official maps' render geometry, props, materials, textures, and sky panoramas from CS2 game files. The `$2000$` scene recreates the classic four-block layout with cube geometry and Dust2 textures, without importing Dust2 model geometry into the arena. Simple colliders keep it inexpensive to simulate. Player movement and grenade trajectories use the values in the [Memorin mechanics reference](https://memorin.app/mechanics).
 
@@ -45,13 +45,9 @@ to prevent the backup from including itself. To restore, extract the ZIP and
 open its `CS2\UnityProject` folder in Unity Hub. Unity recreates its cache and
 downloads packages on the first open.
 
-## Run the viewer
+## Run CS2 LAN
 
 If you have a local player build, launch `Build/CS2.exe`. It opens the main menu before loading a gameplay map. Keep the adjacent `CS2_Data`, `MonoBleedingEdge`, `UnityPlayer.dll`, and other runtime files in the `Build` folder. You can also open `UnityProject` in Unity 2021.3.45f2, open `Assets/Scenes/MainMenu.unity`, and press Play. Opening a map scene directly in the editor still starts that map.
-
-The project was renamed from **CS2 Map Viewer** to **CS2**. Existing Windows
-player and editor settings on this development machine were preserved by
-copying their PlayerPrefs registry keys; the original keys remain intact.
 
 ### Main menu
 

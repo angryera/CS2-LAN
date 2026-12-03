@@ -269,7 +269,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: CS2
+  m_Text: CS2 LAN
 --- !u!222 &505444394
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: CS2
+  m_Text: CS2 LAN
 --- !u!222 &604629914
 CanvasRenderer:
   m_ObjectHideFlags: 0

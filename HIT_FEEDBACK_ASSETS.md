@@ -1,4 +1,4 @@
-# CS2 hit-feedback asset mapping
+# CS2 LAN hit-feedback asset mapping
 
 The source for this export is the locally available `D:\Work\CS2\.local\dust2-complete\game\csgo\pak01_dir.vpk`. The `depots/2347770/26445667` VPK files in this workspace are zero-filled placeholders and cannot supply resource bytes. `Tools/Export-CS2HitFeedback.py` reads the usable archive with Source2Viewer, follows compiled particle/material texture references, and records each output and SHA-256 in `UnityProject/Assets/CS2Source/HitFeedback/source-manifest.json`. Decompiled VPCF, VMAT, VTEX, VSND event, SVG, Panorama VXML/VCSS/VTS, and model PHYS text is kept under `Assets/CS2Source/HitFeedback`; Unity-ready PNG and WAV files are under `Assets/Resources/HitFeedback`.
 

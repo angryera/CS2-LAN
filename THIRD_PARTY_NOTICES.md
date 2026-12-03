@@ -1,4 +1,4 @@
-# Asset and license notices
+# CS2 LAN asset and license notices
 
 The root [MIT license](LICENSE) covers original project code and documentation only. Files imported from other sources retain their own rights and terms. Inclusion in this repository does not grant permission to reuse or redistribute those files.
 

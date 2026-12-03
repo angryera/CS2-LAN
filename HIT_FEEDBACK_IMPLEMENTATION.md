@@ -1,4 +1,4 @@
-# CS2 hit feedback in the Unity viewer
+# CS2 LAN hit feedback
 
 ## Run and rebuild
 
@@ -38,7 +38,7 @@ On authoritative local death, `Cs2VictimOverlays` shows the official death-panel
 
 The offline match supplies confirmed impacts only. `Cs2HitFeedback` also exposes `PresentPredicted`, `PresentConfirmed`, `RejectPrediction`, and `RejectUnconfirmedShot` for a future transport. Predictions affect presentation only. Keys include shot, pellet, impact, and victim identifiers; a confirmed event reuses matching effects, rejects a wrong victim, point, classification, or lethal claim, and ignores a duplicate confirmation. `RejectUnconfirmedShot` clears predictions when a complete authoritative shot reports no corresponding impact. A predicted bot kill can show a reversible ragdoll clone without awarding health, money, score, or kills. Round reset clears pending predictions, voice playback, bursts, and decals.
 
-The inspector switches default to body effects **off**, head effects **off**, and kill ragdolls **on**, matching [Valve's November 2024 prediction defaults](https://steamcommunity.com/games/CSGO/announcements/detail/4458095069430284353). The viewer has no network or server transport, so these switches only affect explicit calls to the prediction API. Enable `Debug Hit Feedback` on `Cs2HitFeedback` to log shot/pellet/impact IDs, classification, penetration and smoke flags, prediction state, the original VPCF path, and sound event; audio debugging also logs the selected original VSND path. `Cs2LocalMatch`'s existing `Debug Shot Rays` draws resolved hit and penetration geometry.
+The inspector switches default to body effects **off**, head effects **off**, and kill ragdolls **on**, matching [Valve's November 2024 prediction defaults](https://steamcommunity.com/games/CSGO/announcements/detail/4458095069430284353). These switches only affect explicit calls to the prediction API. Enable `Debug Hit Feedback` on `Cs2HitFeedback` to log shot/pellet/impact IDs, classification, penetration and smoke flags, prediction state, the original VPCF path, and sound event; audio debugging also logs the selected original VSND path. `Cs2LocalMatch`'s existing `Debug Shot Rays` draws resolved hit and penetration geometry.
 
 ## Verification
 
