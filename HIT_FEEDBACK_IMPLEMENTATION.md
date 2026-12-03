@@ -2,7 +2,7 @@
 
 ## Run and rebuild
 
-Open `UnityProject` in Unity 2021.3.45f2 and play a map scene, or launch the rebuilt `Build/CS2MapViewer.exe` with its adjacent `CS2MapViewer_Data` directory. `Cs2LocalMatch` adds `Cs2HitFeedback`, `Cs2VictimOverlays`, and `Cs2LocalDeathView` when needed; the shipped `Assets/Resources/HitFeedback` files require no scene assignment. The Windows player build containing the bot body blood and helmet blood flash completed on 2026-11-18; its log is `UnityProject/Logs/blood-bot-final-build.log`.
+Open `UnityProject` in Unity 2021.3.45f2 and play a map scene, or launch a locally built `Build/CS2.exe` with its adjacent `CS2_Data` directory. `Cs2LocalMatch` adds `Cs2HitFeedback`, `Cs2VictimOverlays`, and `Cs2LocalDeathView` when needed; the shipped `Assets/Resources/HitFeedback` files require no scene assignment. The Windows player build containing the bot body blood and helmet blood flash completed on 2026-11-18; its log is `UnityProject/Logs/blood-bot-final-build.log`.
 
 The imported resources and their exact CS2 paths, dependencies, import status, and remaining archive gaps are recorded in [HIT_FEEDBACK_ASSETS.md](HIT_FEEDBACK_ASSETS.md). To regenerate them from the local official archive, run:
 
