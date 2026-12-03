@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "actionCount": 8,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "reload_silent",
+    "silencer_attach",
+    "silencer_detach"
+  ]
+}

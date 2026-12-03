@@ -1,0 +1,40 @@
+fileFormatVersion: 2
+guid: b853246d9450dcb4592e3436360ac50f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\incgrenade\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\incgrenade\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\incgrenade\weapon\incendiary_grenade_color_tga_1a0321a7.png
+    assetPath: Assets\Resources\Viewmodels\incgrenade\weapon\incendiary_grenade_color_tga_1a0321a7.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\incgrenade\weapon\incendiary_grenade_normal_tga_ed9c9b24.png
+    assetPath: Assets\Resources\Viewmodels\incgrenade\weapon\incendiary_grenade_normal_tga_ed9c9b24.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\incgrenade\weapon\incendiary_grenade_ao_tga_e55fed76_orm_2690231344.png
+    assetPath: Assets\Resources\Viewmodels\incgrenade\weapon\incendiary_grenade_ao_tga_e55fed76_orm_2690231344.png
+  reportItems: []

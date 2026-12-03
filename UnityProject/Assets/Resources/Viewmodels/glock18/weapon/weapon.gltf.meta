@@ -1,0 +1,40 @@
+fileFormatVersion: 2
+guid: 4fd0a31c62db949468267dc198c7ae22
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\glock18\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\glock18\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\glock18\weapon\glock_default_color_psd_6b5512bd.png
+    assetPath: Assets\Resources\Viewmodels\glock18\weapon\glock_default_color_psd_6b5512bd.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\glock18\weapon\glock_default_normal_png_377c3eb8.png
+    assetPath: Assets\Resources\Viewmodels\glock18\weapon\glock_default_normal_png_377c3eb8.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\glock18\weapon\glock_ao_png_6634e9ae_orm_172286324.png
+    assetPath: Assets\Resources\Viewmodels\glock18\weapon\glock_ao_png_6634e9ae_orm_172286324.png
+  reportItems: []
