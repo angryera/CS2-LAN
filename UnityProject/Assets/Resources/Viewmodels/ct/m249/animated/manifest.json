@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "actionCount": 10,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "bullet_hide",
+    "idle_from_activity",
+    "reload_silent",
+    "bullet_hide_m249_non_additive",
+    "idle_from_activity_m249_non_additive"
+  ]
+}

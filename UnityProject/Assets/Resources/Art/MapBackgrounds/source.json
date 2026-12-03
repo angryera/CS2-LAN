@@ -1,0 +1,41 @@
+{
+  "purpose": "Scenic 16:9 images for map selection and map loading",
+  "images": [
+    {
+      "scene": "fy_2000",
+      "file": "fy_2000.png",
+      "size": "1280x720",
+      "sha256": "daeac5a1253ac8a5b909445fca6c4ee9fbeb6588e2ab82fa92f49a1ef7c50c09",
+      "source": ".local/fy_2000-preview-east.png",
+      "provenance": "Clean Unity editor capture of this project's custom $2000$ arena, built with official CS2 textures."
+    },
+    {
+      "scene": "de_dust2",
+      "file": "de_dust2.png",
+      "size": "1920x1080",
+      "sha256": "f6bc7213dc996968db5da50f837acd6be677d17d2fb1ef1658870fa2808bd700",
+      "source": "panorama/images/map_icons/screenshots/1080p/de_dust2_png.vtex_c",
+      "archive": "pak01_262.vpk",
+      "provenance": "Unmodified Valve Counter-Strike 2 Panorama image decoded from local game data."
+    },
+    {
+      "scene": "de_inferno",
+      "file": "de_inferno.png",
+      "size": "1920x1080",
+      "sha256": "bfdcb81c0babe9238acc625e03a8bc7ba4c5f2e9e3d485278ca3662089f4723e",
+      "source": "panorama/images/map_icons/screenshots/1080p/de_inferno_png.vtex_c",
+      "archive": "pak01_496.vpk",
+      "provenance": "Unmodified Valve Counter-Strike 2 Panorama image decoded from local game data."
+    },
+    {
+      "scene": "de_nuke",
+      "file": "de_nuke.png",
+      "size": "1920x1080",
+      "sha256": "910218225f38c8adc7fd0acd399095e4798ea2fa68591788b4920744011852e5",
+      "source": "panorama/images/map_icons/screenshots/1080p/de_nuke_png.vtex_c",
+      "archive": "pak01_356.vpk",
+      "provenance": "Unmodified Valve Counter-Strike 2 Panorama image decoded from local game data."
+    }
+  ],
+  "rights_note": "Official Valve game imagery and textures remain Valve property. This provenance record does not grant a license."
+}

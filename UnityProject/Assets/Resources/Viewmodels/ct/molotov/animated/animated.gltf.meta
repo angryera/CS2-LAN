@@ -1,0 +1,118 @@
+fileFormatVersion: 2
+guid: e0c2e6b9e5c980c418d523918ba09ab6
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_0.bin
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_idle_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_idle_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_draw_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_draw_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_throw_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_throw_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_pullpin_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_pullpin_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_inspect_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_inspect_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_inspect_02_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_inspect_02_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_throw_underhand_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_throw_underhand_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_throwcharge_high_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_throwcharge_high_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_throwcharge_low_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_throwcharge_low_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\clip_throwcharge_mid_0.bin
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\clip_throwcharge_mid_0.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_0.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_1.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_2.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_2.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_3.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_3.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_4.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_4.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_5.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_5.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_6.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_6.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_7.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_7.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_8.png
+    assetPath: Assets\Resources\Viewmodels\ct\shared\arms\arms_image_8.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_0.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_1.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_2.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_2.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_3.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_3.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_4.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_4.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_5.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_5.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_6.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_6.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_7.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_7.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\molotov\animated\weapon_image_8.png
+    assetPath: Assets\Resources\Viewmodels\molotov\animated\weapon_image_8.png
+  reportItems: []

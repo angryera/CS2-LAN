@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "actionCount": 10,
+  "actionNames": [
+    "idle",
+    "draw",
+    "throw",
+    "pullpin",
+    "inspect",
+    "inspect_02",
+    "throw_underhand",
+    "throwcharge_high",
+    "throwcharge_low",
+    "throwcharge_mid"
+  ]
+}

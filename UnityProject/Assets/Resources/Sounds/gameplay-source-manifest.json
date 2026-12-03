@@ -1,0 +1,815 @@
+{
+  "archive": ".local/dust2-complete/game/csgo/pak01_dir.vpk",
+  "files": [
+    {
+      "source": "sounds/physics/weapons/weapon_hegrenade_impact_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/decoy_bounce.wav",
+      "sha256": "e0a47ba6e57de17adc7ea5475e3e284f52038c43707e063d9315b75f2ebe74af"
+    },
+    {
+      "source": "sounds/weapons/decoy/decoy_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/decoy_draw.wav",
+      "sha256": "d4dee7723b6b79a66528784d1bc6d251c29b99603662611fb8f82496e8ce3107"
+    },
+    {
+      "source": "sounds/weapons/decoy/pinpull.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/decoy_pin.wav",
+      "sha256": "df7823339b8d6ba2bb98bb9ef2c2c3c08ce02013899a5dee0eea238c7505b32a"
+    },
+    {
+      "source": "sounds/weapons/decoy/grenade_throw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/decoy_throw.wav",
+      "sha256": "f69bafba011129edf6cf822c7e1bb26448e8952671e18f31f498bf3563fe519e"
+    },
+    {
+      "source": "sounds/weapons/flashbang/grenade_hit1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/flash_bounce.wav",
+      "sha256": "73ef3c2d10885a54d1c11ec5da16225614275413500094d468d42f3a9aa536f0"
+    },
+    {
+      "source": "sounds/weapons/flashbang/flashbang_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/flash_draw.wav",
+      "sha256": "66ea68f782601cf6979fb37f465b79f7d91dab9aa809d51f3fb12157d5f7bf60"
+    },
+    {
+      "source": "sounds/weapons/flashbang/flashbang_explode1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/flash_explode.wav",
+      "sha256": "a94dfe03e67a18884dcf68e402e91ff68487b98dacff35399f5eccceeee9940b"
+    },
+    {
+      "source": "sounds/weapons/flashbang/pinpull.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/flash_pin.wav",
+      "sha256": "df7823339b8d6ba2bb98bb9ef2c2c3c08ce02013899a5dee0eea238c7505b32a"
+    },
+    {
+      "source": "sounds/weapons/flashbang/explosion_ring.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/flash_ring.wav",
+      "sha256": "6a1bf982667b3a413f6c1088324d8bc5af9e695ae3dd08b587d98c9d3e6d0057"
+    },
+    {
+      "source": "sounds/weapons/flashbang/grenade_throw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/flash_throw.wav",
+      "sha256": "f69bafba011129edf6cf822c7e1bb26448e8952671e18f31f498bf3563fe519e"
+    },
+    {
+      "source": "sounds/weapons/hegrenade/he_bounce-1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/he_bounce.wav",
+      "sha256": "967974eacd15c529915c35e5756f79503589e39bf013252e17c6126356496bca"
+    },
+    {
+      "source": "sounds/weapons/hegrenade/he_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/he_draw.wav",
+      "sha256": "d4dee7723b6b79a66528784d1bc6d251c29b99603662611fb8f82496e8ce3107"
+    },
+    {
+      "source": "sounds/weapons/hegrenade/hegrenade_detonate_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/he_explode.wav",
+      "sha256": "774840d68641471d8fe21dfd37f49797689e0b96e067393f0c18d027bdb7c8b0"
+    },
+    {
+      "source": "sounds/weapons/hegrenade/pinpull.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/he_pin.wav",
+      "sha256": "df7823339b8d6ba2bb98bb9ef2c2c3c08ce02013899a5dee0eea238c7505b32a"
+    },
+    {
+      "source": "sounds/weapons/hegrenade/grenade_throw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/he_throw.wav",
+      "sha256": "f69bafba011129edf6cf822c7e1bb26448e8952671e18f31f498bf3563fe519e"
+    },
+    {
+      "source": "sounds/weapons/incgrenade/inc_bounce.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/incendiary_bounce.wav",
+      "sha256": "25cc3fc38eb008ea46fb8cf936b706925b491ffe77953a49c457b5de568dfd63"
+    },
+    {
+      "source": "sounds/weapons/incgrenade/inc_grenade_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/incendiary_draw.wav",
+      "sha256": "8ca8f4c8708cae39db4975b5a532d5bc31e7db8b4a1e7962cdb6f17445686e97"
+    },
+    {
+      "source": "sounds/weapons/incgrenade/inc_grenade_detonate_1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/incendiary_explode.wav",
+      "sha256": "057ed2948b8fd6f13341cb7e37eb90cc484f3794fc1b5bf9e1830ce63d2ae90b"
+    },
+    {
+      "source": "sounds/weapons/incgrenade/pinpull.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/incendiary_pin.wav",
+      "sha256": "df7823339b8d6ba2bb98bb9ef2c2c3c08ce02013899a5dee0eea238c7505b32a"
+    },
+    {
+      "source": "sounds/weapons/incgrenade/inc_grenade_throw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/incendiary_throw.wav",
+      "sha256": "f69bafba011129edf6cf822c7e1bb26448e8952671e18f31f498bf3563fe519e"
+    },
+    {
+      "source": "sounds/physics/weapons/weapon_molotov_impact_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/molotov_bounce.wav",
+      "sha256": "a80b5e91b3cc7721b3ba17557ccb27df25909d102d529ff74a1f05478ae39a0e"
+    },
+    {
+      "source": "sounds/weapons/molotov/molotov_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/molotov_draw.wav",
+      "sha256": "8ca8f4c8708cae39db4975b5a532d5bc31e7db8b4a1e7962cdb6f17445686e97"
+    },
+    {
+      "source": "sounds/weapons/molotov/molotov_detonate_1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/molotov_explode.wav",
+      "sha256": "d43968fce809b9ef3f81a6d2379723b0b0e4d53811eec9c81a7ced522fbc0710"
+    },
+    {
+      "source": "sounds/weapons/molotov/molotov_throw_fire_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/molotov_pin.mp3",
+      "sha256": "c0d6d22e2fe3ac9f62cf5e24f98be4b71311028baee7144319df203e1efbea78"
+    },
+    {
+      "source": "sounds/weapons/molotov/molotov_throw_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/molotov_throw.mp3",
+      "sha256": "af05c6c194e2c7fbdf122df3e0594c5317dd4f08b29692e77a648c99a88188fd"
+    },
+    {
+      "source": "sounds/weapons/smokegrenade/grenade_hit1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/smoke_bounce.wav",
+      "sha256": "73ef3c2d10885a54d1c11ec5da16225614275413500094d468d42f3a9aa536f0"
+    },
+    {
+      "source": "sounds/weapons/smokegrenade/smokegrenade_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/smoke_draw.wav",
+      "sha256": "8673cb34b11cb65aa683bf5030dcba93ce2f8a856fa0efc21130b37815c53ddf"
+    },
+    {
+      "source": "sounds/weapons/smokegrenade/smoke_emit.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/smoke_emit.wav",
+      "sha256": "36adf17c9a9aec93bb01d8f20127b8b94c749f07689076ddd840a27b3e5faacc"
+    },
+    {
+      "source": "sounds/weapons/smokegrenade/sg_explode_distant.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/smoke_explode.wav",
+      "sha256": "6b65aed889ec0f389f8a330a23978ceeb6e336939bd7d1bee311a8625e193a3a"
+    },
+    {
+      "source": "sounds/weapons/smokegrenade/pinpull.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/smoke_pin.wav",
+      "sha256": "df7823339b8d6ba2bb98bb9ef2c2c3c08ce02013899a5dee0eea238c7505b32a"
+    },
+    {
+      "source": "sounds/weapons/smokegrenade/grenade_throw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Grenades/smoke_throw.wav",
+      "sha256": "f69bafba011129edf6cf822c7e1bb26448e8952671e18f31f498bf3563fe519e"
+    },
+    {
+      "source": "sounds/player/footsteps/concrete_ct_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/concrete_step.wav",
+      "sha256": "7306790ee20b0ac39e2d4a7260aa207e470de4187abce856436951662969faa7"
+    },
+    {
+      "source": "sounds/player/footsteps/concrete_ct_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/concrete_step_2.wav",
+      "sha256": "f7c8fdccf73bf771700a4ffad00aafb380449c3a404afa6b047bd6783734c2a8"
+    },
+    {
+      "source": "sounds/player/footsteps/concrete_ct_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/concrete_step_3.wav",
+      "sha256": "ef6ed9433403938a9f8a4870625b7983f41a9637205607ceb3b56798103c00ad"
+    },
+    {
+      "source": "sounds/player/footsteps/land_dirt_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/dirt_land.wav",
+      "sha256": "a0b5b0f49dac5ddc5269c25536845543b646ffd9f90dd8408af8dee8bf1e89fe"
+    },
+    {
+      "source": "sounds/player/footsteps/dirt_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/dirt_step.wav",
+      "sha256": "4304079e3ec078eda369fb9038c0c5ac09ae51028fbe10bfa392d70a7238cd77"
+    },
+    {
+      "source": "sounds/player/footsteps/dirt_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/dirt_step_2.wav",
+      "sha256": "1aee36573b5b92ff26d94b68cd939ffae7401186cc8bdbddcf7cc9d7d701d4d3"
+    },
+    {
+      "source": "sounds/player/footsteps/dirt_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/dirt_step_3.wav",
+      "sha256": "48dac21e8692d03df9c506d3ade47416650139363b282f39089d54d00a7417d9"
+    },
+    {
+      "source": "sounds/player/footsteps/grass_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/grass_step.wav",
+      "sha256": "70a21df8d8105e201410f206a0ef16b747ced2cb6d6c87a30623f3f3439e168d"
+    },
+    {
+      "source": "sounds/player/footsteps/grass_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/grass_step_2.wav",
+      "sha256": "72c6eafa2fdae907ed9859322ad700ca521620195187f508b736d6571e526109"
+    },
+    {
+      "source": "sounds/player/footsteps/grass_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/grass_step_3.wav",
+      "sha256": "a34050ce3f0e4fc9721d9b11bcf2002fcbfabf2760f7ad0643e14ef4637f9e61"
+    },
+    {
+      "source": "sounds/player/footsteps/gravel_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/gravel_step.wav",
+      "sha256": "004df9e410367f0d830ee03ff38ebcf8f1101ce9b3c6e8cf4514715e97692a85"
+    },
+    {
+      "source": "sounds/player/footsteps/gravel_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/gravel_step_2.wav",
+      "sha256": "285594850938a9b66788dad91aad1228b4cf0f257da67ef662426edcfdaca43a"
+    },
+    {
+      "source": "sounds/player/footsteps/gravel_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/gravel_step_3.wav",
+      "sha256": "dfad862a8aa51c83825c1d2d520b4522627835eda0d678a9767e0be226c9553b"
+    },
+    {
+      "source": "sounds/player/footsteps/jump_launch_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/jump.wav",
+      "sha256": "218e991b718088fc4b85da79442deff7e363ed771e5438bfc1b4ca342e3d3301"
+    },
+    {
+      "source": "sounds/player/footsteps/land_concrete_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/land.wav",
+      "sha256": "cd9b5ba7b62eccde0a9f09a1fb4fc1f6a8f510dd786dae8d8247a503a677bec1"
+    },
+    {
+      "source": "sounds/player/footsteps/land_metal_solid_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/metal_land.wav",
+      "sha256": "f3e28107222648e39c34b7c430bc89b202f0789bfb05e761b708068cfa05e8a3"
+    },
+    {
+      "source": "sounds/player/footsteps/metal_solid_35.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/metal_step.wav",
+      "sha256": "30938e3ff92be8f3890ab95068ec3f9bdf4ce0c1fb283e973e9a98c03e655d58"
+    },
+    {
+      "source": "sounds/player/footsteps/metal_solid_36.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/metal_step_2.wav",
+      "sha256": "146bcc4374ed10209bf5b023f2aa8108aceedaf70a6f15d7d9fe4aa4b5765b80"
+    },
+    {
+      "source": "sounds/player/footsteps/metal_solid_37.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/metal_step_3.wav",
+      "sha256": "32ab16e9668fa0a292408b785b38d4b0d8bd2107af4e5f5468cf047cca68a3d8"
+    },
+    {
+      "source": "sounds/player/footsteps/land_sand_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/sand_land.wav",
+      "sha256": "b5e3bf38cc054f24ff93a10f6bec6635bd297f5a4a923d3357958e5d672cc802"
+    },
+    {
+      "source": "sounds/player/footsteps/sand_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/sand_step.wav",
+      "sha256": "3f44c2da937fb5d74d8cbaec225dbf5aa9fe8045e14dba2e9a33b4bd0f4bd786"
+    },
+    {
+      "source": "sounds/player/footsteps/sand_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/sand_step_2.wav",
+      "sha256": "928738ede58835f6d44f7df54f727e9df40242566ce1693bdebaecc2b16d0c97"
+    },
+    {
+      "source": "sounds/player/footsteps/sand_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/sand_step_3.wav",
+      "sha256": "beb0944db13e95d6c4e1ade24564d2882561ae1ad2fd322113494a16448aa24d"
+    },
+    {
+      "source": "sounds/player/footsteps/tile_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/tile_step.wav",
+      "sha256": "62347ffd3b03334a6ba5302cf67c971cba0e5e76bc785d699a17081bcfa21214"
+    },
+    {
+      "source": "sounds/player/footsteps/tile_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/tile_step_2.wav",
+      "sha256": "984a4cfb23bfd391c601addf8ff4330f9de6b6ad476f56cb25b372040238783e"
+    },
+    {
+      "source": "sounds/player/footsteps/tile_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/tile_step_3.wav",
+      "sha256": "6fe54d90747f3b1e564cd20bee3a50d34e2d8c4620f14eb9be08536873d714d1"
+    },
+    {
+      "source": "sounds/player/footsteps/water_wade_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/water_step.wav",
+      "sha256": "c7d1d5c4db580395ce4ac4f0aad99856ca07cc75011f3d3d9ac16ede07827012"
+    },
+    {
+      "source": "sounds/player/footsteps/water_wade_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/water_step_2.wav",
+      "sha256": "ec0dab090677854d1e0d14b95e5ffa63f2aa20b48d9790c36199297e7500fa94"
+    },
+    {
+      "source": "sounds/player/footsteps/water_wade_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/water_step_3.wav",
+      "sha256": "1ed60bbb2be18df0c616a8f73aeb4f7628747c7acbbe2db96603ad5bcb1a1daf"
+    },
+    {
+      "source": "sounds/player/footsteps/wood_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/wood_step.wav",
+      "sha256": "4cbcfaff372f81580ff66db58463dfb1fc5d943600984bf9988162e8b4738233"
+    },
+    {
+      "source": "sounds/player/footsteps/wood_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/wood_step_2.wav",
+      "sha256": "ade737f80d306f2a7ca88d8e4f429c6af0466298a7e620274b51920da7d2ebeb"
+    },
+    {
+      "source": "sounds/player/footsteps/wood_03.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Movement/wood_step_3.wav",
+      "sha256": "15e518e6104b5b11a3332930f77d51b4ddc4f2ec3040868dadae8d1357e2387d"
+    },
+    {
+      "source": "sounds/music/valve_cs2_01/startround_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Rounds/buy_start.mp3",
+      "sha256": "5fa2f41473679065eb974de36d2ff99ee0ff541b11fd6e0fab5d3f3fe727550c"
+    },
+    {
+      "source": "sounds/music/valve_cs2_01/startaction_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Rounds/live_start.mp3",
+      "sha256": "5ce0b1139cb6f9df0d3530ec12a3b1e78ece85e49f6c77ac90655773e0b0d4bf"
+    },
+    {
+      "source": "sounds/weapons/foley/gear_draw_08.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/common_draw.mp3",
+      "sha256": "c4b70c82726a88c4a74348b10fc6b07f01a2e948c288ef762bd09c5f02241a9c"
+    },
+    {
+      "source": "sounds/weapons/ak47/ak47_boltpull.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/common_reload_bolt.wav",
+      "sha256": "202ff95005348572592a1ef8ee9044bd981d4b9787aa9937a54657ab4376d0cf"
+    },
+    {
+      "source": "sounds/weapons/ak47/ak47_addammo_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/common_reload_in.wav",
+      "sha256": "7f2dcaea9498ee9ebe751d5774b80ea95764dde8e1973fc2c7bbaaae0ea73759"
+    },
+    {
+      "source": "sounds/weapons/magazine_slide_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/common_reload_out.mp3",
+      "sha256": "35ba947e463a69f402730f3e5889c79618d62ca83c14a9c237750b556b3e7441"
+    },
+    {
+      "source": "sounds/weapons/ak47/ak47_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ak47_draw.wav",
+      "sha256": "6280c509c2dc5764eb14fca7fb42e5fba91af0947116fd1fe0da1c366f14da57"
+    },
+    {
+      "source": "sounds/weapons/ak47/ak47_boltpull_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ak47_reload_bolt.wav",
+      "sha256": "aca3335b34ad121970d54d4f04f8387f08547d45a50dca0ccd1ad9b7813e7c6a"
+    },
+    {
+      "source": "sounds/weapons/ak47/ak47_addammo_02.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ak47_reload_in.wav",
+      "sha256": "7f2dcaea9498ee9ebe751d5774b80ea95764dde8e1973fc2c7bbaaae0ea73759"
+    },
+    {
+      "source": "sounds/weapons/ak47/ak47_clipout_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ak47_reload_out.wav",
+      "sha256": "6f1619befee9c86192fe99f96f9bad0f1b35074aeddc065db475c00fb3d78b56"
+    },
+    {
+      "source": "sounds/weapons/aug/aug_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_aug_draw.mp3",
+      "sha256": "7dfaa359f7e19bec45266bdc694d587287aea7fd0303728e09cb82defae6e2fb"
+    },
+    {
+      "source": "sounds/weapons/aug/aug_boltrelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_aug_reload_bolt.mp3",
+      "sha256": "8fe68ecec798bd84b98f7873b82341336b8d32523a7449395e9a7b6a7dd40615"
+    },
+    {
+      "source": "sounds/weapons/aug/aug_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_aug_reload_in.mp3",
+      "sha256": "6d145c61a8a779eff4fc802a2ca08a0db3a7c9045eedc0cee5366c760bc29484"
+    },
+    {
+      "source": "sounds/weapons/aug/aug_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_aug_reload_out.mp3",
+      "sha256": "8df282556b2aebb9483ed3bb18f2f74ea396abd36d97ef61484107a2aab8f9bb"
+    },
+    {
+      "source": "sounds/weapons/awp/awp_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_awp_draw.wav",
+      "sha256": "1a8bf18c3171df1d2c2a62f1f8b1935717acf5d2149abce1beb5d2dba9649897"
+    },
+    {
+      "source": "sounds/weapons/awp/awp_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_awp_reload_bolt.wav",
+      "sha256": "8a9ec313fdd18eb719c3b87fe6d2cdd0387acc2fea03d8358cb19cee718fd11b"
+    },
+    {
+      "source": "sounds/weapons/awp/awp_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_awp_reload_in.mp3",
+      "sha256": "51d113c1b69b526219f943c299b36ec200d0e9f52f2bcc0198ab7b478cf345a7"
+    },
+    {
+      "source": "sounds/weapons/awp/awp_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_awp_reload_out.mp3",
+      "sha256": "d4100551529ccacda040311768a5fb7bd735c90353db97870eb07a85807c8520"
+    },
+    {
+      "source": "sounds/weapons/deagle/de_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_deagle_draw.wav",
+      "sha256": "d0bfc71b2f4540efe73184c93010b67ffca9455237a8ac2aa7d74a8cc22126a4"
+    },
+    {
+      "source": "sounds/weapons/deagle/de_slideforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_deagle_reload_bolt.wav",
+      "sha256": "98dd776f9d55964974b8a1198bac4f00d4e0f2865ae0d57bb40cdae6542d0635"
+    },
+    {
+      "source": "sounds/weapons/deagle/de_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_deagle_reload_in.mp3",
+      "sha256": "05d5c188f0ee4e163c87ccdd00cf61b4b079687e037e7b9c2dead9c556b1d613"
+    },
+    {
+      "source": "sounds/weapons/deagle/de_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_deagle_reload_out.wav",
+      "sha256": "6fd8ce11dd747c85053e68b5c226e9ada2c1026e0dd6a088e831e466d0352c08"
+    },
+    {
+      "source": "sounds/weapons/elite/elite_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_elite_draw.mp3",
+      "sha256": "486ac9e6859390db49bbccba8ed16d44a7f32b62abc3df9f59d9976dc176814c"
+    },
+    {
+      "source": "sounds/weapons/elite/elite_sliderelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_elite_reload_bolt.wav",
+      "sha256": "3962c396c26460f8abfe620e5e1ef06a76b6e55db948628f20a2f979e6f0e409"
+    },
+    {
+      "source": "sounds/weapons/elite/elite_leftclipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_elite_reload_in.wav",
+      "sha256": "e242d5130bac59e69a80a39af19bc906ed9e6e69d1c6594cfe935ded2d0c9ef6"
+    },
+    {
+      "source": "sounds/weapons/elite/elite_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_elite_reload_out.wav",
+      "sha256": "0eedfb99b333875c8a8034d76d0b18d28139412f7b088870a3ccecef351ff3af"
+    },
+    {
+      "source": "sounds/weapons/famas/famas_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_famas_draw.wav",
+      "sha256": "01cf81cbfe7e9721da0591f963c7acdb69af7e19d1d943d069a9dadd3522ef90"
+    },
+    {
+      "source": "sounds/weapons/famas/famas_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_famas_reload_bolt.wav",
+      "sha256": "b03330a9c46e878bf5e7dfe2186921d227a449872d8d3408cbea0bd741e30b41"
+    },
+    {
+      "source": "sounds/weapons/famas/famas_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_famas_reload_in.mp3",
+      "sha256": "60615d6c49979480252154928dbc622f4a0ba4417dd26b44e0cea9bcbaee2e8b"
+    },
+    {
+      "source": "sounds/weapons/famas/famas_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_famas_reload_out.wav",
+      "sha256": "6cb4bd486afb117561e5b62657f44e120f007755e2501305d60ed2db6138f3eb"
+    },
+    {
+      "source": "sounds/weapons/fiveseven/fiveseven_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_fiveseven_draw.wav",
+      "sha256": "d0bfc71b2f4540efe73184c93010b67ffca9455237a8ac2aa7d74a8cc22126a4"
+    },
+    {
+      "source": "sounds/weapons/fiveseven/fiveseven_sliderelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_fiveseven_reload_bolt.mp3",
+      "sha256": "0a488cf941f07c1d8a5c271aec6ee027f5b208b0b4381a366aa987806aa5bba8"
+    },
+    {
+      "source": "sounds/weapons/fiveseven/fiveseven_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_fiveseven_reload_in.mp3",
+      "sha256": "8ac735f09c8c69e4b3a05f7cd8be866f0c8e418971715b0685efbe68dc2d833f"
+    },
+    {
+      "source": "sounds/weapons/fiveseven/fiveseven_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_fiveseven_reload_out.wav",
+      "sha256": "d37f89e7ca65f30b67a4c50132e353f0a481d611e140f4fda05d4f26fd301fa8"
+    },
+    {
+      "source": "sounds/weapons/galilar/galil_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_galilar_draw.mp3",
+      "sha256": "e4b363dbf421163eee7f1422e3350756945780a484f03aa53a2c8480441b24ea"
+    },
+    {
+      "source": "sounds/weapons/galilar/galil_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_galilar_reload_bolt.wav",
+      "sha256": "375a43bda3dcdd1fd582401b6909175b19414f24c8010430e304550f2494be35"
+    },
+    {
+      "source": "sounds/weapons/galilar/galil_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_galilar_reload_in.wav",
+      "sha256": "f4431268b0eb7b07e3771750ee2d63d720181ba32cf86e647b0a00b7c3ffda36"
+    },
+    {
+      "source": "sounds/weapons/galilar/galil_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_galilar_reload_out.mp3",
+      "sha256": "f8395432e845b9026782dc4caefad5286017f145df4c29947c10b3d087469771"
+    },
+    {
+      "source": "sounds/weapons/glock18/glock_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_glock_draw.wav",
+      "sha256": "d0bfc71b2f4540efe73184c93010b67ffca9455237a8ac2aa7d74a8cc22126a4"
+    },
+    {
+      "source": "sounds/weapons/glock18/glock_sliderelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_glock_reload_bolt.wav",
+      "sha256": "a9f315e9e41226cc2b1a34238ff77f2e114861a5126a1452dc59b33095e599e7"
+    },
+    {
+      "source": "sounds/weapons/glock18/glock_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_glock_reload_in.wav",
+      "sha256": "c92fb13e153ea91594fc63733c5d2950da45021d7eff609da6ac3e32ef9bca51"
+    },
+    {
+      "source": "sounds/weapons/glock18/glock_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_glock_reload_out.wav",
+      "sha256": "092f655ba5f88d52da4195458ad6778952184c8a1d328582c1ff02043300e72e"
+    },
+    {
+      "source": "sounds/weapons/knife/knife_deploy1.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_knife_draw.wav",
+      "sha256": "c4b286c71408fedec7fdb97252da9e80b8296adedb94b76ce1158d2e72d6f538"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_draw.mp3",
+      "sha256": "5638dc0ba87cb874ded7157740921ae1dc376f17ea6537521a0d781cd967dafe"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_reload_bolt.mp3",
+      "sha256": "f3ec14350e9b0123af875e60afd4b1e562fc8534db63400c8ce1cf5db7b89598"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_reload_in.mp3",
+      "sha256": "72101a4575b27c5a9a4995ec0e05565360052670451d3e3ada30a91245531bc3"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_reload_out.mp3",
+      "sha256": "ba5374221a140614bc7bc5d413eddd52907277fbf8778f7669b7724ae87c316c"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_silencer_draw.mp3",
+      "sha256": "5638dc0ba87cb874ded7157740921ae1dc376f17ea6537521a0d781cd967dafe"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_silencer_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_silencer_reload_bolt.wav",
+      "sha256": "196afb9a584a6e2c5c53bbba20397bfa12e3d0c83bb201962d9a889ea54cb9e5"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_silencer_reload_in.mp3",
+      "sha256": "72101a4575b27c5a9a4995ec0e05565360052670451d3e3ada30a91245531bc3"
+    },
+    {
+      "source": "sounds/weapons/m4a1/m4a1_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_m4a1_silencer_reload_out.mp3",
+      "sha256": "ba5374221a140614bc7bc5d413eddd52907277fbf8778f7669b7724ae87c316c"
+    },
+    {
+      "source": "sounds/weapons/mac10/mac10_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mac10_draw.wav",
+      "sha256": "4f5233fa1375de850b7f275b0152ae063459ee611b2509d7edef7f3110521ea9"
+    },
+    {
+      "source": "sounds/weapons/mac10/mac10_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mac10_reload_bolt.wav",
+      "sha256": "6788cb059cfaec4fd0430967297913d02d4245ef4e080d209f14e367a53f032a"
+    },
+    {
+      "source": "sounds/weapons/mac10/mac10_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mac10_reload_in.mp3",
+      "sha256": "d88151ac656aeaf66baa2c26cc6723a387038cbf96aa9e2ff86fc4b03973c5b6"
+    },
+    {
+      "source": "sounds/weapons/mac10/mac10_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mac10_reload_out.wav",
+      "sha256": "aa9b990d82fa520374d59bc8d8c01e453becfa416af5ed7adbee41d80be297a9"
+    },
+    {
+      "source": "sounds/weapons/mag7/mag7_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mag7_draw.mp3",
+      "sha256": "712803ab2847aecb39f1526571ceb8a2cdaff7a361469abfad0ee4813e5efc49"
+    },
+    {
+      "source": "sounds/weapons/mag7/mag7_pump_forward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mag7_reload_bolt.wav",
+      "sha256": "0cebb88bea3723a9282f9e0c54428b94c57c69622857a7e8728c4ad8483d2cb0"
+    },
+    {
+      "source": "sounds/weapons/mag7/mag7_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mag7_reload_in.mp3",
+      "sha256": "d1ba7d9b7a4d89dd165adf57982a38a0e5fd8a880393be26379358b33003f0aa"
+    },
+    {
+      "source": "sounds/weapons/mag7/mag7_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mag7_reload_out.wav",
+      "sha256": "9eb618402dcbd16ac284cb9dbccd9bdda9e21355b60774395923a21ad294120e"
+    },
+    {
+      "source": "sounds/weapons/mp7/mp7_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp7_draw.wav",
+      "sha256": "cb2f756cb3db885406e7ad2770fd7818d5da1f0850109c248c824f692e2ca568"
+    },
+    {
+      "source": "sounds/weapons/mp7/mp7_slideforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp7_reload_bolt.wav",
+      "sha256": "18470f62fad3b1f43a0168143cc4e3cc936acf9f4ded4cf0ce25ddb09adb90da"
+    },
+    {
+      "source": "sounds/weapons/mp7/mp7_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp7_reload_in.mp3",
+      "sha256": "100d273954de7166b37744c694ff549e0e39607c8b439cec8f76faaffb24320e"
+    },
+    {
+      "source": "sounds/weapons/mp7/mp7_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp7_reload_out.wav",
+      "sha256": "6b5885ae6f95cc1606094c6a04a2ee63cfb17a1fbfeb90f00e0597e246e3ec0b"
+    },
+    {
+      "source": "sounds/weapons/mp9/mp9_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp9_draw.wav",
+      "sha256": "2fd747cb022ed77fa57c524f3c058d54f668888f6062db855a10330e9faf6342"
+    },
+    {
+      "source": "sounds/weapons/mp9/mp9_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp9_reload_bolt.wav",
+      "sha256": "42ee0aabfacab281caded354aac9ebec295a8f4dee04866b4daa6f938572e1bc"
+    },
+    {
+      "source": "sounds/weapons/mp9/mp9_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp9_reload_in.mp3",
+      "sha256": "35682cff2ea28153a580d743d806a2b8b96a3a13c5af6b4e731fa925ada83410"
+    },
+    {
+      "source": "sounds/weapons/mp9/mp9_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_mp9_reload_out.mp3",
+      "sha256": "ebfb8cf87db1b6825e8f80982897b46ab36c84c8591f0f2f3d0cda9f8b09709a"
+    },
+    {
+      "source": "sounds/weapons/p250/p250_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p250_draw.wav",
+      "sha256": "d0bfc71b2f4540efe73184c93010b67ffca9455237a8ac2aa7d74a8cc22126a4"
+    },
+    {
+      "source": "sounds/weapons/p250/p250_sliderelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p250_reload_bolt.wav",
+      "sha256": "97efd4dde1c8688b869681e1b1956a745d105b89c54ea691f905e8e91f2db43d"
+    },
+    {
+      "source": "sounds/weapons/p250/p250_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p250_reload_in.mp3",
+      "sha256": "b8c95e47df00d03a18ce315129e21d37e57b8108efd527e420f9935ac894711f"
+    },
+    {
+      "source": "sounds/weapons/p250/p250_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p250_reload_out.wav",
+      "sha256": "48c726473846c4daefff3cd7dbe90979dcfeacb5d72b73c278d39ac6ad03a5fc"
+    },
+    {
+      "source": "sounds/weapons/p90/p90_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p90_draw.mp3",
+      "sha256": "db3b55324a2d7dec40b4566972eccc7f1f22a4a2b9fb2a9f8315422af799a102"
+    },
+    {
+      "source": "sounds/weapons/p90/p90_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p90_reload_bolt.wav",
+      "sha256": "7493f5dcbdade7a83577cdae3ad20d0e5df42265dd8cb9cb85cffb797b6d1f98"
+    },
+    {
+      "source": "sounds/weapons/p90/p90_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p90_reload_in.wav",
+      "sha256": "c92e3278e66b73735470d8d2ddcac363160b70527000c9f499899a3c7bdff925"
+    },
+    {
+      "source": "sounds/weapons/p90/p90_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_p90_reload_out.wav",
+      "sha256": "5da8bd60075446bdc4469c18a14f066b7703dcd3e476b120530479361482c657"
+    },
+    {
+      "source": "sounds/weapons/sawedoff/sawedoff_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sawedoff_draw.wav",
+      "sha256": "fe404396657d679a8a801320bbddeea89dc896571440257275b9529af3200538"
+    },
+    {
+      "source": "sounds/weapons/sawedoff/sawedoff_pump.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sawedoff_reload_bolt.wav",
+      "sha256": "52a19ccab8907393686999b1594f0ace696d3fa4155e7b61f29886f3680ec0fc"
+    },
+    {
+      "source": "sounds/weapons/sawedoff/sawedoff_insertshell_01.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sawedoff_reload_in.wav",
+      "sha256": "9a77bea4e9f06174b169676a860fa20904f9f8f73dfdc5b7f3a93aa650a45e60"
+    },
+    {
+      "source": "sounds/weapons/sg556/sg556_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sg556_draw.mp3",
+      "sha256": "5593695f8bfe24a70c7daf4bf30cd6c730a799fdd4bbbe2ed6850d07166e3e57"
+    },
+    {
+      "source": "sounds/weapons/sg556/sg556_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sg556_reload_bolt.wav",
+      "sha256": "d02fa5905f4f09629f2526ebea238f1170f7296a108ee7481dc4cadba1120027"
+    },
+    {
+      "source": "sounds/weapons/sg556/sg556_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sg556_reload_in.wav",
+      "sha256": "a67282031b1d4a071a4e3fda349af6f50c038de583f24b2624b0bd61b43fe0d0"
+    },
+    {
+      "source": "sounds/weapons/sg556/sg556_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_sg556_reload_out.mp3",
+      "sha256": "819c8a0dfd1c0b46321eb3bf97b4325214ff4624da71cca4cb5650870794c9f4"
+    },
+    {
+      "source": "sounds/weapons/ssg08/ssg08_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ssg08_draw.mp3",
+      "sha256": "370cf59e13684a026b3ab798d86f3f404c7682b0b3d9f544846106d261f95636"
+    },
+    {
+      "source": "sounds/weapons/ssg08/ssg08_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ssg08_reload_bolt.mp3",
+      "sha256": "98d5353b90bd13a458c5f1a6a60a945e7439ee8ace8a436ed264979d224970ee"
+    },
+    {
+      "source": "sounds/weapons/ssg08/ssg08_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ssg08_reload_in.mp3",
+      "sha256": "f385795f6ec465fcaaa096e235bce92d20e3245ee3a6fe9777d411596a1d32c7"
+    },
+    {
+      "source": "sounds/weapons/ssg08/ssg08_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ssg08_reload_out.mp3",
+      "sha256": "5cb9c8ab0d0ff47cf4fc1e41e4b662fb5150312d7bbd3339480622d1133c217b"
+    },
+    {
+      "source": "sounds/weapons/taser/taser_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_taser_draw.wav",
+      "sha256": "8ca8f4c8708cae39db4975b5a532d5bc31e7db8b4a1e7962cdb6f17445686e97"
+    },
+    {
+      "source": "sounds/weapons/tec9/tec9_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_tec9_draw.mp3",
+      "sha256": "e29cd2d605f7179720235115a9b8dfd63cc1967870bd3077099ed7de80866334"
+    },
+    {
+      "source": "sounds/weapons/tec9/tec9_boltrelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_tec9_reload_bolt.wav",
+      "sha256": "7f76697f750fe8a848358513f70759eb8db4f5bff99d4401ce7697ab743f622d"
+    },
+    {
+      "source": "sounds/weapons/tec9/tec9_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_tec9_reload_in.mp3",
+      "sha256": "e6fab8a4890c4a80cf7990eef02e192f22355e91ca4f3e51f0a4cb31842c69b4"
+    },
+    {
+      "source": "sounds/weapons/tec9/tec9_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_tec9_reload_out.wav",
+      "sha256": "6b0bd6f2aaba314ea08773fbe0b0bb62f4d780554e718a07688525c4ac4497e2"
+    },
+    {
+      "source": "sounds/weapons/ump45/ump45_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ump45_draw.mp3",
+      "sha256": "1559ba8e7cd4e73c7c8a542fbaf338c96ed76235be7df4c4e35f30b752815d7e"
+    },
+    {
+      "source": "sounds/weapons/ump45/ump45_boltforward.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ump45_reload_bolt.wav",
+      "sha256": "99d25d9d2ecd0f325716037ed8b876cc2432958ab15c67d7a9cd99fd532b240f"
+    },
+    {
+      "source": "sounds/weapons/ump45/ump45_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ump45_reload_in.mp3",
+      "sha256": "1fef5a43a43ee7a15947c9e5826947fbff3e0a80abafe3f77b67d76fbad6b330"
+    },
+    {
+      "source": "sounds/weapons/ump45/ump45_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_ump45_reload_out.wav",
+      "sha256": "29e46b4596819d21eafd5a8a16304f93cc42fb2ee196f9a969dbd47b5cbc0a4b"
+    },
+    {
+      "source": "sounds/weapons/usp/usp_draw.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_usp_silencer_draw.wav",
+      "sha256": "d0bfc71b2f4540efe73184c93010b67ffca9455237a8ac2aa7d74a8cc22126a4"
+    },
+    {
+      "source": "sounds/weapons/usp/usp_sliderelease.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_usp_silencer_reload_bolt.wav",
+      "sha256": "44671109dede3526dc6510dd27508a3aeaea25ca695d173655bf9da953e83cda"
+    },
+    {
+      "source": "sounds/weapons/usp/usp_clipin.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_usp_silencer_reload_in.wav",
+      "sha256": "5a3589d3a66bbd4eddd9297c4e8df0c7bb7822847015a3654796eb88d2a297f1"
+    },
+    {
+      "source": "sounds/weapons/usp/usp_clipout.vsnd_c",
+      "unityPath": "Assets/Resources/Sounds/Weapons/weapon_usp_silencer_reload_out.wav",
+      "sha256": "97eb793868d3142b1f85c818822720551296a92566d721b64fbe4eaa6f32dee9"
+    }
+  ]
+}

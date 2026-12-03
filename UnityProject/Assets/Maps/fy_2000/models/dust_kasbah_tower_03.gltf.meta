@@ -1,0 +1,49 @@
+fileFormatVersion: 2
+guid: e516692dc056223499c7c1e34dae6d9e
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Maps\fy_2000\models\dust_kasbah_tower_03.bin
+    assetPath: Assets\Maps\fy_2000\models\dust_kasbah_tower_03.bin
+  - type: 1
+    originalUri: Assets\Maps\fy_2000\models\dust_mudbrick_edges_color_psd_5ae3def2.png
+    assetPath: Assets\Maps\fy_2000\models\dust_mudbrick_edges_color_psd_5ae3def2.png
+  - type: 1
+    originalUri: Assets\Maps\fy_2000\models\dust_mudbrick_edges_normal_tga_d02f1382.png
+    assetPath: Assets\Maps\fy_2000\models\dust_mudbrick_edges_normal_tga_d02f1382.png
+  - type: 1
+    originalUri: Assets\Maps\fy_2000\models\default_ao_tga_559f1ac6_orm_3699966704.png
+    assetPath: Assets\Maps\fy_2000\models\default_ao_tga_559f1ac6_orm_3699966704.png
+  - type: 1
+    originalUri: Assets\Maps\fy_2000\models\dust_mudbrick_plaster_color_psd_5dfeb031.png
+    assetPath: Assets\Maps\fy_2000\models\dust_mudbrick_plaster_color_psd_5dfeb031.png
+  - type: 1
+    originalUri: Assets\Maps\fy_2000\models\dust_mudbrick_plaster_normal_tga_3135bebf.png
+    assetPath: Assets\Maps\fy_2000\models\dust_mudbrick_plaster_normal_tga_3135bebf.png
+  - type: 1
+    originalUri: Assets\Maps\fy_2000\models\default_ao_tga_559f1ac6_orm_2511080633.png
+    assetPath: Assets\Maps\fy_2000\models\default_ao_tga_559f1ac6_orm_2511080633.png
+  reportItems: []

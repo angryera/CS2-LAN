@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "actionCount": 4,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "inspect"
+  ]
+}

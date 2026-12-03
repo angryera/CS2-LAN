@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "actionCount": 13,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "heavy",
+    "inspect",
+    "heavy_backstab",
+    "heavy_hit1",
+    "idle2",
+    "light_backstab",
+    "light_backstab2",
+    "light_hit1",
+    "light_hit2",
+    "light_miss2"
+  ]
+}

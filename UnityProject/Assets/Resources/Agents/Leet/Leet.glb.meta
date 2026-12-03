@@ -1,0 +1,82 @@
+fileFormatVersion: 2
+guid: d31aff231615c914db8e0e44bfb4c790
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_head_varianta_color_psd_2b55b325.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_head_varianta_color_psd_2b55b325.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_head_varianta_normal_psd_9d15d481.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_head_varianta_normal_psd_9d15d481.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianti_metal_psd_1775eb35_orm_1423417596.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianti_metal_psd_1775eb35_orm_1423417596.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_lower_body_varianta_color_psd_f9dbdbe5.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_lower_body_varianta_color_psd_f9dbdbe5.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_lower_body_varianta_normal_psd_6a03c69b.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_lower_body_varianta_normal_psd_6a03c69b.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_lowerbody_varianta_metal_psd_31e000fe_orm_1802171268.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_lowerbody_varianta_metal_psd_31e000fe_orm_1802171268.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianta_color_psd_868ba5c7.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianta_color_psd_868ba5c7.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianta_normal_psd_4c7ae337.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianta_normal_psd_4c7ae337.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianta_ao_psd_8630e862_orm_1856273214.png
+    assetPath: Assets\Resources\Agents\Leet\tm_leet_v2_body_varianta_ao_psd_8630e862_orm_1856273214.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\bare_arm_55_color_tga_e0d53991.png
+    assetPath: Assets\Resources\Agents\Leet\bare_arm_55_color_tga_e0d53991.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\bare_arm_normal_tga_c9fefc2d.png
+    assetPath: Assets\Resources\Agents\Leet\bare_arm_normal_tga_c9fefc2d.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\bare_arm_55_vmat_g_tambientocclusion_9782fd5c_orm_2121442648.png
+    assetPath: Assets\Resources\Agents\Leet\bare_arm_55_vmat_g_tambientocclusion_9782fd5c_orm_2121442648.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\glove_fingerless_color_psd_19aa3701.png
+    assetPath: Assets\Resources\Agents\Leet\glove_fingerless_color_psd_19aa3701.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\glove_fingerless_normal_tga_5acd72d3.png
+    assetPath: Assets\Resources\Agents\Leet\glove_fingerless_normal_tga_5acd72d3.png
+  - type: 1
+    originalUri: Assets\Resources\Agents\Leet\glove_fingerless_ao_psd_ce290e8d_orm_1267691808.png
+    assetPath: Assets\Resources\Agents\Leet\glove_fingerless_ao_psd_ce290e8d_orm_1267691808.png
+  reportItems:
+  - type: 2
+    code: 41
+    messages: []
+  - type: 2
+    code: 41
+    messages: []
+  - type: 2
+    code: 41
+    messages: []

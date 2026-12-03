@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "actionCount": 9,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "ironsight_fidget",
+    "fire_ironsight",
+    "inspect_01_draw",
+    "reload_silent"
+  ]
+}

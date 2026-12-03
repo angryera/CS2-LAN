@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "actionCount": 13,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "draw2",
+    "idle_slide_back",
+    "reload_empty",
+    "reload_silent",
+    "reload2",
+    "reload2_empty",
+    "reload2_silent",
+    "fire_empty"
+  ]
+}

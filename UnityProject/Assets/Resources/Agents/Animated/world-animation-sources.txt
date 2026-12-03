@@ -1,0 +1,345 @@
+idle_rifle	animation/anims/world/rifle/_default_rifle/idle_rifle.vnmclip_c	standing locomotion idle
+idle_crouch_rifle	animation/anims/world/rifle/_default_rifle/idle_crouch_rifle.vnmclip_c	crouched locomotion idle
+walk_n_rifle	animation/anims/world/rifle/_default_rifle/walk_n_rifle.vnmclip_c	walking n
+walk_ne_rifle	animation/anims/world/rifle/_default_rifle/walk_ne_rifle.vnmclip_c	walking ne
+walk_e_rifle	animation/anims/world/rifle/_default_rifle/walk_e_rifle.vnmclip_c	walking e
+walk_se_rifle	animation/anims/world/rifle/_default_rifle/walk_se_rifle.vnmclip_c	walking se
+walk_s_rifle	animation/anims/world/rifle/_default_rifle/walk_s_rifle.vnmclip_c	walking s
+walk_sw_rifle	animation/anims/world/rifle/_default_rifle/walk_sw_rifle.vnmclip_c	walking sw
+walk_w_rifle	animation/anims/world/rifle/_default_rifle/walk_w_rifle.vnmclip_c	walking w
+walk_nw_rifle	animation/anims/world/rifle/_default_rifle/walk_nw_rifle.vnmclip_c	walking nw
+run_n_rifle	animation/anims/world/rifle/_default_rifle/run_n_rifle.vnmclip_c	running n
+run_ne_rifle	animation/anims/world/rifle/_default_rifle/run_ne_rifle.vnmclip_c	running ne
+run_e_rifle	animation/anims/world/rifle/_default_rifle/run_e_rifle.vnmclip_c	running e
+run_se_rifle	animation/anims/world/rifle/_default_rifle/run_se_rifle.vnmclip_c	running se
+run_s_rifle	animation/anims/world/rifle/_default_rifle/run_s_rifle.vnmclip_c	running s
+run_sw_rifle	animation/anims/world/rifle/_default_rifle/run_sw_rifle.vnmclip_c	running sw
+run_w_rifle	animation/anims/world/rifle/_default_rifle/run_w_rifle.vnmclip_c	running w
+run_nw_rifle	animation/anims/world/rifle/_default_rifle/run_nw_rifle.vnmclip_c	running nw
+crouch_n_rifle	animation/anims/world/rifle/_default_rifle/crouch_n_rifle.vnmclip_c	crouch moving n
+crouch_ne_rifle	animation/anims/world/rifle/_default_rifle/crouch_ne_rifle.vnmclip_c	crouch moving ne
+crouch_e_rifle	animation/anims/world/rifle/_default_rifle/crouch_e_rifle.vnmclip_c	crouch moving e
+crouch_se_rifle	animation/anims/world/rifle/_default_rifle/crouch_se_rifle.vnmclip_c	crouch moving se
+crouch_s_rifle	animation/anims/world/rifle/_default_rifle/crouch_s_rifle.vnmclip_c	crouch moving s
+crouch_sw_rifle	animation/anims/world/rifle/_default_rifle/crouch_sw_rifle.vnmclip_c	crouch moving sw
+crouch_w_rifle	animation/anims/world/rifle/_default_rifle/crouch_w_rifle.vnmclip_c	crouch moving w
+crouch_nw_rifle	animation/anims/world/rifle/_default_rifle/crouch_nw_rifle.vnmclip_c	crouch moving nw
+jump_n_rifle	animation/anims/world/rifle/_default_rifle/jump_n_rifle.vnmclip_c	standing jump n
+jump_e_rifle	animation/anims/world/rifle/_default_rifle/jump_e_rifle.vnmclip_c	standing jump e
+jump_s_rifle	animation/anims/world/rifle/_default_rifle/jump_s_rifle.vnmclip_c	standing jump s
+jump_w_rifle	animation/anims/world/rifle/_default_rifle/jump_w_rifle.vnmclip_c	standing jump w
+jump_stand_rifle	animation/anims/world/rifle/_default_rifle/jump_stand_rifle.vnmclip_c	standing jump stand
+inair_n_rifle	animation/anims/world/rifle/_default_rifle/inair_n_rifle.vnmclip_c	standing inair n
+inair_e_rifle	animation/anims/world/rifle/_default_rifle/inair_e_rifle.vnmclip_c	standing inair e
+inair_s_rifle	animation/anims/world/rifle/_default_rifle/inair_s_rifle.vnmclip_c	standing inair s
+inair_w_rifle	animation/anims/world/rifle/_default_rifle/inair_w_rifle.vnmclip_c	standing inair w
+inair_stand_rifle	animation/anims/world/rifle/_default_rifle/inair_stand_rifle.vnmclip_c	standing inair stand
+jump_crouch_n_rifle	animation/anims/world/rifle/_default_rifle/jump_crouch_n_rifle.vnmclip_c	crouch_jump n
+jump_crouch_e_rifle	animation/anims/world/rifle/_default_rifle/jump_crouch_e_rifle.vnmclip_c	crouch_jump e
+jump_crouch_s_rifle	animation/anims/world/rifle/_default_rifle/jump_crouch_s_rifle.vnmclip_c	crouch_jump s
+jump_crouch_w_rifle	animation/anims/world/rifle/_default_rifle/jump_crouch_w_rifle.vnmclip_c	crouch_jump w
+jump_crouch_stand_rifle	animation/anims/world/rifle/_default_rifle/jump_crouch_stand_rifle.vnmclip_c	crouch_jump stand
+inair_crouch_n_rifle	animation/anims/world/rifle/_default_rifle/inair_crouch_n_rifle.vnmclip_c	crouch_inair n
+inair_crouch_e_rifle	animation/anims/world/rifle/_default_rifle/inair_crouch_e_rifle.vnmclip_c	crouch_inair e
+inair_crouch_s_rifle	animation/anims/world/rifle/_default_rifle/inair_crouch_s_rifle.vnmclip_c	crouch_inair s
+inair_crouch_w_rifle	animation/anims/world/rifle/_default_rifle/inair_crouch_w_rifle.vnmclip_c	crouch_inair w
+inair_crouch_stand_rifle	animation/anims/world/rifle/_default_rifle/inair_crouch_stand_rifle.vnmclip_c	crouch_inair stand
+turn_left_45_rifle	animation/anims/world/rifle/_default_rifle/turn_left_45_rifle.vnmclip_c	standing turn left 45
+turn_left_loop_90_rifle	animation/anims/world/rifle/_default_rifle/turn_left_loop_90_rifle.vnmclip_c	standing turn left loop_90
+turn_left_loop_180_rifle	animation/anims/world/rifle/_default_rifle/turn_left_loop_180_rifle.vnmclip_c	standing turn left loop_180
+turn_right_45_rifle	animation/anims/world/rifle/_default_rifle/turn_right_45_rifle.vnmclip_c	standing turn right 45
+turn_right_loop_90_rifle	animation/anims/world/rifle/_default_rifle/turn_right_loop_90_rifle.vnmclip_c	standing turn right loop_90
+turn_right_loop_180_rifle	animation/anims/world/rifle/_default_rifle/turn_right_loop_180_rifle.vnmclip_c	standing turn right loop_180
+turn_left_45_crouch_rifle	animation/anims/world/rifle/_default_rifle/turn_left_45_crouch_rifle.vnmclip_c	crouch_turn left 45
+turn_left_loop_90_crouch_rifle	animation/anims/world/rifle/_default_rifle/turn_left_loop_90_crouch_rifle.vnmclip_c	crouch_turn left loop_90
+turn_left_loop_180_crouch_rifle	animation/anims/world/rifle/_default_rifle/turn_left_loop_180_crouch_rifle.vnmclip_c	crouch_turn left loop_180
+turn_right_45_crouch_rifle	animation/anims/world/rifle/_default_rifle/turn_right_45_crouch_rifle.vnmclip_c	crouch_turn right 45
+turn_right_loop_90_crouch_rifle	animation/anims/world/rifle/_default_rifle/turn_right_loop_90_crouch_rifle.vnmclip_c	crouch_turn right loop_90
+turn_right_loop_180_crouch_rifle	animation/anims/world/rifle/_default_rifle/turn_right_loop_180_crouch_rifle.vnmclip_c	crouch_turn right loop_180
+idle_pistol	animation/anims/world/pistol/_default_pistol/idle_pistol.vnmclip_c	standing locomotion idle
+idle_crouch_pistol	animation/anims/world/pistol/_default_pistol/idle_crouch_pistol.vnmclip_c	crouched locomotion idle
+walk_n_pistol	animation/anims/world/pistol/_default_pistol/walk_n_pistol.vnmclip_c	walking n
+walk_ne_pistol	animation/anims/world/pistol/_default_pistol/walk_ne_pistol.vnmclip_c	walking ne
+walk_e_pistol	animation/anims/world/pistol/_default_pistol/walk_e_pistol.vnmclip_c	walking e
+walk_se_pistol	animation/anims/world/pistol/_default_pistol/walk_se_pistol.vnmclip_c	walking se
+walk_s_pistol	animation/anims/world/pistol/_default_pistol/walk_s_pistol.vnmclip_c	walking s
+walk_sw_pistol	animation/anims/world/pistol/_default_pistol/walk_sw_pistol.vnmclip_c	walking sw
+walk_w_pistol	animation/anims/world/pistol/_default_pistol/walk_w_pistol.vnmclip_c	walking w
+walk_nw_pistol	animation/anims/world/pistol/_default_pistol/walk_nw_pistol.vnmclip_c	walking nw
+run_n_pistol	animation/anims/world/pistol/_default_pistol/run_n_pistol.vnmclip_c	running n
+run_ne_pistol	animation/anims/world/pistol/_default_pistol/run_ne_pistol.vnmclip_c	running ne
+run_e_pistol	animation/anims/world/pistol/_default_pistol/run_e_pistol.vnmclip_c	running e
+run_se_pistol	animation/anims/world/pistol/_default_pistol/run_se_pistol.vnmclip_c	running se
+run_s_pistol	animation/anims/world/pistol/_default_pistol/run_s_pistol.vnmclip_c	running s
+run_sw_pistol	animation/anims/world/pistol/_default_pistol/run_sw_pistol.vnmclip_c	running sw
+run_w_pistol	animation/anims/world/pistol/_default_pistol/run_w_pistol.vnmclip_c	running w
+run_nw_pistol	animation/anims/world/pistol/_default_pistol/run_nw_pistol.vnmclip_c	running nw
+crouch_n_pistol	animation/anims/world/pistol/_default_pistol/crouch_n_pistol.vnmclip_c	crouch moving n
+crouch_ne_pistol	animation/anims/world/pistol/_default_pistol/crouch_ne_pistol.vnmclip_c	crouch moving ne
+crouch_e_pistol	animation/anims/world/pistol/_default_pistol/crouch_e_pistol.vnmclip_c	crouch moving e
+crouch_se_pistol	animation/anims/world/pistol/_default_pistol/crouch_se_pistol.vnmclip_c	crouch moving se
+crouch_s_pistol	animation/anims/world/pistol/_default_pistol/crouch_s_pistol.vnmclip_c	crouch moving s
+crouch_sw_pistol	animation/anims/world/pistol/_default_pistol/crouch_sw_pistol.vnmclip_c	crouch moving sw
+crouch_w_pistol	animation/anims/world/pistol/_default_pistol/crouch_w_pistol.vnmclip_c	crouch moving w
+crouch_nw_pistol	animation/anims/world/pistol/_default_pistol/crouch_nw_pistol.vnmclip_c	crouch moving nw
+jump_n_pistol	animation/anims/world/pistol/_default_pistol/jump_n_pistol.vnmclip_c	standing jump n
+jump_e_pistol	animation/anims/world/pistol/_default_pistol/jump_e_pistol.vnmclip_c	standing jump e
+jump_s_pistol	animation/anims/world/pistol/_default_pistol/jump_s_pistol.vnmclip_c	standing jump s
+jump_w_pistol	animation/anims/world/pistol/_default_pistol/jump_w_pistol.vnmclip_c	standing jump w
+jump_stand_pistol	animation/anims/world/pistol/_default_pistol/jump_stand_pistol.vnmclip_c	standing jump stand
+inair_n_pistol	animation/anims/world/pistol/_default_pistol/inair_n_pistol.vnmclip_c	standing inair n
+inair_e_pistol	animation/anims/world/pistol/_default_pistol/inair_e_pistol.vnmclip_c	standing inair e
+inair_s_pistol	animation/anims/world/pistol/_default_pistol/inair_s_pistol.vnmclip_c	standing inair s
+inair_w_pistol	animation/anims/world/pistol/_default_pistol/inair_w_pistol.vnmclip_c	standing inair w
+inair_stand_pistol	animation/anims/world/pistol/_default_pistol/inair_stand_pistol.vnmclip_c	standing inair stand
+jump_crouch_n_pistol	animation/anims/world/pistol/_default_pistol/jump_crouch_n_pistol.vnmclip_c	crouch_jump n
+jump_crouch_e_pistol	animation/anims/world/pistol/_default_pistol/jump_crouch_e_pistol.vnmclip_c	crouch_jump e
+jump_crouch_s_pistol	animation/anims/world/pistol/_default_pistol/jump_crouch_s_pistol.vnmclip_c	crouch_jump s
+jump_crouch_w_pistol	animation/anims/world/pistol/_default_pistol/jump_crouch_w_pistol.vnmclip_c	crouch_jump w
+jump_crouch_stand_pistol	animation/anims/world/pistol/_default_pistol/jump_crouch_stand_pistol.vnmclip_c	crouch_jump stand
+inair_crouch_n_pistol	animation/anims/world/pistol/_default_pistol/inair_crouch_n_pistol.vnmclip_c	crouch_inair n
+inair_crouch_e_pistol	animation/anims/world/pistol/_default_pistol/inair_crouch_e_pistol.vnmclip_c	crouch_inair e
+inair_crouch_s_pistol	animation/anims/world/pistol/_default_pistol/inair_crouch_s_pistol.vnmclip_c	crouch_inair s
+inair_crouch_w_pistol	animation/anims/world/pistol/_default_pistol/inair_crouch_w_pistol.vnmclip_c	crouch_inair w
+inair_crouch_stand_pistol	animation/anims/world/pistol/_default_pistol/inair_crouch_stand_pistol.vnmclip_c	crouch_inair stand
+turn_left_45_pistol	animation/anims/world/pistol/_default_pistol/turn_left_45_pistol.vnmclip_c	standing turn left 45
+turn_left_loop_90_pistol	animation/anims/world/pistol/_default_pistol/turn_left_loop_90_pistol.vnmclip_c	standing turn left loop_90
+turn_left_loop_180_pistol	animation/anims/world/pistol/_default_pistol/turn_left_loop_180_pistol.vnmclip_c	standing turn left loop_180
+turn_right_45_pistol	animation/anims/world/pistol/_default_pistol/turn_right_45_pistol.vnmclip_c	standing turn right 45
+turn_right_loop_90_pistol	animation/anims/world/pistol/_default_pistol/turn_right_loop_90_pistol.vnmclip_c	standing turn right loop_90
+turn_right_loop_180_pistol	animation/anims/world/pistol/_default_pistol/turn_right_loop_180_pistol.vnmclip_c	standing turn right loop_180
+turn_left_45_crouch_pistol	animation/anims/world/pistol/_default_pistol/turn_left_45_crouch_pistol.vnmclip_c	crouch_turn left 45
+turn_left_loop_90_crouch_pistol	animation/anims/world/pistol/_default_pistol/turn_left_loop_90_crouch_pistol.vnmclip_c	crouch_turn left loop_90
+turn_left_loop_180_crouch_pistol	animation/anims/world/pistol/_default_pistol/turn_left_loop_180_crouch_pistol.vnmclip_c	crouch_turn left loop_180
+turn_right_45_crouch_pistol	animation/anims/world/pistol/_default_pistol/turn_right_45_crouch_pistol.vnmclip_c	crouch_turn right 45
+turn_right_loop_90_crouch_pistol	animation/anims/world/pistol/_default_pistol/turn_right_loop_90_crouch_pistol.vnmclip_c	crouch_turn right loop_90
+turn_right_loop_180_crouch_pistol	animation/anims/world/pistol/_default_pistol/turn_right_loop_180_crouch_pistol.vnmclip_c	crouch_turn right loop_180
+jump_additive_start_rifle	animation/anims/world/shared/jump_additive_start_rifle.vnmclip_c	standing jump start accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_land_rifle	animation/anims/world/shared/jump_additive_land_rifle.vnmclip_c	standing jump land accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_crouch_start_rifle	animation/anims/world/shared/jump_additive_crouch_start_rifle.vnmclip_c	crouch_jump start accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_crouch_land_rifle	animation/anims/world/shared/jump_additive_crouch_land_rifle.vnmclip_c	crouch_jump land accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_start_pistol	animation/anims/world/shared/jump_additive_start_pistol.vnmclip_c	standing jump start accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_land_pistol	animation/anims/world/shared/jump_additive_land_pistol.vnmclip_c	standing jump land accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_crouch_start_pistol	animation/anims/world/shared/jump_additive_crouch_start_pistol.vnmclip_c	crouch_jump start accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+jump_additive_crouch_land_pistol	animation/anims/world/shared/jump_additive_crouch_land_pistol.vnmclip_c	crouch_jump land accent; Original Source 2 additive clip; reference pose and Unity composition require validation.
+idle_ak	animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip+non_additive.vnmclip_c	ak standing hold pose; Official non-additive companion of an additive hold pose.
+draw_ak	animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c	ak standing equip
+reload_ak	animation/anims/world/rifle/rifle_ak/reload_ak.vnmclip_c	ak standing reload
+idle_crouch_ak	animation/anims/world/rifle/rifle_ak/idle_crouch_ak.vnmclip+non_additive.vnmclip_c	ak crouch_hold pose; Official non-additive companion of an additive hold pose.
+draw_crouch_ak	animation/anims/world/rifle/rifle_ak/draw_crouch_ak.vnmclip_c	ak crouch_equip
+reload_crouch_ak	animation/anims/world/rifle/rifle_ak/reload_crouch_ak.vnmclip_c	ak crouch_reload
+shoot_ak	animation/anims/world/rifle/rifle_ak/shoot_ak.vnmclip+non_additive.vnmclip_c	ak firing gesture; Official non-additive companion of an additive firing clip.
+idle_glock	animation/anims/world/pistol/pistol_glock/idle_glock.vnmclip+non_additive.vnmclip_c	glock standing hold pose; Official non-additive companion of an additive hold pose.
+draw_glock	animation/anims/world/pistol/pistol_glock/draw_glock.vnmclip_c	glock standing equip
+reload_glock	animation/anims/world/pistol/pistol_glock/reload_glock.vnmclip_c	glock standing reload
+idle_crouch_glock	animation/anims/world/pistol/pistol_glock/idle_crouch_glock.vnmclip+non_additive.vnmclip_c	glock crouch_hold pose; Official non-additive companion of an additive hold pose.
+draw_crouch_glock	animation/anims/world/pistol/pistol_glock/draw_crouch_glock.vnmclip_c	glock crouch_equip
+reload_crouch_glock	animation/anims/world/pistol/pistol_glock/reload_crouch_glock.vnmclip_c	glock crouch_reload
+shoot_glock	animation/anims/world/pistol/pistol_glock/shoot_glock.vnmclip+non_additive.vnmclip_c	glock firing gesture; Official non-additive companion of an additive firing clip.
+shoot_rifle	animation/anims/world/rifle/_default_rifle/shoot_rifle.vnmclip+non_additive.vnmclip_c	generic rifle firing gesture; Official non-additive companion of an additive firing clip.
+flinch_chest_pistol	animation/anims/world/shared/flinch_chest_pistol.vnmclip+non_additive.vnmclip_c	chest hit response; Official non-additive companion of an additive flinch clip.
+death_chest_a	animation/anims/world/shared/death_chest_a.vnmclip_c	chest death response
+idle_knife	animation/anims/world/knife/_default_knife/idle_knife.vnmclip_c	knife standing hold
+draw_knife	animation/anims/world/knife/_default_knife/draw_knife.vnmclip_c	knife standing draw
+idle_crouch_knife	animation/anims/world/knife/_default_knife/idle_crouch_knife.vnmclip_c	knife crouch_hold
+draw_crouch_knife	animation/anims/world/knife/_default_knife/draw_crouch_knife.vnmclip_c	knife crouch_draw
+walk_n_knife	animation/anims/world/knife/_default_knife/walk_n_knife.vnmclip_c	knife walk n
+walk_ne_knife	animation/anims/world/knife/_default_knife/walk_ne_knife.vnmclip_c	knife walk ne
+walk_e_knife	animation/anims/world/knife/_default_knife/walk_e_knife.vnmclip_c	knife walk e
+walk_se_knife	animation/anims/world/knife/_default_knife/walk_se_knife.vnmclip_c	knife walk se
+walk_s_knife	animation/anims/world/knife/_default_knife/walk_s_knife.vnmclip_c	knife walk s
+walk_sw_knife	animation/anims/world/knife/_default_knife/walk_sw_knife.vnmclip_c	knife walk sw
+walk_w_knife	animation/anims/world/knife/_default_knife/walk_w_knife.vnmclip_c	knife walk w
+walk_nw_knife	animation/anims/world/knife/_default_knife/walk_nw_knife.vnmclip_c	knife walk nw
+run_n_knife	animation/anims/world/knife/_default_knife/run_n_knife.vnmclip_c	knife run n
+run_ne_knife	animation/anims/world/knife/_default_knife/run_ne_knife.vnmclip_c	knife run ne
+run_e_knife	animation/anims/world/knife/_default_knife/run_e_knife.vnmclip_c	knife run e
+run_se_knife	animation/anims/world/knife/_default_knife/run_se_knife.vnmclip_c	knife run se
+run_s_knife	animation/anims/world/knife/_default_knife/run_s_knife.vnmclip_c	knife run s
+run_sw_knife	animation/anims/world/knife/_default_knife/run_sw_knife.vnmclip_c	knife run sw
+run_w_knife	animation/anims/world/knife/_default_knife/run_w_knife.vnmclip_c	knife run w
+run_nw_knife	animation/anims/world/knife/_default_knife/run_nw_knife.vnmclip_c	knife run nw
+crouch_n_knife	animation/anims/world/knife/_default_knife/crouch_n_knife.vnmclip_c	knife crouch n
+crouch_ne_knife	animation/anims/world/knife/_default_knife/crouch_ne_knife.vnmclip_c	knife crouch ne
+crouch_e_knife	animation/anims/world/knife/_default_knife/crouch_e_knife.vnmclip_c	knife crouch e
+crouch_se_knife	animation/anims/world/knife/_default_knife/crouch_se_knife.vnmclip_c	knife crouch se
+crouch_s_knife	animation/anims/world/knife/_default_knife/crouch_s_knife.vnmclip_c	knife crouch s
+crouch_sw_knife	animation/anims/world/knife/_default_knife/crouch_sw_knife.vnmclip_c	knife crouch sw
+crouch_w_knife	animation/anims/world/knife/_default_knife/crouch_w_knife.vnmclip_c	knife crouch w
+crouch_nw_knife	animation/anims/world/knife/_default_knife/crouch_nw_knife.vnmclip_c	knife crouch nw
+frontswing_knife	animation/anims/world/knife/_default_knife/frontswing_knife.vnmclip_c	knife melee action
+frontswing_b_knife	animation/anims/world/knife/_default_knife/frontswing_b_knife.vnmclip_c	knife melee action
+frontstab_knife	animation/anims/world/knife/_default_knife/frontstab_knife.vnmclip_c	knife melee action
+backstab_knife	animation/anims/world/knife/_default_knife/backstab_knife.vnmclip_c	knife melee action
+frontswing_crouching_knife	animation/anims/world/knife/_default_knife/frontswing_crouching_knife.vnmclip_c	knife melee action
+frontswing_b_crouching_knife	animation/anims/world/knife/_default_knife/frontswing_b_crouching_knife.vnmclip_c	knife melee action
+frontstab_crouching_knife	animation/anims/world/knife/_default_knife/frontstab_crouching_knife.vnmclip_c	knife melee action
+backstab_crouching_knife	animation/anims/world/knife/_default_knife/backstab_crouching_knife.vnmclip_c	knife melee action
+idle_grenade	animation/anims/world/grenade/_default_grenade/idle_grenade.vnmclip+non_additive.vnmclip_c	grenade hold; Official non-additive companion of an additive hold pose.
+idle_crouch_grenade	animation/anims/world/grenade/_default_grenade/idle_crouch_grenade.vnmclip+non_additive.vnmclip_c	grenade hold; Official non-additive companion of an additive hold pose.
+draw_grenade	animation/anims/world/grenade/_default_grenade/draw_grenade.vnmclip_c	grenade draw, pin, or release
+draw_crouch_grenade	animation/anims/world/grenade/_default_grenade/draw_crouch_grenade.vnmclip_c	grenade draw, pin, or release
+pullpin_grenade	animation/anims/world/grenade/_default_grenade/pullpin_grenade.vnmclip_c	grenade draw, pin, or release
+pullpin_crouch_grenade	animation/anims/world/grenade/_default_grenade/pullpin_crouch_grenade.vnmclip_c	grenade draw, pin, or release
+throw_overhand_grenade	animation/anims/world/grenade/_default_grenade/throw_overhand_grenade.vnmclip_c	grenade draw, pin, or release
+throw_underhand_grenade	animation/anims/world/grenade/_default_grenade/throw_underhand_grenade.vnmclip_c	grenade draw, pin, or release
+crouch_throw_far_grenade	animation/anims/world/grenade/_default_grenade/crouch_throw_far_grenade.vnmclip_c	grenade draw, pin, or release
+crouch_throw_near_grenade	animation/anims/world/grenade/_default_grenade/crouch_throw_near_grenade.vnmclip_c	grenade draw, pin, or release
+idle_c4	animation/anims/world/equipment/c4/idle_c4.vnmclip+non_additive.vnmclip_c	C4 hold; Official non-additive companion of an additive hold pose.
+idle_crouch_c4	animation/anims/world/equipment/c4/idle_crouch_c4.vnmclip+non_additive.vnmclip_c	C4 hold; Official non-additive companion of an additive hold pose.
+draw_c4	animation/anims/world/equipment/c4/draw_c4.vnmclip_c	C4 draw or plant
+draw_crouch_c4	animation/anims/world/equipment/c4/draw_crouch_c4.vnmclip_c	C4 draw or plant
+planting	animation/anims/world/equipment/c4/planting.vnmclip_c	C4 draw or plant
+planting_crouch	animation/anims/world/equipment/c4/planting_crouch.vnmclip_c	C4 draw or plant
+defuse_enter_rifle	animation/anims/world/shared/defuse/defuse_enter_rifle.vnmclip_c	standing defuse enter
+defuse_enter_pistol	animation/anims/world/shared/defuse/defuse_enter_pistol.vnmclip_c	standing defuse enter
+defuse_loop_rifle	animation/anims/world/shared/defuse/defuse_loop_rifle.vnmclip_c	standing defuse loop
+defuse_loop_pistol	animation/anims/world/shared/defuse/defuse_loop_pistol.vnmclip_c	standing defuse loop
+defuse_crouch_enter_rifle	animation/anims/world/shared/defuse/defuse_crouch_enter_rifle.vnmclip_c	crouch_defuse enter
+defuse_crouch_enter_pistol	animation/anims/world/shared/defuse/defuse_crouch_enter_pistol.vnmclip_c	crouch_defuse enter
+defuse_crouch_loop_rifle	animation/anims/world/shared/defuse/defuse_crouch_loop_rifle.vnmclip_c	crouch_defuse loop
+defuse_crouch_loop_pistol	animation/anims/world/shared/defuse/defuse_crouch_loop_pistol.vnmclip_c	crouch_defuse loop
+idle_ak47	animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip+non_additive.vnmclip_c	ak standing hold pose; Official non-additive companion of an additive hold pose.
+draw_ak47	animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c	ak standing equip
+reload_ak47	animation/anims/world/rifle/rifle_ak/reload_ak.vnmclip_c	ak standing reload
+shoot_ak47	animation/anims/world/rifle/rifle_ak/shoot_ak.vnmclip+non_additive.vnmclip_c	ak firing gesture; Official non-additive companion of an additive firing clip.
+idle_aug	animation/anims/world/rifle/rifle_aug/idle_aug.vnmclip+non_additive.vnmclip_c	aug idle; Official non-additive companion of an additive pose.
+draw_aug	animation/anims/world/rifle/rifle_aug/draw_aug.vnmclip_c	aug draw
+reload_aug	animation/anims/world/rifle/rifle_aug/reload_aug.vnmclip_c	aug reload
+shoot_aug	animation/anims/world/rifle/rifle_aug/shoot_aug.vnmclip+non_additive.vnmclip_c	aug shoot; Official non-additive companion of an additive pose.
+idle_awp	animation/anims/world/rifle/rifle_awp/idle_awp.vnmclip+non_additive.vnmclip_c	awp idle; Official non-additive companion of an additive pose.
+draw_awp	animation/anims/world/rifle/rifle_awp/draw_awp.vnmclip_c	awp draw
+reload_awp	animation/anims/world/rifle/rifle_awp/reload_awp.vnmclip_c	awp reload
+shoot_awp	animation/anims/world/rifle/rifle_awp/shoot_awp.vnmclip+non_additive.vnmclip_c	awp shoot; Official non-additive companion of an additive pose.
+idle_bizon	animation/anims/world/rifle/rifle_bizon/idle_bizon.vnmclip+non_additive.vnmclip_c	bizon idle; Official non-additive companion of an additive pose.
+draw_bizon	animation/anims/world/rifle/rifle_bizon/draw_bizon.vnmclip_c	bizon draw
+reload_bizon	animation/anims/world/rifle/rifle_bizon/reload_bizon.vnmclip_c	bizon reload
+shoot_bizon	animation/anims/world/rifle/rifle_bizon/shoot_bizon.vnmclip+non_additive.vnmclip_c	bizon shoot; Official non-additive companion of an additive pose.
+idle_famas	animation/anims/world/rifle/rifle_famas/idle_famas.vnmclip+non_additive.vnmclip_c	famas idle; Official non-additive companion of an additive pose.
+draw_famas	animation/anims/world/rifle/rifle_famas/draw_famas.vnmclip_c	famas draw
+reload_famas	animation/anims/world/rifle/rifle_famas/reload_famas.vnmclip_c	famas reload
+shoot_famas	animation/anims/world/rifle/rifle_famas/shoot_famas.vnmclip+non_additive.vnmclip_c	famas shoot; Official non-additive companion of an additive pose.
+idle_g3sg1	animation/anims/world/rifle/rifle_g3sg1/idle_g3sg1.vnmclip+non_additive.vnmclip_c	g3sg1 idle; Official non-additive companion of an additive pose.
+draw_g3sg1	animation/anims/world/rifle/rifle_g3sg1/draw_g3sg1.vnmclip_c	g3sg1 draw
+reload_g3sg1	animation/anims/world/rifle/rifle_g3sg1/reload_g3sg1.vnmclip_c	g3sg1 reload
+shoot_g3sg1	animation/anims/world/rifle/rifle_g3sg1/shoot_g3sg1.vnmclip+non_additive.vnmclip_c	g3sg1 shoot; Official non-additive companion of an additive pose.
+idle_galilar	animation/anims/world/rifle/rifle_galilar/idle_galilar.vnmclip+non_additive.vnmclip_c	galilar idle; Official non-additive companion of an additive pose.
+draw_galilar	animation/anims/world/rifle/rifle_galilar/draw_galilar.vnmclip_c	galilar draw
+reload_galilar	animation/anims/world/rifle/rifle_galilar/reload_galilar.vnmclip_c	galilar reload
+shoot_galilar	animation/anims/world/rifle/rifle_galilar/shoot_galilar.vnmclip+non_additive.vnmclip_c	galilar shoot; Official non-additive companion of an additive pose.
+idle_m249	animation/anims/world/rifle/rifle_m249/idle_m249.vnmclip+non_additive.vnmclip_c	m249 idle; Official non-additive companion of an additive pose.
+draw_m249	animation/anims/world/rifle/rifle_m249/draw_m249.vnmclip_c	m249 draw
+reload_m249	animation/anims/world/rifle/rifle_m249/reload_m249.vnmclip_c	m249 reload
+shoot_m249	animation/anims/world/rifle/rifle_m249/shoot_m249.vnmclip+non_additive.vnmclip_c	m249 shoot; Official non-additive companion of an additive pose.
+idle_m4a1_silencer	animation/anims/world/rifle/rifle_m4a1_silencer/idle_m4a1s.vnmclip+non_additive.vnmclip_c	m4a1_silencer idle; Official source action is idle_m4a1s. Official non-additive companion of an additive pose.
+draw_m4a1_silencer	animation/anims/world/rifle/rifle_m4a1_silencer/draw_m4a1s.vnmclip_c	m4a1_silencer draw; Official source action is draw_m4a1s.
+reload_m4a1_silencer	animation/anims/world/rifle/rifle_m4a1_silencer/reload_m4a1s.vnmclip_c	m4a1_silencer reload; Official source action is reload_m4a1s.
+shoot_m4a1_silencer	animation/anims/world/rifle/rifle_m4a1_silencer/shoot_m4a1s.vnmclip+non_additive.vnmclip_c	m4a1_silencer shoot; Official source action is shoot_m4a1s. Official non-additive companion of an additive pose.
+idle_m4a1	animation/anims/world/rifle/rifle_m4a4/idle_m4a4.vnmclip+non_additive.vnmclip_c	m4a1 idle; Official source action is idle_m4a4. Official non-additive companion of an additive pose.
+draw_m4a1	animation/anims/world/rifle/rifle_m4a4/draw_m4a4.vnmclip_c	m4a1 draw; Official source action is draw_m4a4.
+reload_m4a1	animation/anims/world/rifle/rifle_m4a4/reload_m4a4.vnmclip_c	m4a1 reload; Official source action is reload_m4a4.
+shoot_m4a1	animation/anims/world/rifle/rifle_m4a4/shoot_m4a4.vnmclip+non_additive.vnmclip_c	m4a1 shoot; Official source action is shoot_m4a4. Official non-additive companion of an additive pose.
+idle_mac10	animation/anims/world/rifle/rifle_mac10/idle_mac10.vnmclip+non_additive.vnmclip_c	mac10 idle; Official non-additive companion of an additive pose.
+draw_mac10	animation/anims/world/rifle/rifle_mac10/draw_mac10.vnmclip_c	mac10 draw
+reload_mac10	animation/anims/world/rifle/rifle_mac10/reload_mac10.vnmclip_c	mac10 reload
+shoot_mac10	animation/anims/world/rifle/rifle_mac10/shoot_mac10.vnmclip+non_additive.vnmclip_c	mac10 shoot; Official non-additive companion of an additive pose.
+idle_mag7	animation/anims/world/rifle/rifle_mag7/idle_mag7.vnmclip+non_additive.vnmclip_c	mag7 idle; Official non-additive companion of an additive pose.
+draw_mag7	animation/anims/world/rifle/rifle_mag7/draw_mag7.vnmclip_c	mag7 draw
+reload_mag7	animation/anims/world/rifle/rifle_mag7/reload_mag7.vnmclip_c	mag7 reload
+shoot_mag7	animation/anims/world/rifle/rifle_mag7/shoot_mag7.vnmclip+non_additive.vnmclip_c	mag7 shoot; Official non-additive companion of an additive pose.
+idle_mp5sd	animation/anims/world/rifle/rifle_mp5sd/idle_mp5sd.vnmclip+non_additive.vnmclip_c	mp5sd idle; Official non-additive companion of an additive pose.
+draw_mp5sd	animation/anims/world/rifle/rifle_mp5sd/draw_mp5sd.vnmclip_c	mp5sd draw
+reload_mp5sd	animation/anims/world/rifle/rifle_mp5sd/reload_mp5sd.vnmclip_c	mp5sd reload
+shoot_mp5sd	animation/anims/world/rifle/rifle_mp5sd/shoot_mp5sd.vnmclip+non_additive.vnmclip_c	mp5sd shoot; Official non-additive companion of an additive pose.
+idle_mp7	animation/anims/world/rifle/rifle_mp7/idle_mp7.vnmclip+non_additive.vnmclip_c	mp7 idle; Official non-additive companion of an additive pose.
+draw_mp7	animation/anims/world/rifle/rifle_mp7/draw_mp7.vnmclip_c	mp7 draw
+reload_mp7	animation/anims/world/rifle/rifle_mp7/reload_mp7.vnmclip_c	mp7 reload
+shoot_mp7	animation/anims/world/rifle/rifle_mp7/shoot_mp7.vnmclip+non_additive.vnmclip_c	mp7 shoot; Official non-additive companion of an additive pose.
+idle_mp9	animation/anims/world/rifle/rifle_mp9/idle_mp9.vnmclip+non_additive.vnmclip_c	mp9 idle; Official non-additive companion of an additive pose.
+draw_mp9	animation/anims/world/rifle/rifle_mp9/draw_mp9.vnmclip_c	mp9 draw
+reload_mp9	animation/anims/world/rifle/rifle_mp9/reload_mp9.vnmclip_c	mp9 reload
+shoot_mp9	animation/anims/world/rifle/rifle_mp9/shoot_mp9.vnmclip+non_additive.vnmclip_c	mp9 shoot; Official non-additive companion of an additive pose.
+idle_negev	animation/anims/world/rifle/rifle_negev/idle_negev.vnmclip+non_additive.vnmclip_c	negev idle; Official non-additive companion of an additive pose.
+draw_negev	animation/anims/world/rifle/rifle_negev/draw_negev.vnmclip_c	negev draw
+reload_negev	animation/anims/world/rifle/rifle_negev/reload_negev.vnmclip_c	negev reload
+shoot_negev	animation/anims/world/rifle/rifle_negev/shoot_negev.vnmclip+non_additive.vnmclip_c	negev shoot; Official non-additive companion of an additive pose.
+idle_nova	animation/anims/world/rifle/rifle_nova/idle_nova.vnmclip+non_additive.vnmclip_c	nova idle; Official non-additive companion of an additive pose.
+draw_nova	animation/anims/world/rifle/rifle_nova/draw_nova.vnmclip_c	nova draw
+reload_nova	animation/anims/world/rifle/rifle_nova/reload_nova.vnmclip_c	nova reload
+shoot_nova	animation/anims/world/rifle/rifle_nova/shoot_nova.vnmclip+non_additive.vnmclip_c	nova shoot; Official non-additive companion of an additive pose.
+idle_p90	animation/anims/world/rifle/rifle_p90/idle_p90.vnmclip+non_additive.vnmclip_c	p90 idle; Official non-additive companion of an additive pose.
+draw_p90	animation/anims/world/rifle/rifle_p90/draw_p90.vnmclip_c	p90 draw
+reload_p90	animation/anims/world/rifle/rifle_p90/reload_p90.vnmclip_c	p90 reload
+shoot_p90	animation/anims/world/rifle/rifle_p90/shoot_p90.vnmclip+non_additive.vnmclip_c	p90 shoot; Official non-additive companion of an additive pose.
+idle_sawedoff	animation/anims/world/rifle/rifle_sawedoff/idle_sawedoff.vnmclip+non_additive.vnmclip_c	sawedoff idle; Official non-additive companion of an additive pose.
+draw_sawedoff	animation/anims/world/rifle/rifle_sawedoff/draw_sawedoff.vnmclip_c	sawedoff draw
+reload_sawedoff	animation/anims/world/rifle/rifle_sawedoff/reload_sawedoff.vnmclip_c	sawedoff reload
+shoot_sawedoff	animation/anims/world/rifle/rifle_sawedoff/shoot_sawedoff.vnmclip+non_additive.vnmclip_c	sawedoff shoot; Official non-additive companion of an additive pose.
+idle_scar20	animation/anims/world/rifle/rifle_scar/idle_scar20.vnmclip+non_additive.vnmclip_c	scar20 idle; Official non-additive companion of an additive pose.
+draw_scar20	animation/anims/world/rifle/rifle_scar/draw_scar20.vnmclip_c	scar20 draw
+reload_scar20	animation/anims/world/rifle/rifle_scar/reload_scar20.vnmclip_c	scar20 reload
+shoot_scar20	animation/anims/world/rifle/rifle_scar/shoot_scar20.vnmclip+non_additive.vnmclip_c	scar20 shoot; Official non-additive companion of an additive pose.
+idle_sg556	animation/anims/world/rifle/rifle_sg556/idle_sg556.vnmclip+non_additive.vnmclip_c	sg556 idle; Official non-additive companion of an additive pose.
+draw_sg556	animation/anims/world/rifle/rifle_sg556/draw_sg556.vnmclip_c	sg556 draw
+reload_sg556	animation/anims/world/rifle/rifle_sg556/reload_sg556.vnmclip_c	sg556 reload
+shoot_sg556	animation/anims/world/rifle/rifle_sg556/shoot_sg556.vnmclip+non_additive.vnmclip_c	sg556 shoot; Official non-additive companion of an additive pose.
+idle_ssg08	animation/anims/world/rifle/rifle_ssg08/idle_ssg08.vnmclip+non_additive.vnmclip_c	ssg08 idle; Official non-additive companion of an additive pose.
+draw_ssg08	animation/anims/world/rifle/rifle_ssg08/draw_ssg08.vnmclip_c	ssg08 draw
+reload_ssg08	animation/anims/world/rifle/rifle_ssg08/reload_ssg08.vnmclip_c	ssg08 reload
+shoot_ssg08	animation/anims/world/rifle/rifle_ssg08/shoot_ssg08.vnmclip+non_additive.vnmclip_c	ssg08 shoot; Official non-additive companion of an additive pose.
+idle_ump45	animation/anims/world/rifle/rifle_ump45/idle_ump45.vnmclip+non_additive.vnmclip_c	ump45 idle; Official non-additive companion of an additive pose.
+draw_ump45	animation/anims/world/rifle/rifle_ump45/draw_ump45.vnmclip_c	ump45 draw
+reload_ump45	animation/anims/world/rifle/rifle_ump45/reload_ump45.vnmclip_c	ump45 reload
+shoot_ump45	animation/anims/world/rifle/rifle_ump45/shoot_ump45.vnmclip+non_additive.vnmclip_c	ump45 shoot; Official non-additive companion of an additive pose.
+idle_xm1014	animation/anims/world/rifle/rifle_xm1014/idle_xm1014.vnmclip+non_additive.vnmclip_c	xm1014 idle; Official non-additive companion of an additive pose.
+draw_xm1014	animation/anims/world/rifle/rifle_xm1014/draw_xm1014.vnmclip_c	xm1014 draw
+reload_xm1014	animation/anims/world/rifle/rifle_xm1014/reload_xm1014.vnmclip_c	xm1014 reload
+shoot_xm1014	animation/anims/world/rifle/rifle_xm1014/shoot_xm1014.vnmclip+non_additive.vnmclip_c	xm1014 shoot; Official non-additive companion of an additive pose.
+idle_cz75a	animation/anims/world/pistol/pistol_cz75a/idle_cz75a.vnmclip+non_additive.vnmclip_c	cz75a idle; Official non-additive companion of an additive pose.
+draw_cz75a	animation/anims/world/pistol/pistol_cz75a/draw_cz75a.vnmclip_c	cz75a draw
+reload_cz75a	animation/anims/world/pistol/pistol_cz75a/reload_cz75a.vnmclip_c	cz75a reload
+shoot_cz75a	animation/anims/world/pistol/pistol_cz75a/shoot_cz75.vnmclip+non_additive.vnmclip_c	cz75a shoot; Official source action is shoot_cz75. Official non-additive companion of an additive pose.
+idle_deagle	animation/anims/world/pistol/pistol_deagle/idle_deagle.vnmclip+non_additive.vnmclip_c	deagle idle; Official non-additive companion of an additive pose.
+draw_deagle	animation/anims/world/pistol/pistol_deagle/draw_deagle.vnmclip_c	deagle draw
+reload_deagle	animation/anims/world/pistol/pistol_deagle/reload_deagle.vnmclip_c	deagle reload
+shoot_deagle	animation/anims/world/pistol/pistol_deagle/shoot_deagle.vnmclip+non_additive.vnmclip_c	deagle shoot; Official non-additive companion of an additive pose.
+idle_elite	animation/anims/world/pistol/pistol_elite/idle_elite.vnmclip+non_additive.vnmclip_c	elite idle; Official non-additive companion of an additive pose.
+draw_elite	animation/anims/world/pistol/pistol_elite/draw_elite.vnmclip_c	elite draw
+reload_elite	animation/anims/world/pistol/pistol_elite/reload_elite.vnmclip_c	elite reload
+shoot_elite	animation/anims/world/pistol/pistol_elite/shoot_right1_elite.vnmclip+non_additive.vnmclip_c	elite shoot; Official source action is shoot_right1_elite. Official non-additive companion of an additive pose.
+idle_fiveseven	animation/anims/world/pistol/pistol_fiveseven/idle_fiveseven.vnmclip+non_additive.vnmclip_c	fiveseven idle; Official non-additive companion of an additive pose.
+draw_fiveseven	animation/anims/world/pistol/pistol_fiveseven/draw_fiveseven.vnmclip_c	fiveseven draw
+reload_fiveseven	animation/anims/world/pistol/pistol_fiveseven/reload_fiveseven.vnmclip_c	fiveseven reload
+shoot_fiveseven	animation/anims/world/pistol/pistol_fiveseven/shoot_fiveseven.vnmclip+non_additive.vnmclip_c	fiveseven shoot; Official non-additive companion of an additive pose.
+idle_glock18	animation/anims/world/pistol/pistol_glock/idle_glock.vnmclip+non_additive.vnmclip_c	glock standing hold pose; Official non-additive companion of an additive hold pose.
+draw_glock18	animation/anims/world/pistol/pistol_glock/draw_glock.vnmclip_c	glock standing equip
+reload_glock18	animation/anims/world/pistol/pistol_glock/reload_glock.vnmclip_c	glock standing reload
+shoot_glock18	animation/anims/world/pistol/pistol_glock/shoot_glock.vnmclip+non_additive.vnmclip_c	glock firing gesture; Official non-additive companion of an additive firing clip.
+idle_hkp2000	animation/anims/world/pistol/pistol_hkp2000/idle_hkp.vnmclip+non_additive.vnmclip_c	hkp2000 idle; Official source action is idle_hkp. Official non-additive companion of an additive pose.
+draw_hkp2000	animation/anims/world/pistol/pistol_hkp2000/draw_hkp.vnmclip_c	hkp2000 draw; Official source action is draw_hkp.
+reload_hkp2000	animation/anims/world/pistol/pistol_hkp2000/reload_hkp.vnmclip_c	hkp2000 reload; Official source action is reload_hkp.
+shoot_hkp2000	animation/anims/world/pistol/pistol_hkp2000/shoot_hkp.vnmclip+non_additive.vnmclip_c	hkp2000 shoot; Official source action is shoot_hkp. Official non-additive companion of an additive pose.
+idle_p250	animation/anims/world/pistol/pistol_p250/idle_p250.vnmclip+non_additive.vnmclip_c	p250 idle; Official non-additive companion of an additive pose.
+draw_p250	animation/anims/world/pistol/pistol_p250/draw_p250.vnmclip_c	p250 draw
+reload_p250	animation/anims/world/pistol/pistol_p250/reload_p250.vnmclip_c	p250 reload
+shoot_p250	animation/anims/world/pistol/pistol_p250/shoot_p250.vnmclip+non_additive.vnmclip_c	p250 shoot; Official non-additive companion of an additive pose.
+idle_revolver	animation/anims/world/pistol/pistol_revolver/idle_revolver.vnmclip+non_additive.vnmclip_c	revolver idle; Official non-additive companion of an additive pose.
+draw_revolver	animation/anims/world/pistol/pistol_revolver/draw_revolver.vnmclip_c	revolver draw
+reload_revolver	animation/anims/world/pistol/pistol_revolver/reload_revolver.vnmclip_c	revolver reload
+shoot_revolver	animation/anims/world/pistol/pistol_revolver/shoot_revolver.vnmclip+non_additive.vnmclip_c	revolver shoot; Official non-additive companion of an additive pose.
+idle_tec9	animation/anims/world/pistol/pistol_tec9/idle_tec9.vnmclip+non_additive.vnmclip_c	tec9 idle; Official non-additive companion of an additive pose.
+draw_tec9	animation/anims/world/pistol/pistol_tec9/draw_tec9.vnmclip_c	tec9 draw
+reload_tec9	animation/anims/world/pistol/pistol_tec9/reload_tec9.vnmclip_c	tec9 reload
+shoot_tec9	animation/anims/world/pistol/pistol_tec9/shoot_tec9.vnmclip+non_additive.vnmclip_c	tec9 shoot; Official non-additive companion of an additive pose.
+idle_usp_silencer	animation/anims/world/pistol/pistol_usp/idle_usp.vnmclip+non_additive.vnmclip_c	usp_silencer idle; Official source action is idle_usp. Official non-additive companion of an additive pose.
+draw_usp_silencer	animation/anims/world/pistol/pistol_usp/draw_usp.vnmclip_c	usp_silencer draw; Official source action is draw_usp.
+reload_usp_silencer	animation/anims/world/pistol/pistol_usp/reload_usp.vnmclip_c	usp_silencer reload; Official source action is reload_usp.
+shoot_usp_silencer	animation/anims/world/pistol/pistol_usp/shoot_usp.vnmclip+non_additive.vnmclip_c	usp_silencer shoot; Official source action is shoot_usp. Official non-additive companion of an additive pose.
+walk_rifle	animation/anims/world/rifle/_default_rifle/walk_n_rifle.vnmclip_c	walking n
+run_rifle	animation/anims/world/rifle/_default_rifle/run_n_rifle.vnmclip_c	running n
+walk_pistol	animation/anims/world/pistol/_default_pistol/walk_n_pistol.vnmclip_c	walking n
+run_pistol	animation/anims/world/pistol/_default_pistol/run_n_pistol.vnmclip_c	running n
+fire_pistol	animation/anims/world/pistol/pistol_glock/shoot_glock.vnmclip+non_additive.vnmclip_c	glock firing gesture; Official non-additive companion of an additive firing clip.
+fire_rifle	animation/anims/world/rifle/_default_rifle/shoot_rifle.vnmclip+non_additive.vnmclip_c	generic rifle firing gesture; Official non-additive companion of an additive firing clip.
+hit	animation/anims/world/shared/flinch_chest_pistol.vnmclip+non_additive.vnmclip_c	chest hit response; Official non-additive companion of an additive flinch clip.
+death	animation/anims/world/shared/death_chest_a.vnmclip_c	chest death response
