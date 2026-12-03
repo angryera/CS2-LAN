@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"	"generic.vfx"
+	"F_RENDER_BACKFACES"	"1"
+	"F_TRANSLUCENT"	"1"
+	"F_UNLIT"	"1"
+	"TextureColor"	"materials/particle/blood_drop_color.png"
+	"Compiled Textures"
+	{
+		"g_tColor"	"materials/particle/blood_drop_color_tga_8f277c54.vtex"
+	}
+}

@@ -1,0 +1,93 @@
+{
+  "source": "D:\\Work\\CS2\\.local\\map-exports\\de_dust2\\aa2efe63203f4b3f856cebae1fc45276\\de_dust2.gltf",
+  "sourceBinBytes": 332229964,
+  "maxBinMiB": 50.0,
+  "maxMeshNodes": 300,
+  "maxVertices": 5000000,
+  "parts": [
+    {
+      "gltf": "de_dust2_part_001.gltf",
+      "bin": "de_dust2_part_001.bin",
+      "meshNodes": 300,
+      "vertices": 314736,
+      "binBytes": 20715460
+    },
+    {
+      "gltf": "de_dust2_part_002.gltf",
+      "bin": "de_dust2_part_002.bin",
+      "meshNodes": 300,
+      "vertices": 680908,
+      "binBytes": 43439808
+    },
+    {
+      "gltf": "de_dust2_part_003.gltf",
+      "bin": "de_dust2_part_003.bin",
+      "meshNodes": 300,
+      "vertices": 542154,
+      "binBytes": 35791768
+    },
+    {
+      "gltf": "de_dust2_part_004.gltf",
+      "bin": "de_dust2_part_004.bin",
+      "meshNodes": 300,
+      "vertices": 671027,
+      "binBytes": 46737256
+    },
+    {
+      "gltf": "de_dust2_part_005.gltf",
+      "bin": "de_dust2_part_005.bin",
+      "meshNodes": 300,
+      "vertices": 665857,
+      "binBytes": 44994312
+    },
+    {
+      "gltf": "de_dust2_part_006.gltf",
+      "bin": "de_dust2_part_006.bin",
+      "meshNodes": 300,
+      "vertices": 394645,
+      "binBytes": 24480240
+    },
+    {
+      "gltf": "de_dust2_part_007.gltf",
+      "bin": "de_dust2_part_007.bin",
+      "meshNodes": 300,
+      "vertices": 35991,
+      "binBytes": 3183792
+    },
+    {
+      "gltf": "de_dust2_part_008.gltf",
+      "bin": "de_dust2_part_008.bin",
+      "meshNodes": 300,
+      "vertices": 153887,
+      "binBytes": 11121424
+    },
+    {
+      "gltf": "de_dust2_part_009.gltf",
+      "bin": "de_dust2_part_009.bin",
+      "meshNodes": 300,
+      "vertices": 55737,
+      "binBytes": 4920288
+    },
+    {
+      "gltf": "de_dust2_part_010.gltf",
+      "bin": "de_dust2_part_010.bin",
+      "meshNodes": 300,
+      "vertices": 340949,
+      "binBytes": 25152208
+    },
+    {
+      "gltf": "de_dust2_part_011.gltf",
+      "bin": "de_dust2_part_011.bin",
+      "meshNodes": 300,
+      "vertices": 428972,
+      "binBytes": 27627712
+    },
+    {
+      "gltf": "de_dust2_part_012.gltf",
+      "bin": "de_dust2_part_012.bin",
+      "meshNodes": 268,
+      "vertices": 107768,
+      "binBytes": 6893872
+    }
+  ]
+}

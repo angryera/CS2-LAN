@@ -1,0 +1,266 @@
+{
+  "archive": "D:\\Work\\CS2\\.local\\dust2-complete\\game\\csgo\\pak01_dir.vpk",
+  "svgScale": 4.0,
+  "assets": [
+    {
+      "source": "panorama/images/hud/kill_1.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_1.svg.txt",
+      "svgSha256": "7e0af94553ac3a773073cc1dd4ccc590fe84a5cc07bfe688f0b34b6dbb2263ca",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_1.png",
+      "pngSha256": "a3db35c3a7cf8154b68549f8ffa71d91c767daeb4857fe752bfdd378a9416b59",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_2.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_2.svg.txt",
+      "svgSha256": "480d3bc13d86b7e43ebbcf6498228270893111227ce936cd28da1b434a1140e6",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_2.png",
+      "pngSha256": "9c70562b9dc4d1e9c8d15b21b217ad5703e19392fe2e36bdfaebe9eb08da4a34",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_3.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_3.svg.txt",
+      "svgSha256": "a40db7eba6a1ba96612ed98cf3ac0290d4f59990e212cc87077a527a722c04ef",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_3.png",
+      "pngSha256": "2c350fa46f16ef5c3d67c239cb92cac6ba17cab717399668758589c246109a2e",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_4.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_4.svg.txt",
+      "svgSha256": "e03b9164da9ac5472ea6faff554adf9bfa0e9ccad774cc52fcd9be26f61adf32",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_4.png",
+      "pngSha256": "267e12236c040ff1b889c32a826a5957b349e535de43c8cdb58cf34898181a49",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_5.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_5.svg.txt",
+      "svgSha256": "b21960dadc8a277469b8b92458c88d428d6ed77f34bb195332f64a997421152a",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_5.png",
+      "pngSha256": "324552013ee7620654daf801d9bf028e68a41f04324911df3bdb50f02f8977e1",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_extra.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_extra.svg.txt",
+      "svgSha256": "305c76c7fecbec93ec4e3b075705e4655cfeedba50424d94c8530681b42d83d2",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_extra.png",
+      "pngSha256": "1eba849a954fccaf3de9c971d6e1508465342b8aa242cff92e037fc1f8467ca9",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_mask.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_mask.svg.txt",
+      "svgSha256": "2b7e506305b2ca3762b4ab011a4a9789167bb7c42a1dd7138f63dc2e93d9c0b5",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_mask.png",
+      "pngSha256": "5f8eaae05e9758b56a79f2c5bee522f99fb6b14a837d711417ddc55156de476c",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_default.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_default.svg.txt",
+      "svgSha256": "7cfef6a26ec43da2f3d46706ea82a11fec503625742cec60cfb83281aaf62079",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_default.png",
+      "pngSha256": "9d70d8609d0a7d635b4c32ebe7cf481b21fdd737b2561c4bdb7791c6666e55b9",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_headshot.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_headshot.svg.txt",
+      "svgSha256": "192a5750f2d74e1ee387cf848563fe5dd9f092471d5458a456b37d1ecb000e79",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_headshot.png",
+      "pngSha256": "9adabf71a22e46b118de38ab6f605db807323c6922b0f443c6a11857726f3fd3",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_blast.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_blast.svg.txt",
+      "svgSha256": "44302b524c3dc4a7aed1767678c3d7874356a1a130f99e4091753e4dcf4e442a",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_blast.png",
+      "pngSha256": "c535b678790c32b5342a2cc81406aaf5118ba09b1837957c4224325ea10b610a",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_burn.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_burn.svg.txt",
+      "svgSha256": "137fc043ff042811557bbd0468f2789362a336edfde8217138d2090a5370c1a3",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_burn.png",
+      "pngSha256": "d2b35e6d7f3e921554a139915a53f67a730b73bf3e690c1d541f830812b4ef44",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_grenade.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_grenade.svg.txt",
+      "svgSha256": "8bab3901dd026dcbce10fab82af814e0afebe441219a086a70f875a2ca093d19",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_grenade.png",
+      "pngSha256": "a34e603207d7003e137bd20436860fda065b87d3e709c8db41f3c340b1f97141",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_shock.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_shock.svg.txt",
+      "svgSha256": "f8190604a6ed34a2d33d8326a984c24e1cf7f0cdd93bc7f64707f2836b9488cd",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_shock.png",
+      "pngSha256": "ae0adac1fd96e86cbba165738137954a8b26a05b2c0b41e6c4d229e449ae6cff",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/kill_pip_slash.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/kill_pip_slash.svg.txt",
+      "svgSha256": "c96878614d6ca8569f6a02a591193ec2a361a09852bbec1dceceeeeca1ef5751",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/kill_pip_slash.png",
+      "pngSha256": "dbd774a62aef2b34a8eccb69174d9733dc13766e306dbe3800b4a01ed023ef0a",
+      "dimensions": [
+        192,
+        504
+      ]
+    },
+    {
+      "source": "panorama/images/hud/ammo_reserve_magazine.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/ammo_reserve_magazine.svg.txt",
+      "svgSha256": "922432c975fdc03b5b9b93df9f245fbfe25473218a57562d68171fe5cfd01819",
+      "png": "UnityProject/Assets/Resources/Hud/Icons/ammo_reserve_magazine.png",
+      "pngSha256": "7cfd7a61449ee7d11de23dd653bdafbb5f3adaaaf3cc696dd067aaa8d543af43",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "source": "panorama/images/hud/ammo_reserve_banana_mag.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/ammo_reserve_banana_mag.svg.txt",
+      "svgSha256": "585d05b96018e97ac9ec071800a15d8703d4e42a16e209a618412e108131fce4",
+      "png": "UnityProject/Assets/Resources/Hud/Icons/ammo_reserve_banana_mag.png",
+      "pngSha256": "f17a3b8b4c8908a9628f03d20d6b5e59c9db92f21a1a0b51b068b8eed1724c3d",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "source": "panorama/images/hud/ammo_reserve_shotgun_shell.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/ammo_reserve_shotgun_shell.svg.txt",
+      "svgSha256": "a679323c8f3a998ee09d44ab58d7349b06f6b5c8280fe9fd819f056a596c6555",
+      "png": "UnityProject/Assets/Resources/Hud/Icons/ammo_reserve_shotgun_shell.png",
+      "pngSha256": "47cb4dac2c1064d7e882c6d9ccd83ef4b77fffc69ce4b5ece6afb806d687b3fc",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "source": "panorama/images/hud/ammo_reserve_box.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/ammo_reserve_box.svg.txt",
+      "svgSha256": "362f072b2cff17089906de7ca5515128b3e42675a68a8b1906f2a570c2cab057",
+      "png": "UnityProject/Assets/Resources/Hud/Icons/ammo_reserve_box.png",
+      "pngSha256": "9f6663be161b6eca8f293fbee8ff60e5da3b254937fffeb6d66bb3d11cca3267",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "source": "panorama/images/icons/ui/buyzone.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/icons/ui/buyzone.svg.txt",
+      "svgSha256": "d95681455f21e6186193244b31278dad0f9a339c4049c3f1d558205437c8de2d",
+      "png": "UnityProject/Assets/Resources/Hud/Icons/buyzone.png",
+      "pngSha256": "c34101f01e1be65f61833313a0e461a6f44681225735044b923c22545ba54666",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "source": "panorama/images/hud/weapon_pip.vsvg_c",
+      "svg": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/images/hud/weapon_pip.svg.txt",
+      "svgSha256": "dbd6d10193103520079a55f854bd1f7366fcbb2c25f092cf466765d50d6fe3c6",
+      "png": "UnityProject/Assets/Resources/Hud/Icons/weapon_pip.png",
+      "pngSha256": "1fbf197ecda35c5f2405f09ca6c06e2c57134ccfafd911d4df11ac30462777c0",
+      "dimensions": [
+        216,
+        216
+      ]
+    },
+    {
+      "source": "panorama/layout/hud/hudhealthammocenter.vxml_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/layout/hud/hudhealthammocenter.xml.txt",
+      "sha256": "f65909dc6d2d0e257bd6f4f7cbcd2c71453001f76c5c8bafd4e603377c415839"
+    },
+    {
+      "source": "panorama/styles/hud/hudhealthammocenter.vcss_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/styles/hud/hudhealthammocenter.css.txt",
+      "sha256": "2b70790a55d110d2a06f1bd613a03df16c2dfaf6acc26f4822c212fba9e166b9"
+    },
+    {
+      "source": "panorama/styles/hud/hud.vcss_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/styles/hud/hud.css.txt",
+      "sha256": "076f46aff7e2ac78bd3de6c124e290c22c42f40900af07d7b589f32bcbd573a4"
+    },
+    {
+      "source": "panorama/layout/hud/hudmoney.vxml_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/layout/hud/hudmoney.xml.txt",
+      "sha256": "52f4f696361fd5681da4bb0b3a3437087ff0327b3423c2fc2d8fc9cb2afc2d0a"
+    },
+    {
+      "source": "panorama/styles/hud/hudmoney.vcss_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/styles/hud/hudmoney.css.txt",
+      "sha256": "2a28ab10a24ed7e6f6d31130d4121680486292d4c8934e07a9e5239ca36a2b53"
+    },
+    {
+      "source": "panorama/layout/hud/hudweaponselection.vxml_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/layout/hud/hudweaponselection.xml.txt",
+      "sha256": "113d909f2eb269d0ce159bdbce18b59ab78f62642dc8ebfe862dda25d602f166"
+    },
+    {
+      "source": "panorama/styles/hud/hudweaponselection.vcss_c",
+      "text": "UnityProject/Assets/CS2Source/HudKillFlags/panorama/styles/hud/hudweaponselection.css.txt",
+      "sha256": "3647f66c9b43527a4fbcd781b86775132fa4a29649d9183c2f78681d8470619e"
+    },
+    {
+      "source": "panorama/images/backgrounds/bluedots_large_png.vtex_c",
+      "png": "UnityProject/Assets/Resources/Hud/KillFlags/bluedots_large.png",
+      "pngSha256": "cd1b24ddf365d84584b7317fbcc7ce8d04245be7c899b88efaea06768f73087b"
+    }
+  ]
+}

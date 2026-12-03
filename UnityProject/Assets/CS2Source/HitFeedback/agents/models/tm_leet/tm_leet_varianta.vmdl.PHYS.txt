@@ -1,0 +1,1473 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+	m_nFlags = 0
+	m_nRefCounter = 0
+	m_bonesHash = 
+	[
+		475370876, 2883344725, 609771703, 2098558004,
+		1462898209, 162587645, 322482005, 1291619918,
+		730178398, 1258956371, 542075771, 2305728263,
+		3782808388, 1135864906, 236023422,
+	]
+	m_boneNames = 
+	[
+		"leg_upper_l",
+		"leg_lower_l",
+		"leg_upper_r",
+		"leg_lower_r",
+		"head_0",
+		"pelvis",
+		"spine_2",
+		"arm_upper_l",
+		"arm_lower_l",
+		"arm_upper_r",
+		"arm_lower_r",
+		"hand_l",
+		"hand_r",
+		"ankle_l",
+		"ankle_r",
+	]
+	m_indexNames = 
+	[
+		13, 14, 8, 10,
+		7, 9, 11, 12,
+		4, 1, 3, 0,
+		2, 5, 6,
+	]
+	m_indexHash = 
+	[
+		5, 14, 6, 0,
+		10, 2, 8, 13,
+		9, 7, 4, 3,
+		11, 1, 12,
+	]
+	m_bindPose = 
+	[
+		[
+			0.014461, -0.965637, -0.259492, -1.940069,
+			0.039629, -0.258761, 0.965128, 3.694237,
+			-0.99911, -0.02424, 0.034526, 39.053436,
+		],
+		[
+			-0.109454, -0.959523, -0.259492, -1.681181,
+			0.006129, -0.261707, 0.965128, 4.403714,
+			-0.993973, 0.104047, 0.034526, 21.166424,
+		],
+		[
+			-0.014461, 0.965637, 0.259492, -1.940069,
+			0.039629, -0.258762, 0.965128, -3.694222,
+			0.99911, 0.02424, -0.034526, 39.053387,
+		],
+		[
+			0.109454, 0.959523, 0.259492, -1.681175,
+			0.006129, -0.261707, 0.965128, -4.403697,
+			0.993973, -0.104047, -0.034526, 21.166384,
+		],
+		[
+			-0.0, 1.000001, -0.0, -1.364967,
+			-0.0, 0.0, 1.000001, 0.000009,
+			1.000001, 0.0, 0.0, 70.784607,
+		],
+		[
+			0.0, 1.0, 0.0, -2.85355,
+			0.0, 0.0, 1.0, 0.000008,
+			1.0, 0.0, 0.0, 42.824821,
+		],
+		[
+			-0.184082, 0.982911, 0.0, -2.30318,
+			0.0, -0.0, 1.0, 0.000008,
+			0.982911, 0.184082, -0.0, 52.542385,
+		],
+		[
+			-0.098449, 0.983105, -0.154323, -3.338699,
+			0.638102, -0.056636, -0.767868, 7.179974,
+			-0.763634, -0.174069, -0.621744, 61.655308,
+		],
+		[
+			0.294459, 0.943124, -0.154323, -4.499117,
+			0.564942, -0.30203, -0.767869, 14.701249,
+			-0.770804, 0.138922, -0.621745, 52.654373,
+		],
+		[
+			0.098449, -0.983105, 0.154323, -3.338699,
+			0.638102, -0.056636, -0.767868, -7.179958,
+			0.763634, 0.17407, 0.621744, 61.655315,
+		],
+		[
+			-0.294459, -0.943125, 0.154323, -4.499125,
+			0.564942, -0.30203, -0.767869, -14.70123,
+			0.770805, -0.138922, 0.621745, 52.654385,
+		],
+		[
+			0.224717, -0.145018, -0.963576, -1.235766,
+			0.512443, -0.823495, 0.243444, 20.962238,
+			-0.828801, -0.548482, -0.110739, 44.111897,
+		],
+		[
+			-0.224717, 0.145017, 0.963577, -1.235775,
+			0.512444, -0.823495, 0.243443, -20.96225,
+			0.828801, 0.548483, 0.110739, 44.11195,
+		],
+		[
+			0.852949, 0.46935, 0.228452, -3.535027,
+			0.205625, 0.100158, -0.973493, 4.507515,
+			-0.47979, 0.877314, -0.011081, 4.331259,
+		],
+		[
+			-0.852949, -0.46935, -0.228452, -3.535023,
+			0.205624, 0.100158, -0.973493, -4.507493,
+			0.47979, -0.877315, 0.01108, 4.331264,
+		],
+	]
+	m_parts = 
+	[
+		{
+			m_nFlags = 0
+			m_flMass = 35.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 3.901958, 0.0, 0.269713 ],
+								[ 16.18115, 0.0, 0.266649 ],
+							]
+							m_flRadius = 4.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 25.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ -1.267832, 0.0, 0.271905 ],
+								[ 17.395945, -0.013783, 0.445297 ],
+							]
+							m_flRadius = 4.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 35.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ -3.746644, 0.954926, -0.202416 ],
+								[ -15.910505, 0.515027, -0.280735 ],
+							]
+							m_flRadius = 4.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 25.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 1.754834, 0.0, -0.486214 ],
+								[ -17.393562, 0.714657, -0.285032 ],
+							]
+							m_flRadius = 4.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 12.0
+			m_rnShape = 
+			{
+				m_spheres = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Sphere = 
+						{
+							m_vCenter = [ 2.61314, 0.396103, 0.0 ]
+							m_flRadius = 5.0
+						}
+					},
+				]
+				m_capsules = [  ]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 3.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 50.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ -1.020988, 1.016835, 0.0 ],
+								[ 8.890408, 0.545862, 0.0 ],
+							]
+							m_flRadius = 7.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 50.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 0.0, 0.0, 0.0 ],
+								[ 9.874312, 0.470632, 0.0 ],
+							]
+							m_flRadius = 7.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 7.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 0.0, 0.0, 0.0 ],
+								[ 11.801615, 0.0, 0.000001 ],
+							]
+							m_flRadius = 3.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 7.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 0.0, 0.0, 0.0 ],
+								[ 12.028038, 0.0, 0.609469 ],
+							]
+							m_flRadius = 2.7
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 7.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 0.0, 0.0, 0.0 ],
+								[ -11.8016, 0.0, 0.000001 ],
+							]
+							m_flRadius = 3.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 7.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ 0.0, 0.0, 0.0 ],
+								[ -12.028, 0.0, -0.779665 ],
+							]
+							m_flRadius = 2.7
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 3.0
+			m_rnShape = 
+			{
+				m_spheres = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Sphere = 
+						{
+							m_vCenter = [ 3.453312, 1.471839, 0.0 ]
+							m_flRadius = 3.0
+						}
+					},
+				]
+				m_capsules = [  ]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 1.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 3.0
+			m_rnShape = 
+			{
+				m_spheres = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Sphere = 
+						{
+							m_vCenter = [ -3.53448, -1.722921, 0.0 ]
+							m_flRadius = 3.0
+						}
+					},
+				]
+				m_capsules = [  ]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 1.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 3.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ -0.166774, -2.314008, 0.0 ],
+								[ 8.453588, 1.821742, 0.0 ],
+							]
+							m_flRadius = 2.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+		{
+			m_nFlags = 0
+			m_flMass = 3.0
+			m_rnShape = 
+			{
+				m_spheres = [  ]
+				m_capsules = 
+				[
+					{
+						m_nCollisionAttributeIndex = 0
+						m_nSurfacePropertyIndex = 0
+						m_UserFriendlyName = ""
+						m_bUserFriendlyNameSealed = false
+						m_bUserFriendlyNameLong = false
+						m_nToolMaterialHash = 0
+						m_Capsule = 
+						{
+							m_vCenter = 
+							[
+								[ -8.742064, -1.770272, 0.0 ],
+								[ 0.05791, 2.422145, 0.0 ],
+							]
+							m_flRadius = 2.0
+						}
+					},
+				]
+				m_hulls = [  ]
+				m_meshes = [  ]
+				m_CollisionAttributeIndices = [  ]
+			}
+			m_nCollisionAttributeIndex = 0
+			m_nReserved = 0
+			m_flInertiaScale = 7.0
+			m_flLinearDamping = 0.0
+			m_flAngularDamping = 2.0
+			m_flLinearDrag = 1.0
+			m_flAngularDrag = 1.0
+			m_bOverrideMassCenter = false
+			m_vMassCenterOverride = [ 0.0, 0.0, 0.0 ]
+		},
+	]
+	m_shapeMarkups = [  ]
+	m_constraints2 = [  ]
+	m_joints = 
+	[
+		{
+			m_nType = 4
+			m_nBody1 = 5
+			m_nBody2 = 0
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				-3.72179, 0.868114, 3.702766, 1.0,
+				-0.018673, -0.042247, -0.998839, 0.013646,
+			]
+			m_Frame2 = 
+			[
+				-0.049871, 0.040397, 0.021726, 1.0,
+				0.172875, -0.001198, 0.020045, 0.984739,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.261799
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -1.277581
+				m_flMax = 0.619941
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.377159
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 5
+			m_nBody2 = 2
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				-3.78297, 0.94017, -3.695687, 1.0,
+				-0.042183, -0.054625, 0.997167, 0.029909,
+			]
+			m_Frame2 = 
+			[
+				-0.011966, 0.025868, 0.005917, 1.0,
+				-0.018718, -0.18434, 0.982328, 0.026448,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.261799
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -1.214749
+				m_flMax = 0.607375
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.369587
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 3
+			m_nBody1 = 0
+			m_nBody2 = 1
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				16.964308, 0.0, -0.0, 1.0,
+				0.0, -0.0, 0.014572, 0.999894,
+			]
+			m_Frame2 = 
+			[
+				-0.930893, 0.120332, 0.000002, 1.0,
+				0.0, 0.0, -0.049684, 0.998765,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = false
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 1.919862
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.157109
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 3
+			m_nBody1 = 2
+			m_nBody2 = 3
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				-16.979637, 0.15707, -0.0, 1.0,
+				0.0, -0.0, -0.997171, 0.07516,
+			]
+			m_Frame2 = 
+			[
+				0.935818, 0.037403, -0.000007, 1.0,
+				-0.0, -0.0, -0.99994, 0.010954,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = false
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 1.570796
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.150405
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 5
+			m_nBody2 = 6
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				9.705558, 0.544618, -0.00586, 1.0,
+				-0.004744, 0.008854, -0.102925, 0.994638,
+			]
+			m_Frame2 = 
+			[
+				-0.01074, -0.007864, -0.00586, 1.0,
+				-0.005542, 0.008378, -0.010544, 0.999894,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.220086
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.090059
+				m_flMax = 0.580147
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.188982
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 6
+			m_nBody2 = 4
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				15.00771, 2.811402, 0.000001, 1.0,
+				-0.175944, 0.685144, 0.149853, 0.690772,
+			]
+			m_Frame2 = 
+			[
+				-2.973442, -0.937498, 0.000007, 1.0,
+				-0.111859, 0.698474, 0.085359, 0.701667,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.436332
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.698132
+				m_flMax = 0.698132
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.686486
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 6
+			m_nBody2 = 7
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				9.199223, 0.444445, 7.168648, 1.0,
+				-0.183978, -0.20451, -0.247053, 0.929135,
+			]
+			m_Frame2 = 
+			[
+				0.006212, -0.218563, 0.036007, 1.0,
+				-0.455082, 0.770343, 0.040719, 0.444764,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.785398
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.436332
+				m_flMax = 0.0
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.201158
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 7
+			m_nBody2 = 8
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				11.519842, -0.0, 0.0, 1.0,
+				0.0, -0.0, 0.220546, 0.975377,
+			]
+			m_Frame2 = 
+			[
+				-0.245787, 0.104622, -0.000012, 1.0,
+				0.0, 0.0, 0.021155, 0.999776,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.130027
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.188496
+				m_flMax = 0.890118
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.162143
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 6
+			m_nBody2 = 9
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				9.199223, 0.444445, -7.164406, 1.0,
+				-0.852023, 0.442259, 0.24299, 0.139356,
+			]
+			m_Frame2 = 
+			[
+				-0.003512, 0.218326, -0.039285, 1.0,
+				-0.052091, -0.445118, 0.612358, 0.651287,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.785398
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.436332
+				m_flMax = 0.0
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.201252
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 9
+			m_nBody2 = 10
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				-11.619724, 0.056485, -0.001204, 1.0,
+				-0.0, -0.0, -0.974007, 0.226519,
+			]
+			m_Frame2 = 
+			[
+				0.175994, -0.013535, -0.001198, 1.0,
+				-0.0, 0.0, -0.999628, 0.027281,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.130027
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.219911
+				m_flMax = 1.193805
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.160442
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 8
+			m_nBody2 = 11
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				11.505754, -0.0, 0.211595, 1.0,
+				0.0, 0.0, 0.0, 1.0,
+			]
+			m_Frame2 = 
+			[
+				0.439324, 0.174652, -0.019276, 1.0,
+				-0.694287, 0.051539, -0.009467, 0.717789,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.139626
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.279078
+				m_flMax = 0.578577
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.290728
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 10
+			m_nBody2 = 12
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				-12.454871, 0.0, -0.680309, 1.0,
+				0.0, 0.0, 0.957191, 0.289457,
+			]
+			m_Frame2 = 
+			[
+				-1.424093, -0.560583, 0.062668, 1.0,
+				-0.151633, 0.679483, 0.684321, 0.21683,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.139626
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.175755
+				m_flMax = 0.733562
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.220126
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 1
+			m_nBody2 = 13
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				16.935984, 0.015055, 0.0, 1.0,
+				-0.0, -0.0, -0.577902, 0.816106,
+			]
+			m_Frame2 = 
+			[
+				-0.01437, -0.004639, 0.000535, 1.0,
+				-0.999397, -0.028456, 0.019645, 0.003142,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.10472
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.397935
+				m_flMax = 0.492183
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.381493
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+		{
+			m_nType = 4
+			m_nBody1 = 3
+			m_nBody2 = 14
+			m_nFlags = 0
+			m_Frame1 = 
+			[
+				-16.958132, -0.000001, 0.000001, 1.0,
+				-0.0, 0.0, 0.839252, 0.543743,
+			]
+			m_Frame2 = 
+			[
+				-0.008063, 0.01932, 0.000426, 1.0,
+				-0.012796, -0.99972, -0.002329, 0.019758,
+			]
+			m_bEnableCollision = false
+			m_bIsLinearConstraintDisabled = false
+			m_bIsAngularConstraintDisabled = false
+			m_bEnableLinearLimit = false
+			m_LinearLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.0
+			}
+			m_bEnableLinearMotor = false
+			m_vLinearTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxForce = 0.0
+			m_bEnableSwingLimit = true
+			m_SwingLimit = 
+			{
+				m_flMin = 0.0
+				m_flMax = 0.087266
+			}
+			m_bEnableTwistLimit = true
+			m_TwistLimit = 
+			{
+				m_flMin = -0.429351
+				m_flMax = 0.460767
+			}
+			m_bEnableAngularMotor = false
+			m_vAngularTargetVelocity = [ 0.0, 0.0, 0.0 ]
+			m_flMaxTorque = 0.0
+			m_flLinearFrequency = 0.0
+			m_flLinearDampingRatio = 0.0
+			m_flAngularFrequency = 0.0
+			m_flAngularDampingRatio = 0.0
+			m_flFriction = 0.392921
+			m_flElasticity = 0.0
+			m_flElasticDamping = 1.0
+			m_flPlasticity = 0.0
+			m_Tag = ""
+		},
+	]
+	m_pFeModel = null
+	m_boneParents = 
+	[
+		0, 1, 2, 3,
+		4, 5, 6, 7,
+		8, 9, 10, 11,
+		12, 13, 14,
+	]
+	m_surfacePropertyHashes = [ 242403237 ]
+	m_collisionAttributes = 
+	[
+		{
+			m_nIncludeDetailLayerCount = 0
+			m_CollisionGroup = 1977497166
+			m_InteractAs = [  ]
+			m_InteractWith = [  ]
+			m_InteractExclude = [  ]
+			m_DetailLayers = [  ]
+			m_CollisionGroupString = "default"
+			m_InteractAsStrings = [  ]
+			m_InteractWithStrings = [  ]
+			m_InteractExcludeStrings = [  ]
+			m_DetailLayerStrings = [  ]
+		},
+	]
+	m_debugPartNames = [  ]
+	m_embeddedKeyvalues = ""
+}

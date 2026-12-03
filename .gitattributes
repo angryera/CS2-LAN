@@ -1,0 +1,8 @@
+# Keep only files at or above 50 MiB in Git LFS.
+# Add future files of this size explicitly before committing them.
+UnityProject/Assets/Lightmaps/de_dust2/irradiance.exr filter=lfs diff=lfs merge=lfs -text
+UnityProject/Assets/Lightmaps/de_dust2_irradiance.exr filter=lfs diff=lfs merge=lfs -text
+UnityProject/Assets/Lightmaps/de_inferno/irradiance.exr filter=lfs diff=lfs merge=lfs -text
+UnityProject/Assets/Lightmaps/de_inferno/lightmap_query_data.kv3 filter=lfs diff=lfs merge=lfs -text
+UnityProject/Assets/Lightmaps/de_nuke/irradiance.exr filter=lfs diff=lfs merge=lfs -text
+UnityProject/Assets/Skies/de_inferno.exr filter=lfs diff=lfs merge=lfs -text

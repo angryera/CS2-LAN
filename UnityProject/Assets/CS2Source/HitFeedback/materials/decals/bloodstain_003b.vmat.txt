@@ -1,0 +1,10 @@
+"Layer0"
+{
+	"shader"	"csgo_decalmodulate.vfx"
+	"F_OVERLAY"	"1"
+	"TextureColor"	"materials/decals/bloodstain_003b_color.png"
+	"Compiled Textures"
+	{
+		"g_tColor"	"materials/decals/bloodstain_003b_color_tga_3955c45c.vtex"
+	}
+}

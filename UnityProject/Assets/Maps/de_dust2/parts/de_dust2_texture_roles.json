@@ -1,0 +1,2229 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "uri": "agave_plant_01_color_psd_333685f.png",
+      "role": "color"
+    },
+    {
+      "uri": "agave_plant_01_vmat_g_tnormal_31e5bc20.png",
+      "role": "normal"
+    },
+    {
+      "uri": "antenna_card_color_psd_75f7b6da.png",
+      "role": "color"
+    },
+    {
+      "uri": "bombsite_x_spray_color_psd_34b5fb84.png",
+      "role": "color"
+    },
+    {
+      "uri": "concrete_10_normal_psd_d6a32d9f.png",
+      "role": "normal"
+    },
+    {
+      "uri": "crates_dishes_color_psd_2a63f9ca.png",
+      "role": "color"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1010357841.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1021399798.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1148299904.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1157989072.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1167136172.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1187058124.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1200791963.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1213818407.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1218176539.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1242444106.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1250643880.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1271062716.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1273169243.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1292609574.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1299688247.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1302104600.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1317103917.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_13184115.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1377991049.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1403662869.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_140555090.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1417523330.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1424824604.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1426582533.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_150311156.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1505513643.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1506850689.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_153061797.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_154096029.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1542682840.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1564539086.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1581134913.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1588629284.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1620150576.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1625454489.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1643710827.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1666004161.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1687866564.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_171884568.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1753722031.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1770113075.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1794548365.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1836031754.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1858892083.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_1995041254.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2004037917.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2007815181.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2044144973.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2046759526.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2047768664.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2076315961.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2076643031.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2107695344.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2112775325.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2141651469.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2197535578.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2213347209.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2228013241.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2235909960.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2268063634.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2300359436.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2327257712.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2350839968.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2352103699.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_235727940.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2377988571.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2385461345.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_238948418.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2401798684.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2511080633.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2513938682.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2524401212.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2533346050.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2562995603.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2573714987.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2586850870.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2630552573.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_264754471.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2652380334.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2662041873.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2699910383.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_270256919.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2786867282.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2794066299.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_281379396.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2850168686.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2869017147.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2896811976.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2904990195.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2926634503.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2931364520.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2932230013.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_2947041955.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3008655543.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_300910423.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3022583917.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3029119692.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3032608729.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3091618117.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3146601441.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3198008050.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3231143979.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3245984034.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3247635026.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3279776694.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3284259001.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3314612402.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3319847422.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3337008828.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3348588537.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3375897497.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3427988991.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3465059711.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3491585641.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3542490240.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3553171507.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3576448325.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3590085108.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3596050541.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3627023868.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3699966704.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3714369810.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3757056679.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3778702349.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3790495258.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3794971938.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3794988754.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3808014680.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3839634952.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3853174812.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3854262255.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3907392433.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3910534542.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3930251941.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3967167401.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3972197673.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_3996600971.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4070828719.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4087960986.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4154882644.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4162184672.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4177614189.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4208998172.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4235774711.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4240458516.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4246723208.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4251566813.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4264680677.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4273479909.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_4291358804.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_478544901.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_509226327.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_518202790.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_52103172.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_570034059.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_603834428.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_625962093.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_72075755.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_737678802.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_788384914.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_812769251.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_851012463.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_873437188.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_901231389.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_901254019.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_914617810.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_922456403.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_927979980.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_948138820.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_957649903.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_974016316.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_ao_tga_559f1ac6_orm_9848668.png",
+      "role": "data"
+    },
+    {
+      "uri": "default_normal_tga_7be39f77.png",
+      "role": "normal"
+    },
+    {
+      "uri": "default_normal_tga_7be61377.png",
+      "role": "normal"
+    },
+    {
+      "uri": "default_selfillum_tga_e58fcf1c.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_300d_color_psd_9a165602.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_300d_mask_rough_tga_ea322e15.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_300d_wheel_color_psd_ed809751.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_300d_wheel_normal_psd_ff9e00e1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_ac_unit_color_psd_92b3d01.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_access_panel_01_color_psd_b5598448.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_access_panel_02_color_psd_1e3cad47.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_access_panel_03_color_psd_d796c737.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_arch_01_color_tga_fb22148.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_arch_01_normal_tga_aed07b7d.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_arch_01_pattern_color_psd_ca5f68de.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_arch_01_pattern_normal_tga_57450178.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_arch_02_color_psd_ca8f99aa.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_arch_02_normal_psd_735a9842.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_arch_03_color_psd_5982627a.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_arch_03_color_tga_d6f18df2.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_arch_03_normal_tga_9836a216.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_awning_02_color_psd_2f32824b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_awning_02_normal_tga_61660ed.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_awning_fabric_01_color_psd_e88d4599.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_awning_fabric_01_normal_tga_3f1b9409.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_awning_fabric_frame_01_color_psd_74b2b17c.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_awning_fabric_ripped_01_color_psd_789780ed.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_awning_fabric_ripped_01_normal_tga_3ba54039.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_bicycle_color_psd_bfc90d7a.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_bicycle_tint_rough_tga_9f49a37b.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_breeze_blocks_01_color_psd_3acccac7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_breeze_blocks_01_normal_tga_40ad7456.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_broken_building_color_psd_e12c99b3.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_broken_building_normal_psd_a2e6887f.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_car_wreck_color_psd_3fb931c5.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_car_wreck_color_vmat_g_tnormal_d52512a9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_car_wreck_interior_color_psd_c2392e28.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_car_wreck_interior_normal_psd_f9d8da81.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_cart_cloth_color_psd_662536b8.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_cart_color_psd_847804a8.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_cart_color_vmat_g_tnormal_2984f4a9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_ceiling_light_01_color_psd_bb39eaf3.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_cell_tower_color_psd_25661be4.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_chainlink_fence_001_color_psd_f6c093f1.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_chainlink_fence_cover_001_color_psd_c922a0ad.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_chainlink_fence_wire_001_mip0_color_tga_5081421d.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_construction_site_01_color_psd_6a83384.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_construction_site_01_normal_tga_57a69f11.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_curbs_001_color_psd_7314f1e8.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_curbs_001_painted_color_psd_eadf6b61.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_detruis_sacks_02_color_psd_86dd2078.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_detruis_sacks_02_normal_psd_d8be7b82.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_detruis_sacks_color_psd_ea7c8220.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_detruis_sacks_normal_psd_79e01735.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_01_color_psd_bb1ca1b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_01_normal_tga_f47b8530.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_02_color_psd_8e2d5aa0.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_02_normal_tga_b2ef72b8.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_03_color_psd_a36c4d9b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_03_normal_tga_87b281a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_04_color_psd_f5665b8.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_04_normal_tga_ce715fef.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_05_color_psd_73f554b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_05_normal_tga_b37addec.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_06_color_psd_8beee1b1.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_06_colorb_color_psd_df303f3f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_06_normal_tga_f2a41ff1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_46x106_07_color_psd_89730f95.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_46x106_07_normal_tga_badaf49a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_80x128_01_bars_color_tga_87687f5e.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_80x128_01_bars_normal_tga_d5e1c8d7.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_80x128_01_color_psd_6c6b8dc1.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_80x128_01_normal_tga_54cd980e.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_80x128_02_color_psd_4cd320db.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_80x128_02_normal_tga_ba2ceb9d.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_80x128_03_color_psd_628c05bb.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_80x128_03_normal_tga_11442ba7.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_80x128_04_color_psd_7f84ce17.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_80x128_04_frame_color_tga_923c675e.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_80x128_04_frame_normal_tga_2f927386.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_80x128_04_normal_tga_752c096.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_door_arch_01_color_psd_8c35fb8f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_arch_01_color_tga_5c47c93c.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_door_arch_01_normal_tga_26ec7b14.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_doorframes_01_color_psd_c72ae82b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_doorframes_01_normal_tga_b84da9b9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_doorframes_02_color_psd_1899ebdd.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_doorframes_02_normal_tga_7788ae0b.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_doorframes_03_color_psd_9a98f63.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_doorframes_03_normal_tga_dc11f7b3.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_electric_panel_color_psd_9bd01950.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_electric_panel_cover_color_rough_tga_fd3f0d22.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_electric_panel_cover_color_tga_b372de09.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_electrical_powerbox_color_psd_cbfbae75.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_electrical_powerbox_tint_rough_tga_b0f62700.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_flatbed_truck_color_psd_502df81f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_flatbed_truck_mask_rough_tga_ff04f0a9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_flatbed_truck_wheels_color_psd_c468dd1d.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_flatbed_truck_wheels_normal_psd_7be8fc1f.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_garbage_container_color_psd_391c9fcd.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_garbage_dumpster_color_psd_e30ab3b6.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_garbage_dumpster_color_rough_psd_c7fe64f.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_garbage_dumpster_signage_color_tga_7818e5d7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_grain_basket_color_psd_f12de1db.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_grain_basket_normal_psd_3e589d6c.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_hanging_light_02_color_psd_5d9a2d2e.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_hanging_light_02_color_selfillum_tga_34ed8907.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_hanging_light_02_color_tga_45a48fdd.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_hanging_light_02_normal_tga_12824507.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_hotel_arch001_color_psd_dacb926f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_hotel_arch001_normal_psd_381543b2.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_hr_oil_drum_color_psd_5cbba118.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_hr_oil_drum_normal_psd_13e08791.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_block_lifter_color_psd_ac90ecc6.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_block_lifter_normal_tga_a93d454d.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_ceiling_color_psd_84097df2.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_ceiling_normal_tga_5aaac840.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_ladder_color_psd_4ae5a47d.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_ladder_normal_tga_21455576.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_mudbrick_piles_color_psd_8568df5a.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_mudbrick_piles_normal_tga_9046f586.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_rock_wall_color_psd_b409098f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_rock_wall_normal_tga_116a96a1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_rooftrim_01_color_psd_42110850.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_rooftrim_01_normal_tga_5e2072f8.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_small_rocks_color_psd_471a7ae7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_small_rocks_normal_tga_bd2d7c36.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_tarp_04_color_psd_cdeb6a3f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_tarp_04_normal_tga_1d18d3d5.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_window_insets_01_color_psd_704366f2.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_window_insets_01_normal_tga_6e51205d.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_windows_01_color_psd_79e34ecd.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_windows_01_normal_tga_a4cdea1f.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_wood_forms_color_psd_36a7a9e0.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_wood_forms_normal_tga_78f9a74e.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_wood_planks_color_psd_9108b195.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_wood_planks_normal_tga_1c51acbb.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_kasbah_wood_platform_color_psd_2bda54d1.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_kasbah_wood_platform_normal_tga_8d89d6fe.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_laundry_pole_01_color_psd_853ef665.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_laundry_pole_01_normal_tga_fcf2f63a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_light_pole_02_color_psd_6d1f9327.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_light_pole_02_mask_rough_tga_d44c72a1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_light_pole_color_psd_ed17edef.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_light_pole_mask_rough_tga_3835755.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_manhole_concrete_color_psd_b269b35b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_metal_panels_01_color_psd_9eebf38.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_metal_panels_01_normal_tga_913c1ceb.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_metal_panels_01_rusty_alpha_color_psd_5817110d.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_metal_panels_01_rusty_alpha_color_psd_fae92f51.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_mudbrick_bombsite_gap_color_psd_fed3d9d7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_mudbrick_bombsite_gap_normal_tga_d76f1ee6.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_mudbrick_crumbling_wall_color_psd_9b3b1d94.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_mudbrick_crumbling_wall_normal_tga_2dd38e2c.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_mudbrick_edges_color_psd_5ae3def2.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_mudbrick_edges_normal_tga_d02f1382.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_mudbrick_plaster_color_psd_5dfeb031.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_mudbrick_plaster_normal_tga_3135bebf.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_mudbrick_transition_normal_tga_658319f0.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_ornate_lanterns_01_color_psd_643fcca4.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_ornate_lanterns_01_normal_tga_7ac78e41.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_panel_paint_patch_color_tga_3213628c.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_patio_chair_color_psd_f6618825.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_patio_chair_tint_rough_tga_1ec95229.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_patio_umbrella_color_psd_6e45e3a.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_patio_umbrella_tint_rough_tga_a8af58fe.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_pottery_color_psd_4b018c95.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_pottery_normal_psd_45babe84.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_propane_cylinder_01_color_psd_6d58e372.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_propane_cylinder_01_tint_rough_tga_b4a6c7d1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_propane_cylinder_02_color_psd_a8de1af7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_propane_cylinder_02_tint_rough_tga_daea3503.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_r5_color_psd_39048664.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_r5_mask_rough_tga_19d6fa6a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_restaurant_sign_02_color_psd_5fcd0ddb.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_restaurant_sign_02_mask_rough_tga_42da63c0.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_rollupdoor_frame_01_color_psd_508c65af.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_rollupdoor_frame_01_normal_tga_78d19de8.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_rooftop_01_color_psd_b6cfde23.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_rooftop_shingles_color_psd_9e0e30d0.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_satellite_dish_color_psd_4821290f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shelf_01_color_psd_8a092135.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_01_painted_color_psd_43e62a4b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_01_wood_color_psd_2067ad8e.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_01_wood_normal_tga_6d022dac.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shipping_crate_01_wood_normal_tga_9a3f4f4c.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shipping_crate_01_wood_normal_tga_c0e63af1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shipping_crate_02_painted_color_psd_5ad3b955.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_02_wood_color_psd_8022293a.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_02_wood_normal_tga_5c6979f2.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shipping_crate_02_wood_normal_tga_cde58b27.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shipping_crate_tarp_01_color_psd_2a6933b6.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_tarp_01_normal_tga_d96fad34.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shipping_crate_tarp_02_color_psd_3bee22c6.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shipping_crate_tarp_02_normal_tga_b899fc33.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_shop_sign_02_color_psd_cce5cd17.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_shop_sign_02_mask_rough_tga_54252018.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_terracotta_02_color_psd_fb17f7af.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_terracotta_03_color_psd_7dd267b2.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_terracotta_color_psd_29266c7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_trap_door_color_psd_14c2210b.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_trap_door_color_vmat_g_tnormal_d52512a9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_trash_bag_02_color_psd_f70dd540.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_trash_bag_02_normal_psd_6d424a19.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_trash_bag_color_psd_9be5cc5d.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_trash_bag_normal_tga_8ebc31e4.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_vehicle_glass_opaque_color_psd_615258b1.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_vehicle_glass_opaque_mask_rough_psd_695492aa.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_wall_vents_01_color_psd_6ef61358.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_wall_vents_01_normal_tga_cd6dc5b9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_weeds_01_color_psd_75512acc.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_weeds_01_vmat_g_tnormal_d52512a9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_window_bars_metal_01_color_psd_db1f46ff.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_bars_metal_01_color_psd_f802efec.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_bars_metal_01_colorb_color_psd_4fef6888.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_bars_metal_01_colorb_color_tga_9e2db58e.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_bars_metal_01_normal_tga_5691d15.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_window_frame_stone_01_color_psd_a6b43a54.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_frame_stone_01_color_tga_576f2bb7.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_frame_stone_01_normal_tga_344b1ea3.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_window_frame_wood_01_color_psd_a9d8a195.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_window_frame_wood_01_normal_tga_1b9c2f7.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_windows_01_color_psd_7cbc43f.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_windows_01_normal_tga_86ae752c.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_windows_low_color_psd_88092595.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_wire_attachments_01_color_psd_33718711.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_wire_attachments_01_normal_tga_6dfc1db.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_wires_01_color_psd_50357cbe.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_wires_01_normal_tga_338262e1.png",
+      "role": "normal"
+    },
+    {
+      "uri": "dust_wood_pallet_color_psd_956938dc.png",
+      "role": "color"
+    },
+    {
+      "uri": "dust_wood_pallet_normal_tga_7bee11e8.png",
+      "role": "normal"
+    },
+    {
+      "uri": "grape_leaves_01_color_psd_660252bb.png",
+      "role": "color"
+    },
+    {
+      "uri": "grape_leaves_01_vmat_g_tnormal_53b47c48.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_asphalt_06_color_psd_153a7cd9.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_bracket001_color_psd_1fd3edc1.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_bracket001_normal_psd_bad036e5.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_breeze_block_01_color_psd_26bc55a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_brick_ground_02_color_psd_ad854784.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_brick_ground_04_color_psd_b5d8334a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_building_ornament_color_psd_785e9596.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_concrete_02_color_psd_53d432d2.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_concrete_04_color_psd_7570a74d.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_decal_mudbrick_wear_01_color_psd_4a3a0ad0.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_decal_road_striping_color_psd_3c1a7134.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_floortile_03_color_psd_6e2e6189.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_ground_dirt_rough_01_color_psd_a9b467d7.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_ground_dirt_rough_02_color_psd_1fef26ef.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_ground_stone_01_color_psd_38d17003.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_arch002_color_psd_22d37ba0.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_arch002_normal_psd_1d5c2baf.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_arch003_color_psd_e77ad3a9.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_arch003_normal_psd_5f536b6a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_column001_color_psd_3516e5a3.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_column001_normal_psd_b8897a19.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_merlon001_color_psd_89f67428.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_merlon001_normal_psd_6ec58d9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_merlon002_color_psd_d8c30d34.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_merlon002_normal_psd_df7ba653.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_merlon003_color_psd_292aec2c.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_merlon003_normal_psd_563e45a5.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_niche001_color_psd_409f1687.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_niche001_normal_psd_69322471.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_stairs001_color_psd_5d182c89.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_stairs001_normal_psd_93c14485.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_kasbah_stairs002_color_psd_ff21ab16.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_kasbah_stairs002_normal_psd_ed6d04eb.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_metal_trim_01_color_psd_1fc73036.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_mudbrick_plaster_rough_01_color_psd_62e66d87.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_mudbrick_plaster_rough_01_color_psd_aefd1156.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_mudbrick_wall_plaster_smooth_01_color_tga_c628780e.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_overlay_sign_01_color_psd_f45ae7ec.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_overlay_sign_01_vmat_g_tlayer1ambientocclusion_9782fd5c_orm_532895658.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_overlay_sign_02_color_psd_4179acc6.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_overlay_sign_03_color_psd_44180c6a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_overlay_sign_04_color_psd_2825937b.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_overlay_sign_05_color_psd_3e5db6b7.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_05_color_psd_c25bc3a3.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_05b_color_psd_8b443cbf.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_05c_color_psd_77224eec.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_06_color_psd_3b670aaf.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_06b_color_psd_d0ddc2ff.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_06b_vmat_g_tlayer1ambientocclusion_9782fd5c_orm_3863425890.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_plaster_06c_color_psd_570be460.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_08_color_psd_189f8334.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_08b_color_psd_c48a6736.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_09_color_psd_99a0efd0.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_09b_color_psd_4b94e860.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_09c_color_psd_f7d3dabd.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_11b_color_psd_633afb89.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_12_color_psd_e7cfaa7d.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_12b_color_psd_2c6dd5d7.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_12c_color_psd_56c5a53.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_13b_color_psd_c1f11836.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_15_color_psd_d9a670cc.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_15b2_color_psd_289bd7b1.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_15b_color_psd_c196e944.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_15c_color_psd_d44a5db8.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_17_color_psd_e3c2fa8e.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_17b_color_psd_5828bfdc.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_17c_color_psd_fa95076f.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_18_color_psd_4100325a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_18b_color_psd_5b3997de.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_18c_color_psd_c838b784.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_20_color_psd_edbb9ea3.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_20b_color_psd_8e8dbb87.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_01_color_tga_6f061fcf.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_02_color_tga_3a34d796.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_03_color_psd_b6c4d9f7.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_roof_trim001_color_psd_2c339568.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_roof_trim001_normal_psd_95ad4e12.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_sand_02_color_psd_755e7eb9.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_sidewalk01_color_psd_d0d4ec5a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_sidewalk01b_color_psd_f35591a1.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_stairs001_color_psd_29c20c39.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_stairs001_normal_psd_1541fcbf.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_stairs002_color_psd_b9a83ebd.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_stairs002_normal_psd_c954de60.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_stairs003_color_psd_8f50421a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_stairs003_normal_psd_92a9faba.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_stone_ground_01_color_psd_60cf381d.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_tile_01_color_psd_8fa5e519.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_tile_02_color_psd_3f539f25.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_tile_03_color_psd_e0078021.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_tire001_color_psd_1ef33bb8.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_tire001_normal_psd_f8c4c139.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_trim_overlay_psd_92cba63e.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_wall_trim001_color_psd_47637529.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_wall_trim001_normal_psd_7bfedc72.png",
+      "role": "normal"
+    },
+    {
+      "uri": "hr_dust_wood_ceiling01_color_psd_a09b2466.png",
+      "role": "color"
+    },
+    {
+      "uri": "metal_corrugated03b_color_tga_a2aaa5f5.png",
+      "role": "color"
+    },
+    {
+      "uri": "nuke_concrete_barrier_ao_psd_6ff77244_orm_412326978.png",
+      "role": "data"
+    },
+    {
+      "uri": "nuke_concrete_barrier_color_psd_2ab82dea.png",
+      "role": "color"
+    },
+    {
+      "uri": "nuke_concrete_barrier_rough_psd_af9cb2d5.png",
+      "role": "normal"
+    },
+    {
+      "uri": "olive_bark_01_color_psd_6af689a3.png",
+      "role": "color"
+    },
+    {
+      "uri": "olive_branch_01_color_psd_203a55d5.png",
+      "role": "color"
+    },
+    {
+      "uri": "olive_branch_01_vmat_g_tnormal_53b47c48.png",
+      "role": "normal"
+    },
+    {
+      "uri": "palm_bark_01_color_psd_69667e.png",
+      "role": "color"
+    },
+    {
+      "uri": "palm_bark_01_normal_psd_a61ea3b7.png",
+      "role": "normal"
+    },
+    {
+      "uri": "palm_frond_01_color_psd_84620c87.png",
+      "role": "color"
+    },
+    {
+      "uri": "palm_frond_01_normal_psd_a522c2c0.png",
+      "role": "normal"
+    },
+    {
+      "uri": "palm_frond_01_vmat_g_tambientocclusion_9782fd5c_orm_3462399420.png",
+      "role": "data"
+    },
+    {
+      "uri": "power_pole_02_color_psd_b9c2c3c7.png",
+      "role": "color"
+    },
+    {
+      "uri": "power_pole_03_color_psd_f579d966.png",
+      "role": "color"
+    },
+    {
+      "uri": "power_pole_03_mask_rough_tga_af0b4a20.png",
+      "role": "normal"
+    },
+    {
+      "uri": "power_pole_color_psd_3094dac8.png",
+      "role": "color"
+    },
+    {
+      "uri": "power_pole_insulators_color_psd_2db5df2.png",
+      "role": "color"
+    },
+    {
+      "uri": "power_pole_insulators_mask_rough_tga_5e797d8b.png",
+      "role": "normal"
+    },
+    {
+      "uri": "sagebrush_01_color_psd_d5b0e1d7.png",
+      "role": "color"
+    },
+    {
+      "uri": "satellite_dish_card_color_psd_b1e772f0.png",
+      "role": "color"
+    },
+    {
+      "uri": "sign004_color_psd_1f57d1c8.png",
+      "role": "color"
+    },
+    {
+      "uri": "sign006_color_psd_fe22aad1.png",
+      "role": "color"
+    },
+    {
+      "uri": "sign_bracket001_color_psd_6d2ffdf3.png",
+      "role": "color"
+    },
+    {
+      "uri": "sign_directional001_color_psd_15d9bdba.png",
+      "role": "color"
+    },
+    {
+      "uri": "sign_streets001_color_psd_d0f6e08a.png",
+      "role": "color"
+    },
+    {
+      "uri": "soccerball001_color_psd_b458144a.png",
+      "role": "color"
+    },
+    {
+      "uri": "soccerball001_normal_psd_3d3051f8.png",
+      "role": "normal"
+    },
+    {
+      "uri": "street_lamp_01_color_psd_20829c4f.png",
+      "role": "color"
+    },
+    {
+      "uri": "street_lamp_01_mask_rough_tga_b5d1a2ce.png",
+      "role": "normal"
+    },
+    {
+      "uri": "street_lamp_02_color_psd_c59ed7f6.png",
+      "role": "color"
+    },
+    {
+      "uri": "street_lamp_02_mask_rough_tga_774de494.png",
+      "role": "normal"
+    },
+    {
+      "uri": "street_lamp_03_color_psd_579002cb.png",
+      "role": "color"
+    },
+    {
+      "uri": "street_lamp_03_mask_rough_tga_1154c99a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "street_lantern_01_color_psd_55c0d0e.png",
+      "role": "color"
+    },
+    {
+      "uri": "street_lantern_01_mask_rough_tga_b03fb9f6.png",
+      "role": "normal"
+    },
+    {
+      "uri": "street_lantern_02_ao_psd_bd8305af_orm_1212718044.png",
+      "role": "data"
+    },
+    {
+      "uri": "street_lantern_02_color_psd_136d37a6.png",
+      "role": "color"
+    },
+    {
+      "uri": "street_lantern_02_normal_psd_da8d778a.png",
+      "role": "normal"
+    },
+    {
+      "uri": "street_lantern_03_color_psd_cf9c90d0.png",
+      "role": "color"
+    },
+    {
+      "uri": "street_lantern_03_color_rough_tga_7f9c3983.png",
+      "role": "normal"
+    },
+    {
+      "uri": "sumac_01_color_psd_c0a41d34.png",
+      "role": "color"
+    },
+    {
+      "uri": "sumac_01_vmat_g_tnormal_31e5bc20.png",
+      "role": "normal"
+    },
+    {
+      "uri": "tarpkit_01_color_tga_18d62141.png",
+      "role": "color"
+    },
+    {
+      "uri": "tarpkit_01_normal_tga_664d5611.png",
+      "role": "normal"
+    },
+    {
+      "uri": "wall_stain001_color_psd_9c6b7b87.png",
+      "role": "color"
+    },
+    {
+      "uri": "weeds_cressa_01_color_psd_6657f607.png",
+      "role": "color"
+    },
+    {
+      "uri": "weeds_cressa_01_vmat_g_tnormal_d52512a9.png",
+      "role": "normal"
+    },
+    {
+      "uri": "wooden_fruit_crate_01_color_psd_8c92a3a7.png",
+      "role": "color"
+    },
+    {
+      "uri": "zebra_grass_01_color_psd_a9fe0757.png",
+      "role": "color"
+    },
+    {
+      "uri": "zebra_grass_01_vmat_g_tnormal_31e5bc20.png",
+      "role": "normal"
+    }
+  ]
+}

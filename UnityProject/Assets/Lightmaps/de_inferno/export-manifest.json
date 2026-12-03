@@ -1,0 +1,4412 @@
+﻿{
+    "map":  "de_inferno",
+    "exportedUtc":  "2026-11-12T19:02:54.2143829Z",
+    "sourceVpk":  "D:\\Work\\CS2\\.local\\dust2-complete\\game\\csgo\\maps\\de_inferno.vpk",
+    "resourceCount":  123,
+    "files":  [
+                  {
+                      "path":  "debug_chart_color.png",
+                      "bytes":  5284158
+                  },
+                  {
+                      "path":  "directional_irradiance.png",
+                      "bytes":  20945395
+                  },
+                  {
+                      "path":  "direct_light_shadows.png",
+                      "bytes":  11393278
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025118_octree.dat",
+                      "bytes":  41489
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025119_octree.dat",
+                      "bytes":  62672
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025120_octree.dat",
+                      "bytes":  49131
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025121_octree.dat",
+                      "bytes":  55760
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025122_octree.dat",
+                      "bytes":  59503
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025123_octree.dat",
+                      "bytes":  58138
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025124_octree.dat",
+                      "bytes":  50136
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025125_octree.dat",
+                      "bytes":  60434
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025126_octree.dat",
+                      "bytes":  64114
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025127_octree.dat",
+                      "bytes":  27355
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025128_octree.dat",
+                      "bytes":  32405
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025129_octree.dat",
+                      "bytes":  53887
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025130_octree.dat",
+                      "bytes":  37664
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025131_octree.dat",
+                      "bytes":  23392
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025132_octree.dat",
+                      "bytes":  17987
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025133_octree.dat",
+                      "bytes":  56402
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025134_octree.dat",
+                      "bytes":  45304
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025135_octree.dat",
+                      "bytes":  49191
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025136_octree.dat",
+                      "bytes":  47465
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025137_octree.dat",
+                      "bytes":  62383
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025138_octree.dat",
+                      "bytes":  68146
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025139_octree.dat",
+                      "bytes":  68794
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025140_octree.dat",
+                      "bytes":  59140
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025141_octree.dat",
+                      "bytes":  62162
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025142_octree.dat",
+                      "bytes":  49335
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025143_octree.dat",
+                      "bytes":  64978
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025144_octree.dat",
+                      "bytes":  50276
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025145_octree.dat",
+                      "bytes":  31319
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025146_octree.dat",
+                      "bytes":  36581
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025147_octree.dat",
+                      "bytes":  54023
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025148_octree.dat",
+                      "bytes":  65838
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025149_octree.dat",
+                      "bytes":  32618
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025150_octree.dat",
+                      "bytes":  29374
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025151_octree.dat",
+                      "bytes":  41267
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025152_octree.dat",
+                      "bytes":  23898
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025153_octree.dat",
+                      "bytes":  68865
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025154_octree.dat",
+                      "bytes":  66920
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025155_octree.dat",
+                      "bytes":  62092
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025156_octree.dat",
+                      "bytes":  40039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025157_octree.dat",
+                      "bytes":  47749
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025158_octree.dat",
+                      "bytes":  69296
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025159_octree.dat",
+                      "bytes":  40762
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025160_octree.dat",
+                      "bytes":  43284
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025161_octree.dat",
+                      "bytes":  64616
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025162_octree.dat",
+                      "bytes":  67641
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025163_octree.dat",
+                      "bytes":  67281
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025164_octree.dat",
+                      "bytes":  62170
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025165_octree.dat",
+                      "bytes":  61306
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025166_octree.dat",
+                      "bytes":  63172
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025167_octree.dat",
+                      "bytes":  51140
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025168_octree.dat",
+                      "bytes":  64687
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025169_octree.dat",
+                      "bytes":  50708
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025170_octree.dat",
+                      "bytes":  24690
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025171_octree.dat",
+                      "bytes":  24329
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025172_octree.dat",
+                      "bytes":  65912
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025173_octree.dat",
+                      "bytes":  66633
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025174_octree.dat",
+                      "bytes":  54536
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025175_octree.dat",
+                      "bytes":  26709
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025176_octree.dat",
+                      "bytes":  64904
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025177_octree.dat",
+                      "bytes":  42131
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025178_octree.dat",
+                      "bytes":  68577
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025179_octree.dat",
+                      "bytes":  68145
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025180_octree.dat",
+                      "bytes":  67785
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025181_octree.dat",
+                      "bytes":  58275
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025182_octree.dat",
+                      "bytes":  52219
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025183_octree.dat",
+                      "bytes":  41627
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025184_octree.dat",
+                      "bytes":  46468
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025185_octree.dat",
+                      "bytes":  17482
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025186_octree.dat",
+                      "bytes":  22962
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025187_octree.dat",
+                      "bytes":  25844
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025188_octree.dat",
+                      "bytes":  64686
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025189_octree.dat",
+                      "bytes":  68434
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025190_octree.dat",
+                      "bytes":  18349
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025191_octree.dat",
+                      "bytes":  63822
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025192_octree.dat",
+                      "bytes":  67858
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025193_octree.dat",
+                      "bytes":  68002
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025194_octree.dat",
+                      "bytes":  40974
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025195_octree.dat",
+                      "bytes":  60867
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025196_octree.dat",
+                      "bytes":  39466
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025197_octree.dat",
+                      "bytes":  66272
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025198_octree.dat",
+                      "bytes":  38239
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025199_octree.dat",
+                      "bytes":  65410
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025200_octree.dat",
+                      "bytes":  39102
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025201_octree.dat",
+                      "bytes":  618
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025202_octree.dat",
+                      "bytes":  69513
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025203_octree.dat",
+                      "bytes":  19069
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025204_octree.dat",
+                      "bytes":  20726
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025205_octree.dat",
+                      "bytes":  63823
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025206_octree.dat",
+                      "bytes":  21232
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025207_octree.dat",
+                      "bytes":  40402
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025208_octree.dat",
+                      "bytes":  68721
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025209_octree.dat",
+                      "bytes":  32979
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025210_octree.dat",
+                      "bytes":  35499
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025211_octree.dat",
+                      "bytes":  55246
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025212_octree.dat",
+                      "bytes":  68650
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025213_octree.dat",
+                      "bytes":  66632
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025214_octree.dat",
+                      "bytes":  5231
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025215_octree.dat",
+                      "bytes":  67930
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025216_octree.dat",
+                      "bytes":  64903
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025217_octree.dat",
+                      "bytes":  46670
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025218_octree.dat",
+                      "bytes":  2203
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025219_octree.dat",
+                      "bytes":  5807
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025220_octree.dat",
+                      "bytes":  27067
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025221_octree.dat",
+                      "bytes":  3500
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025222_octree.dat",
+                      "bytes":  69802
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025223_octree.dat",
+                      "bytes":  66634
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025224_octree.dat",
+                      "bytes":  48691
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025225_octree.dat",
+                      "bytes":  42924
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025226_octree.dat",
+                      "bytes":  56185
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025227_octree.dat",
+                      "bytes":  39104
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025228_octree.dat",
+                      "bytes":  66417
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025229_octree.dat",
+                      "bytes":  67785
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025230_octree.dat",
+                      "bytes":  36873
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025231_octree.dat",
+                      "bytes":  34781
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025232_octree.dat",
+                      "bytes":  8691
+                  },
+                  {
+                      "path":  "env_light_probe_volume_1806025233_octree.dat",
+                      "bytes":  48543
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z000.png",
+                      "bytes":  10487
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z001.png",
+                      "bytes":  10487
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z002.png",
+                      "bytes":  11035
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z003.png",
+                      "bytes":  11826
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z004.png",
+                      "bytes":  12639
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z005.png",
+                      "bytes":  13560
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z006.png",
+                      "bytes":  14546
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z007.png",
+                      "bytes":  14970
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z008.png",
+                      "bytes":  15073
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z009.png",
+                      "bytes":  14852
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z010.png",
+                      "bytes":  14884
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z011.png",
+                      "bytes":  14871
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z012.png",
+                      "bytes":  14114
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z013.png",
+                      "bytes":  12982
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z014.png",
+                      "bytes":  11822
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z015.png",
+                      "bytes":  10163
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z016.png",
+                      "bytes":  8819
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z017.png",
+                      "bytes":  7972
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z018.png",
+                      "bytes":  7300
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z019.png",
+                      "bytes":  6905
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z020.png",
+                      "bytes":  7183
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z021.png",
+                      "bytes":  7196
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z022.png",
+                      "bytes":  6997
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z023.png",
+                      "bytes":  6820
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z024.png",
+                      "bytes":  6425
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z025.png",
+                      "bytes":  6058
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z026.png",
+                      "bytes":  5744
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z027.png",
+                      "bytes":  5508
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z028.png",
+                      "bytes":  4973
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z029.png",
+                      "bytes":  4484
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z030.png",
+                      "bytes":  3808
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z031.png",
+                      "bytes":  3260
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z032.png",
+                      "bytes":  3023
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z033.png",
+                      "bytes":  2755
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z034.png",
+                      "bytes":  2386
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z035.png",
+                      "bytes":  2109
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z036.png",
+                      "bytes":  2806
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z037.png",
+                      "bytes":  2633
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z038.png",
+                      "bytes":  2580
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z039.png",
+                      "bytes":  2429
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z040.png",
+                      "bytes":  2294
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z041.png",
+                      "bytes":  2088
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z042.png",
+                      "bytes":  2012
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z043.png",
+                      "bytes":  2026
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z044.png",
+                      "bytes":  2075
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z045.png",
+                      "bytes":  2040
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z046.png",
+                      "bytes":  1990
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z047.png",
+                      "bytes":  1941
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z048.png",
+                      "bytes":  2059
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z049.png",
+                      "bytes":  2056
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z050.png",
+                      "bytes":  1964
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z051.png",
+                      "bytes":  2052
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z052.png",
+                      "bytes":  2030
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z053.png",
+                      "bytes":  1887
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z054.png",
+                      "bytes":  1812
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z055.png",
+                      "bytes":  1642
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z056.png",
+                      "bytes":  1318
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z057.png",
+                      "bytes":  1301
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z058.png",
+                      "bytes":  1019
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z059.png",
+                      "bytes":  547
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z060.png",
+                      "bytes":  520
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z061.png",
+                      "bytes":  544
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z062.png",
+                      "bytes":  544
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z063.png",
+                      "bytes":  225
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z064.png",
+                      "bytes":  8611
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z065.png",
+                      "bytes":  8611
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z066.png",
+                      "bytes":  8884
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z067.png",
+                      "bytes":  10239
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z068.png",
+                      "bytes":  10113
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z069.png",
+                      "bytes":  10411
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z070.png",
+                      "bytes":  10496
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z071.png",
+                      "bytes":  10773
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z072.png",
+                      "bytes":  10642
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z073.png",
+                      "bytes":  10462
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z074.png",
+                      "bytes":  10257
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z075.png",
+                      "bytes":  10031
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z076.png",
+                      "bytes":  9821
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z077.png",
+                      "bytes":  9631
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z078.png",
+                      "bytes":  9208
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z079.png",
+                      "bytes":  9125
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z080.png",
+                      "bytes":  8520
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z081.png",
+                      "bytes":  7754
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z082.png",
+                      "bytes":  7113
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z083.png",
+                      "bytes":  6803
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z084.png",
+                      "bytes":  6592
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z085.png",
+                      "bytes":  6364
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z086.png",
+                      "bytes":  5879
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z087.png",
+                      "bytes":  5517
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z088.png",
+                      "bytes":  5384
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z089.png",
+                      "bytes":  4677
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z090.png",
+                      "bytes":  3665
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z091.png",
+                      "bytes":  2860
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z092.png",
+                      "bytes":  2152
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z093.png",
+                      "bytes":  1435
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z094.png",
+                      "bytes":  922
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z095.png",
+                      "bytes":  849
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z096.png",
+                      "bytes":  654
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z097.png",
+                      "bytes":  437
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z098.png",
+                      "bytes":  441
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z099.png",
+                      "bytes":  443
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z100.png",
+                      "bytes":  434
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z101.png",
+                      "bytes":  371
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z102.png",
+                      "bytes":  350
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z103.png",
+                      "bytes":  338
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z104.png",
+                      "bytes":  294
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z105.png",
+                      "bytes":  294
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z106.png",
+                      "bytes":  294
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z107.png",
+                      "bytes":  225
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z108.png",
+                      "bytes":  6988
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z109.png",
+                      "bytes":  6988
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z110.png",
+                      "bytes":  7273
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z111.png",
+                      "bytes":  7419
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z112.png",
+                      "bytes":  7207
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z113.png",
+                      "bytes":  6831
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z114.png",
+                      "bytes":  6745
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z115.png",
+                      "bytes":  6222
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z116.png",
+                      "bytes":  6292
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z117.png",
+                      "bytes":  5810
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z118.png",
+                      "bytes":  5308
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z119.png",
+                      "bytes":  4861
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z120.png",
+                      "bytes":  5041
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z121.png",
+                      "bytes":  4826
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z122.png",
+                      "bytes":  4692
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z123.png",
+                      "bytes":  4220
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z124.png",
+                      "bytes":  4565
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z125.png",
+                      "bytes":  4305
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z126.png",
+                      "bytes":  3812
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z127.png",
+                      "bytes":  3733
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z128.png",
+                      "bytes":  3373
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z129.png",
+                      "bytes":  3310
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z130.png",
+                      "bytes":  3089
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z131.png",
+                      "bytes":  2663
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z132.png",
+                      "bytes":  2253
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z133.png",
+                      "bytes":  2146
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z134.png",
+                      "bytes":  1321
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z135.png",
+                      "bytes":  1070
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z136.png",
+                      "bytes":  541
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z137.png",
+                      "bytes":  225
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z138.png",
+                      "bytes":  225
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_dlshd_z139.png",
+                      "bytes":  225
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z000.exr",
+                      "bytes":  194931
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z001.exr",
+                      "bytes":  194931
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z002.exr",
+                      "bytes":  195916
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z003.exr",
+                      "bytes":  198265
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z004.exr",
+                      "bytes":  199922
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z005.exr",
+                      "bytes":  201956
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z006.exr",
+                      "bytes":  202014
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z007.exr",
+                      "bytes":  201551
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z008.exr",
+                      "bytes":  201340
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z009.exr",
+                      "bytes":  199635
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z010.exr",
+                      "bytes":  197557
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z011.exr",
+                      "bytes":  195428
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z012.exr",
+                      "bytes":  190406
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z013.exr",
+                      "bytes":  184242
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z014.exr",
+                      "bytes":  177299
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z015.exr",
+                      "bytes":  168078
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z016.exr",
+                      "bytes":  163312
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z017.exr",
+                      "bytes":  160006
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z018.exr",
+                      "bytes":  157835
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z019.exr",
+                      "bytes":  155032
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z020.exr",
+                      "bytes":  153700
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z021.exr",
+                      "bytes":  152136
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z022.exr",
+                      "bytes":  150958
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z023.exr",
+                      "bytes":  148544
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z024.exr",
+                      "bytes":  145507
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z025.exr",
+                      "bytes":  142918
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z026.exr",
+                      "bytes":  140452
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z027.exr",
+                      "bytes":  137131
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z028.exr",
+                      "bytes":  130627
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z029.exr",
+                      "bytes":  127626
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z030.exr",
+                      "bytes":  124603
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z031.exr",
+                      "bytes":  122344
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z032.exr",
+                      "bytes":  114256
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z033.exr",
+                      "bytes":  111661
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z034.exr",
+                      "bytes":  109239
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z035.exr",
+                      "bytes":  108191
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z036.exr",
+                      "bytes":  128810
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z037.exr",
+                      "bytes":  128346
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z038.exr",
+                      "bytes":  127020
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z039.exr",
+                      "bytes":  125857
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z040.exr",
+                      "bytes":  119385
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z041.exr",
+                      "bytes":  119257
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z042.exr",
+                      "bytes":  118050
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z043.exr",
+                      "bytes":  116877
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z044.exr",
+                      "bytes":  111354
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z045.exr",
+                      "bytes":  110827
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z046.exr",
+                      "bytes":  109951
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z047.exr",
+                      "bytes":  109632
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z048.exr",
+                      "bytes":  81477
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z049.exr",
+                      "bytes":  81067
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z050.exr",
+                      "bytes":  80906
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z051.exr",
+                      "bytes":  80945
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z052.exr",
+                      "bytes":  37851
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z053.exr",
+                      "bytes":  37837
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z054.exr",
+                      "bytes":  37958
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z055.exr",
+                      "bytes":  37858
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z056.exr",
+                      "bytes":  30016
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z057.exr",
+                      "bytes":  29546
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z058.exr",
+                      "bytes":  28656
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z059.exr",
+                      "bytes":  28509
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z060.exr",
+                      "bytes":  12926
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z061.exr",
+                      "bytes":  12925
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z062.exr",
+                      "bytes":  12925
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z063.exr",
+                      "bytes":  12925
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z064.exr",
+                      "bytes":  176184
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z065.exr",
+                      "bytes":  176184
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z066.exr",
+                      "bytes":  176676
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z067.exr",
+                      "bytes":  179085
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z068.exr",
+                      "bytes":  179836
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z069.exr",
+                      "bytes":  179715
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z070.exr",
+                      "bytes":  179299
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z071.exr",
+                      "bytes":  178487
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z072.exr",
+                      "bytes":  179041
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z073.exr",
+                      "bytes":  178321
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z074.exr",
+                      "bytes":  178078
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z075.exr",
+                      "bytes":  177291
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z076.exr",
+                      "bytes":  174585
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z077.exr",
+                      "bytes":  173723
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z078.exr",
+                      "bytes":  172734
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z079.exr",
+                      "bytes":  171182
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z080.exr",
+                      "bytes":  153912
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z081.exr",
+                      "bytes":  152342
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z082.exr",
+                      "bytes":  150270
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z083.exr",
+                      "bytes":  148053
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z084.exr",
+                      "bytes":  144567
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z085.exr",
+                      "bytes":  142968
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z086.exr",
+                      "bytes":  140285
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z087.exr",
+                      "bytes":  137125
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z088.exr",
+                      "bytes":  130842
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z089.exr",
+                      "bytes":  126653
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z090.exr",
+                      "bytes":  121475
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z091.exr",
+                      "bytes":  115454
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z092.exr",
+                      "bytes":  105830
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z093.exr",
+                      "bytes":  102295
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z094.exr",
+                      "bytes":  99587
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z095.exr",
+                      "bytes":  99483
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z096.exr",
+                      "bytes":  52154
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z097.exr",
+                      "bytes":  52230
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z098.exr",
+                      "bytes":  51981
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z099.exr",
+                      "bytes":  52076
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z100.exr",
+                      "bytes":  12844
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z101.exr",
+                      "bytes":  12712
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z102.exr",
+                      "bytes":  12660
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z103.exr",
+                      "bytes":  12378
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z104.exr",
+                      "bytes":  8750
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z105.exr",
+                      "bytes":  8937
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z106.exr",
+                      "bytes":  8937
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z107.exr",
+                      "bytes":  8937
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z108.exr",
+                      "bytes":  112633
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z109.exr",
+                      "bytes":  112633
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z110.exr",
+                      "bytes":  113223
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z111.exr",
+                      "bytes":  113798
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z112.exr",
+                      "bytes":  113492
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z113.exr",
+                      "bytes":  113401
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z114.exr",
+                      "bytes":  112747
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z115.exr",
+                      "bytes":  111605
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z116.exr",
+                      "bytes":  111003
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z117.exr",
+                      "bytes":  110329
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z118.exr",
+                      "bytes":  108955
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z119.exr",
+                      "bytes":  106985
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z120.exr",
+                      "bytes":  90715
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z121.exr",
+                      "bytes":  89589
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z122.exr",
+                      "bytes":  88556
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z123.exr",
+                      "bytes":  87059
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z124.exr",
+                      "bytes":  88727
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z125.exr",
+                      "bytes":  87110
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z126.exr",
+                      "bytes":  86556
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z127.exr",
+                      "bytes":  86366
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z128.exr",
+                      "bytes":  68260
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z129.exr",
+                      "bytes":  67164
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z130.exr",
+                      "bytes":  66613
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z131.exr",
+                      "bytes":  65860
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z132.exr",
+                      "bytes":  39711
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z133.exr",
+                      "bytes":  39335
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z134.exr",
+                      "bytes":  39099
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z135.exr",
+                      "bytes":  39005
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z136.exr",
+                      "bytes":  7318
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z137.exr",
+                      "bytes":  7318
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z138.exr",
+                      "bytes":  7318
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z139.exr",
+                      "bytes":  7318
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z140.exr",
+                      "bytes":  190500
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z141.exr",
+                      "bytes":  190500
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z142.exr",
+                      "bytes":  193615
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z143.exr",
+                      "bytes":  196224
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z144.exr",
+                      "bytes":  197663
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z145.exr",
+                      "bytes":  198116
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z146.exr",
+                      "bytes":  198853
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z147.exr",
+                      "bytes":  198281
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z148.exr",
+                      "bytes":  197677
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z149.exr",
+                      "bytes":  195201
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z150.exr",
+                      "bytes":  194886
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z151.exr",
+                      "bytes":  191912
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z152.exr",
+                      "bytes":  188778
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z153.exr",
+                      "bytes":  184378
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z154.exr",
+                      "bytes":  175261
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z155.exr",
+                      "bytes":  167740
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z156.exr",
+                      "bytes":  161481
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z157.exr",
+                      "bytes":  156748
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z158.exr",
+                      "bytes":  153922
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z159.exr",
+                      "bytes":  151237
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z160.exr",
+                      "bytes":  149885
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z161.exr",
+                      "bytes":  148385
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z162.exr",
+                      "bytes":  147549
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z163.exr",
+                      "bytes":  145206
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z164.exr",
+                      "bytes":  141120
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z165.exr",
+                      "bytes":  138583
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z166.exr",
+                      "bytes":  135899
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z167.exr",
+                      "bytes":  133079
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z168.exr",
+                      "bytes":  127723
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z169.exr",
+                      "bytes":  124789
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z170.exr",
+                      "bytes":  121499
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z171.exr",
+                      "bytes":  119406
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z172.exr",
+                      "bytes":  110975
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z173.exr",
+                      "bytes":  108064
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z174.exr",
+                      "bytes":  105905
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z175.exr",
+                      "bytes":  103682
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z176.exr",
+                      "bytes":  125574
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z177.exr",
+                      "bytes":  123727
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z178.exr",
+                      "bytes":  122998
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z179.exr",
+                      "bytes":  121745
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z180.exr",
+                      "bytes":  115019
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z181.exr",
+                      "bytes":  114707
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z182.exr",
+                      "bytes":  113867
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z183.exr",
+                      "bytes":  113771
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z184.exr",
+                      "bytes":  108741
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z185.exr",
+                      "bytes":  108635
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z186.exr",
+                      "bytes":  108084
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z187.exr",
+                      "bytes":  107382
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z188.exr",
+                      "bytes":  79369
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z189.exr",
+                      "bytes":  78643
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z190.exr",
+                      "bytes":  78880
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z191.exr",
+                      "bytes":  78637
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z192.exr",
+                      "bytes":  39999
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z193.exr",
+                      "bytes":  39508
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z194.exr",
+                      "bytes":  39437
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z195.exr",
+                      "bytes":  38849
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z196.exr",
+                      "bytes":  30904
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z197.exr",
+                      "bytes":  30007
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z198.exr",
+                      "bytes":  29100
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z199.exr",
+                      "bytes":  28746
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z200.exr",
+                      "bytes":  13584
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z201.exr",
+                      "bytes":  13339
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z202.exr",
+                      "bytes":  13339
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z203.exr",
+                      "bytes":  13339
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z204.exr",
+                      "bytes":  173510
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z205.exr",
+                      "bytes":  173510
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z206.exr",
+                      "bytes":  174146
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z207.exr",
+                      "bytes":  175459
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z208.exr",
+                      "bytes":  176222
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z209.exr",
+                      "bytes":  176089
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z210.exr",
+                      "bytes":  175693
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z211.exr",
+                      "bytes":  175691
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z212.exr",
+                      "bytes":  175309
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z213.exr",
+                      "bytes":  174628
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z214.exr",
+                      "bytes":  174027
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z215.exr",
+                      "bytes":  173386
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z216.exr",
+                      "bytes":  169823
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z217.exr",
+                      "bytes":  167824
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z218.exr",
+                      "bytes":  167720
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z219.exr",
+                      "bytes":  166337
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z220.exr",
+                      "bytes":  148048
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z221.exr",
+                      "bytes":  146942
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z222.exr",
+                      "bytes":  145193
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z223.exr",
+                      "bytes":  142922
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z224.exr",
+                      "bytes":  140331
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z225.exr",
+                      "bytes":  138339
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z226.exr",
+                      "bytes":  136176
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z227.exr",
+                      "bytes":  133049
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z228.exr",
+                      "bytes":  127288
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z229.exr",
+                      "bytes":  124305
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z230.exr",
+                      "bytes":  119533
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z231.exr",
+                      "bytes":  114342
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z232.exr",
+                      "bytes":  105429
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z233.exr",
+                      "bytes":  103306
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z234.exr",
+                      "bytes":  101142
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z235.exr",
+                      "bytes":  101011
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z236.exr",
+                      "bytes":  51076
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z237.exr",
+                      "bytes":  51069
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z238.exr",
+                      "bytes":  50758
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z239.exr",
+                      "bytes":  50668
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z240.exr",
+                      "bytes":  12255
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z241.exr",
+                      "bytes":  12249
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z242.exr",
+                      "bytes":  12165
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z243.exr",
+                      "bytes":  12028
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z244.exr",
+                      "bytes":  8698
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z245.exr",
+                      "bytes":  8693
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z246.exr",
+                      "bytes":  8693
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z247.exr",
+                      "bytes":  8693
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z248.exr",
+                      "bytes":  111376
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z249.exr",
+                      "bytes":  111376
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z250.exr",
+                      "bytes":  111795
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z251.exr",
+                      "bytes":  112083
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z252.exr",
+                      "bytes":  111951
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z253.exr",
+                      "bytes":  112234
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z254.exr",
+                      "bytes":  111396
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z255.exr",
+                      "bytes":  111113
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z256.exr",
+                      "bytes":  109884
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z257.exr",
+                      "bytes":  109592
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z258.exr",
+                      "bytes":  109134
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z259.exr",
+                      "bytes":  107278
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z260.exr",
+                      "bytes":  90317
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z261.exr",
+                      "bytes":  89828
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z262.exr",
+                      "bytes":  89331
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z263.exr",
+                      "bytes":  88137
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z264.exr",
+                      "bytes":  88464
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z265.exr",
+                      "bytes":  87184
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z266.exr",
+                      "bytes":  85975
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z267.exr",
+                      "bytes":  86121
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z268.exr",
+                      "bytes":  68372
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z269.exr",
+                      "bytes":  67258
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z270.exr",
+                      "bytes":  66661
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z271.exr",
+                      "bytes":  66603
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z272.exr",
+                      "bytes":  39586
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z273.exr",
+                      "bytes":  39292
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z274.exr",
+                      "bytes":  38864
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z275.exr",
+                      "bytes":  38849
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z276.exr",
+                      "bytes":  7565
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z277.exr",
+                      "bytes":  7565
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z278.exr",
+                      "bytes":  7565
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z279.exr",
+                      "bytes":  7565
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z280.exr",
+                      "bytes":  191292
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z281.exr",
+                      "bytes":  191292
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z282.exr",
+                      "bytes":  192113
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z283.exr",
+                      "bytes":  193476
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z284.exr",
+                      "bytes":  194840
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z285.exr",
+                      "bytes":  196389
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z286.exr",
+                      "bytes":  195166
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z287.exr",
+                      "bytes":  193271
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z288.exr",
+                      "bytes":  191226
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z289.exr",
+                      "bytes":  189881
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z290.exr",
+                      "bytes":  186555
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z291.exr",
+                      "bytes":  182483
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z292.exr",
+                      "bytes":  175966
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z293.exr",
+                      "bytes":  167529
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z294.exr",
+                      "bytes":  157090
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z295.exr",
+                      "bytes":  146050
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z296.exr",
+                      "bytes":  137137
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z297.exr",
+                      "bytes":  131925
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z298.exr",
+                      "bytes":  129112
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z299.exr",
+                      "bytes":  126450
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z300.exr",
+                      "bytes":  125305
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z301.exr",
+                      "bytes":  124814
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z302.exr",
+                      "bytes":  123388
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z303.exr",
+                      "bytes":  120910
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z304.exr",
+                      "bytes":  117163
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z305.exr",
+                      "bytes":  113641
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z306.exr",
+                      "bytes":  109404
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z307.exr",
+                      "bytes":  102243
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z308.exr",
+                      "bytes":  91801
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z309.exr",
+                      "bytes":  83770
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z310.exr",
+                      "bytes":  79065
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z311.exr",
+                      "bytes":  76398
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z312.exr",
+                      "bytes":  68769
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z313.exr",
+                      "bytes":  65160
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z314.exr",
+                      "bytes":  62045
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z315.exr",
+                      "bytes":  58536
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z316.exr",
+                      "bytes":  78150
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z317.exr",
+                      "bytes":  77273
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z318.exr",
+                      "bytes":  75915
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z319.exr",
+                      "bytes":  75553
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z320.exr",
+                      "bytes":  70556
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z321.exr",
+                      "bytes":  69977
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z322.exr",
+                      "bytes":  69712
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z323.exr",
+                      "bytes":  69430
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z324.exr",
+                      "bytes":  67365
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z325.exr",
+                      "bytes":  68085
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z326.exr",
+                      "bytes":  67215
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z327.exr",
+                      "bytes":  67459
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z328.exr",
+                      "bytes":  50029
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z329.exr",
+                      "bytes":  50050
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z330.exr",
+                      "bytes":  50060
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z331.exr",
+                      "bytes":  50056
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z332.exr",
+                      "bytes":  38697
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z333.exr",
+                      "bytes":  38414
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z334.exr",
+                      "bytes":  37627
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z335.exr",
+                      "bytes":  37331
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z336.exr",
+                      "bytes":  29604
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z337.exr",
+                      "bytes":  28320
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z338.exr",
+                      "bytes":  26898
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z339.exr",
+                      "bytes":  26379
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z340.exr",
+                      "bytes":  10864
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z341.exr",
+                      "bytes":  10685
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z342.exr",
+                      "bytes":  10685
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z343.exr",
+                      "bytes":  10685
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z344.exr",
+                      "bytes":  172663
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z345.exr",
+                      "bytes":  172663
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z346.exr",
+                      "bytes":  173674
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z347.exr",
+                      "bytes":  174450
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z348.exr",
+                      "bytes":  175222
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z349.exr",
+                      "bytes":  175482
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z350.exr",
+                      "bytes":  174875
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z351.exr",
+                      "bytes":  174503
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z352.exr",
+                      "bytes":  174167
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z353.exr",
+                      "bytes":  173922
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z354.exr",
+                      "bytes":  172237
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z355.exr",
+                      "bytes":  172350
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z356.exr",
+                      "bytes":  167938
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z357.exr",
+                      "bytes":  166502
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z358.exr",
+                      "bytes":  163794
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z359.exr",
+                      "bytes":  162124
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z360.exr",
+                      "bytes":  143288
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z361.exr",
+                      "bytes":  140313
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z362.exr",
+                      "bytes":  138153
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z363.exr",
+                      "bytes":  134595
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z364.exr",
+                      "bytes":  130336
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z365.exr",
+                      "bytes":  127844
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z366.exr",
+                      "bytes":  124006
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z367.exr",
+                      "bytes":  119877
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z368.exr",
+                      "bytes":  114318
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z369.exr",
+                      "bytes":  107233
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z370.exr",
+                      "bytes":  98306
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z371.exr",
+                      "bytes":  90719
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z372.exr",
+                      "bytes":  77739
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z373.exr",
+                      "bytes":  74915
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z374.exr",
+                      "bytes":  73519
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z375.exr",
+                      "bytes":  75039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z376.exr",
+                      "bytes":  33482
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z377.exr",
+                      "bytes":  33169
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z378.exr",
+                      "bytes":  33086
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z379.exr",
+                      "bytes":  32947
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z380.exr",
+                      "bytes":  10078
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z381.exr",
+                      "bytes":  9954
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z382.exr",
+                      "bytes":  9700
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z383.exr",
+                      "bytes":  9233
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z384.exr",
+                      "bytes":  7022
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z385.exr",
+                      "bytes":  7170
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z386.exr",
+                      "bytes":  7170
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z387.exr",
+                      "bytes":  7170
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z388.exr",
+                      "bytes":  109168
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z389.exr",
+                      "bytes":  109168
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z390.exr",
+                      "bytes":  110015
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z391.exr",
+                      "bytes":  109555
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z392.exr",
+                      "bytes":  110633
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z393.exr",
+                      "bytes":  110677
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z394.exr",
+                      "bytes":  110630
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z395.exr",
+                      "bytes":  108945
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z396.exr",
+                      "bytes":  108256
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z397.exr",
+                      "bytes":  107086
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z398.exr",
+                      "bytes":  106510
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z399.exr",
+                      "bytes":  104713
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z400.exr",
+                      "bytes":  86396
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z401.exr",
+                      "bytes":  85801
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z402.exr",
+                      "bytes":  84351
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z403.exr",
+                      "bytes":  82637
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z404.exr",
+                      "bytes":  84617
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z405.exr",
+                      "bytes":  83337
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z406.exr",
+                      "bytes":  82475
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z407.exr",
+                      "bytes":  82415
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z408.exr",
+                      "bytes":  65974
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z409.exr",
+                      "bytes":  64693
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z410.exr",
+                      "bytes":  63468
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z411.exr",
+                      "bytes":  63051
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z412.exr",
+                      "bytes":  38000
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z413.exr",
+                      "bytes":  37579
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z414.exr",
+                      "bytes":  37002
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z415.exr",
+                      "bytes":  36806
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z416.exr",
+                      "bytes":  6877
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z417.exr",
+                      "bytes":  6877
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z418.exr",
+                      "bytes":  6877
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z419.exr",
+                      "bytes":  6877
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z420.exr",
+                      "bytes":  188210
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z421.exr",
+                      "bytes":  188210
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z422.exr",
+                      "bytes":  190251
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z423.exr",
+                      "bytes":  193754
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z424.exr",
+                      "bytes":  195742
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z425.exr",
+                      "bytes":  196076
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z426.exr",
+                      "bytes":  197786
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z427.exr",
+                      "bytes":  197188
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z428.exr",
+                      "bytes":  196121
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z429.exr",
+                      "bytes":  194998
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z430.exr",
+                      "bytes":  193246
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z431.exr",
+                      "bytes":  191030
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z432.exr",
+                      "bytes":  187827
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z433.exr",
+                      "bytes":  184642
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z434.exr",
+                      "bytes":  179242
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z435.exr",
+                      "bytes":  173983
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z436.exr",
+                      "bytes":  169532
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z437.exr",
+                      "bytes":  166590
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z438.exr",
+                      "bytes":  164376
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z439.exr",
+                      "bytes":  161369
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z440.exr",
+                      "bytes":  159927
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z441.exr",
+                      "bytes":  158039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z442.exr",
+                      "bytes":  156127
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z443.exr",
+                      "bytes":  153736
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z444.exr",
+                      "bytes":  151166
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z445.exr",
+                      "bytes":  148638
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z446.exr",
+                      "bytes":  148031
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z447.exr",
+                      "bytes":  146047
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z448.exr",
+                      "bytes":  142094
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z449.exr",
+                      "bytes":  140088
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z450.exr",
+                      "bytes":  137476
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z451.exr",
+                      "bytes":  136795
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z452.exr",
+                      "bytes":  129402
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z453.exr",
+                      "bytes":  127021
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z454.exr",
+                      "bytes":  124599
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z455.exr",
+                      "bytes":  122755
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z456.exr",
+                      "bytes":  143958
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z457.exr",
+                      "bytes":  142337
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z458.exr",
+                      "bytes":  141215
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z459.exr",
+                      "bytes":  139991
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z460.exr",
+                      "bytes":  133726
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z461.exr",
+                      "bytes":  133575
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z462.exr",
+                      "bytes":  132146
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z463.exr",
+                      "bytes":  132288
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z464.exr",
+                      "bytes":  126457
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z465.exr",
+                      "bytes":  126403
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z466.exr",
+                      "bytes":  125436
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z467.exr",
+                      "bytes":  125358
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z468.exr",
+                      "bytes":  91534
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z469.exr",
+                      "bytes":  91876
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z470.exr",
+                      "bytes":  91214
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z471.exr",
+                      "bytes":  91206
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z472.exr",
+                      "bytes":  40541
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z473.exr",
+                      "bytes":  40845
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z474.exr",
+                      "bytes":  40863
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z475.exr",
+                      "bytes":  40598
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z476.exr",
+                      "bytes":  32106
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z477.exr",
+                      "bytes":  31947
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z478.exr",
+                      "bytes":  31456
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z479.exr",
+                      "bytes":  30560
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z480.exr",
+                      "bytes":  15462
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z481.exr",
+                      "bytes":  15320
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z482.exr",
+                      "bytes":  15320
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z483.exr",
+                      "bytes":  15320
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z484.exr",
+                      "bytes":  169454
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z485.exr",
+                      "bytes":  169454
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z486.exr",
+                      "bytes":  170031
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z487.exr",
+                      "bytes":  171696
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z488.exr",
+                      "bytes":  172837
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z489.exr",
+                      "bytes":  172362
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z490.exr",
+                      "bytes":  171573
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z491.exr",
+                      "bytes":  171771
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z492.exr",
+                      "bytes":  170421
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z493.exr",
+                      "bytes":  169918
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z494.exr",
+                      "bytes":  169237
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z495.exr",
+                      "bytes":  169645
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z496.exr",
+                      "bytes":  165254
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z497.exr",
+                      "bytes":  164463
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z498.exr",
+                      "bytes":  163058
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z499.exr",
+                      "bytes":  161410
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z500.exr",
+                      "bytes":  143909
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z501.exr",
+                      "bytes":  141975
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z502.exr",
+                      "bytes":  139530
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z503.exr",
+                      "bytes":  138498
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z504.exr",
+                      "bytes":  137083
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z505.exr",
+                      "bytes":  135387
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z506.exr",
+                      "bytes":  134817
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z507.exr",
+                      "bytes":  133210
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z508.exr",
+                      "bytes":  129453
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z509.exr",
+                      "bytes":  128917
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z510.exr",
+                      "bytes":  126172
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z511.exr",
+                      "bytes":  124753
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z512.exr",
+                      "bytes":  116304
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z513.exr",
+                      "bytes":  115465
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z514.exr",
+                      "bytes":  114574
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z515.exr",
+                      "bytes":  115278
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z516.exr",
+                      "bytes":  62442
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z517.exr",
+                      "bytes":  62299
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z518.exr",
+                      "bytes":  62355
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z519.exr",
+                      "bytes":  62165
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z520.exr",
+                      "bytes":  16030
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z521.exr",
+                      "bytes":  15718
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z522.exr",
+                      "bytes":  15582
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z523.exr",
+                      "bytes":  15216
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z524.exr",
+                      "bytes":  10825
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z525.exr",
+                      "bytes":  10780
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z526.exr",
+                      "bytes":  10780
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z527.exr",
+                      "bytes":  10780
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z528.exr",
+                      "bytes":  110415
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z529.exr",
+                      "bytes":  110415
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z530.exr",
+                      "bytes":  110797
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z531.exr",
+                      "bytes":  111031
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z532.exr",
+                      "bytes":  111067
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z533.exr",
+                      "bytes":  111163
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z534.exr",
+                      "bytes":  109709
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z535.exr",
+                      "bytes":  109593
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z536.exr",
+                      "bytes":  110110
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z537.exr",
+                      "bytes":  110102
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z538.exr",
+                      "bytes":  110300
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z539.exr",
+                      "bytes":  109039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z540.exr",
+                      "bytes":  91482
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z541.exr",
+                      "bytes":  90925
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z542.exr",
+                      "bytes":  90637
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z543.exr",
+                      "bytes":  89973
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z544.exr",
+                      "bytes":  90779
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z545.exr",
+                      "bytes":  91156
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z546.exr",
+                      "bytes":  90533
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z547.exr",
+                      "bytes":  90522
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z548.exr",
+                      "bytes":  72160
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z549.exr",
+                      "bytes":  71462
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z550.exr",
+                      "bytes":  70664
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z551.exr",
+                      "bytes":  70487
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z552.exr",
+                      "bytes":  40913
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z553.exr",
+                      "bytes":  40554
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z554.exr",
+                      "bytes":  40201
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z555.exr",
+                      "bytes":  40055
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z556.exr",
+                      "bytes":  7680
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z557.exr",
+                      "bytes":  7680
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z558.exr",
+                      "bytes":  7680
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z559.exr",
+                      "bytes":  7680
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z560.exr",
+                      "bytes":  184889
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z561.exr",
+                      "bytes":  184889
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z562.exr",
+                      "bytes":  188097
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z563.exr",
+                      "bytes":  191266
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z564.exr",
+                      "bytes":  194660
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z565.exr",
+                      "bytes":  196585
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z566.exr",
+                      "bytes":  198303
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z567.exr",
+                      "bytes":  196714
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z568.exr",
+                      "bytes":  195935
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z569.exr",
+                      "bytes":  194565
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z570.exr",
+                      "bytes":  192023
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z571.exr",
+                      "bytes":  189367
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z572.exr",
+                      "bytes":  186451
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z573.exr",
+                      "bytes":  182654
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z574.exr",
+                      "bytes":  176438
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z575.exr",
+                      "bytes":  170715
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z576.exr",
+                      "bytes":  167280
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z577.exr",
+                      "bytes":  164371
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z578.exr",
+                      "bytes":  162407
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z579.exr",
+                      "bytes":  160002
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z580.exr",
+                      "bytes":  158701
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z581.exr",
+                      "bytes":  155960
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z582.exr",
+                      "bytes":  154925
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z583.exr",
+                      "bytes":  153306
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z584.exr",
+                      "bytes":  150821
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z585.exr",
+                      "bytes":  149493
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z586.exr",
+                      "bytes":  147583
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z587.exr",
+                      "bytes":  145767
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z588.exr",
+                      "bytes":  141434
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z589.exr",
+                      "bytes":  139529
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z590.exr",
+                      "bytes":  137918
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z591.exr",
+                      "bytes":  136023
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z592.exr",
+                      "bytes":  128484
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z593.exr",
+                      "bytes":  126314
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z594.exr",
+                      "bytes":  124341
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z595.exr",
+                      "bytes":  122931
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z596.exr",
+                      "bytes":  142008
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z597.exr",
+                      "bytes":  140552
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z598.exr",
+                      "bytes":  139447
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z599.exr",
+                      "bytes":  138127
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z600.exr",
+                      "bytes":  131357
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z601.exr",
+                      "bytes":  131040
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z602.exr",
+                      "bytes":  130451
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z603.exr",
+                      "bytes":  129245
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z604.exr",
+                      "bytes":  123821
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z605.exr",
+                      "bytes":  123950
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z606.exr",
+                      "bytes":  123285
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z607.exr",
+                      "bytes":  123225
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z608.exr",
+                      "bytes":  88574
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z609.exr",
+                      "bytes":  88631
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z610.exr",
+                      "bytes":  87644
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z611.exr",
+                      "bytes":  87737
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z612.exr",
+                      "bytes":  40789
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z613.exr",
+                      "bytes":  40687
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z614.exr",
+                      "bytes":  40828
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z615.exr",
+                      "bytes":  40640
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z616.exr",
+                      "bytes":  32428
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z617.exr",
+                      "bytes":  32236
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z618.exr",
+                      "bytes":  31539
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z619.exr",
+                      "bytes":  30792
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z620.exr",
+                      "bytes":  15286
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z621.exr",
+                      "bytes":  14992
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z622.exr",
+                      "bytes":  14992
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z623.exr",
+                      "bytes":  14992
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z624.exr",
+                      "bytes":  171906
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z625.exr",
+                      "bytes":  171906
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z626.exr",
+                      "bytes":  172663
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z627.exr",
+                      "bytes":  174691
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z628.exr",
+                      "bytes":  175794
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z629.exr",
+                      "bytes":  176284
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z630.exr",
+                      "bytes":  175268
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z631.exr",
+                      "bytes":  174944
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z632.exr",
+                      "bytes":  174103
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z633.exr",
+                      "bytes":  173605
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z634.exr",
+                      "bytes":  173181
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z635.exr",
+                      "bytes":  172949
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z636.exr",
+                      "bytes":  169217
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z637.exr",
+                      "bytes":  167324
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z638.exr",
+                      "bytes":  166336
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z639.exr",
+                      "bytes":  165214
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z640.exr",
+                      "bytes":  146711
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z641.exr",
+                      "bytes":  145047
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z642.exr",
+                      "bytes":  144380
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z643.exr",
+                      "bytes":  142270
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z644.exr",
+                      "bytes":  140213
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z645.exr",
+                      "bytes":  138577
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z646.exr",
+                      "bytes":  137493
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z647.exr",
+                      "bytes":  135757
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z648.exr",
+                      "bytes":  131272
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z649.exr",
+                      "bytes":  129033
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z650.exr",
+                      "bytes":  126529
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z651.exr",
+                      "bytes":  122415
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z652.exr",
+                      "bytes":  113150
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z653.exr",
+                      "bytes":  111139
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z654.exr",
+                      "bytes":  110669
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z655.exr",
+                      "bytes":  110772
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z656.exr",
+                      "bytes":  63317
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z657.exr",
+                      "bytes":  63250
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z658.exr",
+                      "bytes":  63119
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z659.exr",
+                      "bytes":  63141
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z660.exr",
+                      "bytes":  15889
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z661.exr",
+                      "bytes":  15805
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z662.exr",
+                      "bytes":  15686
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z663.exr",
+                      "bytes":  15498
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z664.exr",
+                      "bytes":  10847
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z665.exr",
+                      "bytes":  10911
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z666.exr",
+                      "bytes":  10911
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z667.exr",
+                      "bytes":  10911
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z668.exr",
+                      "bytes":  110650
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z669.exr",
+                      "bytes":  110650
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z670.exr",
+                      "bytes":  111229
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z671.exr",
+                      "bytes":  111073
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z672.exr",
+                      "bytes":  111986
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z673.exr",
+                      "bytes":  110643
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z674.exr",
+                      "bytes":  110209
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z675.exr",
+                      "bytes":  110152
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z676.exr",
+                      "bytes":  109976
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z677.exr",
+                      "bytes":  109788
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z678.exr",
+                      "bytes":  109482
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z679.exr",
+                      "bytes":  108077
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z680.exr",
+                      "bytes":  90943
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z681.exr",
+                      "bytes":  90435
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z682.exr",
+                      "bytes":  90015
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z683.exr",
+                      "bytes":  89527
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z684.exr",
+                      "bytes":  91228
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z685.exr",
+                      "bytes":  90469
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z686.exr",
+                      "bytes":  90484
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z687.exr",
+                      "bytes":  89473
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z688.exr",
+                      "bytes":  71112
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z689.exr",
+                      "bytes":  70150
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z690.exr",
+                      "bytes":  69283
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z691.exr",
+                      "bytes":  68895
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z692.exr",
+                      "bytes":  40630
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z693.exr",
+                      "bytes":  40343
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z694.exr",
+                      "bytes":  40077
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z695.exr",
+                      "bytes":  40069
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z696.exr",
+                      "bytes":  7765
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z697.exr",
+                      "bytes":  7765
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z698.exr",
+                      "bytes":  7765
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z699.exr",
+                      "bytes":  7765
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z700.exr",
+                      "bytes":  123531
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z701.exr",
+                      "bytes":  123531
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z702.exr",
+                      "bytes":  157495
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z703.exr",
+                      "bytes":  197604
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z704.exr",
+                      "bytes":  228822
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z705.exr",
+                      "bytes":  246491
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z706.exr",
+                      "bytes":  246485
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z707.exr",
+                      "bytes":  244478
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z708.exr",
+                      "bytes":  242817
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z709.exr",
+                      "bytes":  240010
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z710.exr",
+                      "bytes":  238534
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z711.exr",
+                      "bytes":  236393
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z712.exr",
+                      "bytes":  233881
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z713.exr",
+                      "bytes":  231642
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z714.exr",
+                      "bytes":  230281
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z715.exr",
+                      "bytes":  228307
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z716.exr",
+                      "bytes":  225880
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z717.exr",
+                      "bytes":  223976
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z718.exr",
+                      "bytes":  221886
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z719.exr",
+                      "bytes":  220109
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z720.exr",
+                      "bytes":  218733
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z721.exr",
+                      "bytes":  216957
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z722.exr",
+                      "bytes":  215530
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z723.exr",
+                      "bytes":  215475
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z724.exr",
+                      "bytes":  213223
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z725.exr",
+                      "bytes":  212047
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z726.exr",
+                      "bytes":  211767
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z727.exr",
+                      "bytes":  210283
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z728.exr",
+                      "bytes":  207417
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z729.exr",
+                      "bytes":  206221
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z730.exr",
+                      "bytes":  205240
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z731.exr",
+                      "bytes":  205452
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z732.exr",
+                      "bytes":  197661
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z733.exr",
+                      "bytes":  197251
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z734.exr",
+                      "bytes":  197177
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z735.exr",
+                      "bytes":  195969
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z736.exr",
+                      "bytes":  213478
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z737.exr",
+                      "bytes":  212497
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z738.exr",
+                      "bytes":  211501
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z739.exr",
+                      "bytes":  210748
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z740.exr",
+                      "bytes":  203937
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z741.exr",
+                      "bytes":  203560
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z742.exr",
+                      "bytes":  202789
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z743.exr",
+                      "bytes":  201873
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z744.exr",
+                      "bytes":  195587
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z745.exr",
+                      "bytes":  194856
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z746.exr",
+                      "bytes":  194355
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z747.exr",
+                      "bytes":  194343
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z748.exr",
+                      "bytes":  142716
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z749.exr",
+                      "bytes":  142994
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z750.exr",
+                      "bytes":  143031
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z751.exr",
+                      "bytes":  142760
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z752.exr",
+                      "bytes":  42039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z753.exr",
+                      "bytes":  41736
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z754.exr",
+                      "bytes":  41781
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z755.exr",
+                      "bytes":  41524
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z756.exr",
+                      "bytes":  33169
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z757.exr",
+                      "bytes":  32692
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z758.exr",
+                      "bytes":  32426
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z759.exr",
+                      "bytes":  32224
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z760.exr",
+                      "bytes":  18268
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z761.exr",
+                      "bytes":  18228
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z762.exr",
+                      "bytes":  18228
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z763.exr",
+                      "bytes":  18228
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z764.exr",
+                      "bytes":  134287
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z765.exr",
+                      "bytes":  134287
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z766.exr",
+                      "bytes":  138129
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z767.exr",
+                      "bytes":  143964
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z768.exr",
+                      "bytes":  161712
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z769.exr",
+                      "bytes":  189464
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z770.exr",
+                      "bytes":  200763
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z771.exr",
+                      "bytes":  201554
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z772.exr",
+                      "bytes":  200468
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z773.exr",
+                      "bytes":  198441
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z774.exr",
+                      "bytes":  197084
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z775.exr",
+                      "bytes":  196910
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z776.exr",
+                      "bytes":  192749
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z777.exr",
+                      "bytes":  191439
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z778.exr",
+                      "bytes":  190915
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z779.exr",
+                      "bytes":  189575
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z780.exr",
+                      "bytes":  174654
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z781.exr",
+                      "bytes":  174072
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z782.exr",
+                      "bytes":  173715
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z783.exr",
+                      "bytes":  172357
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z784.exr",
+                      "bytes":  171492
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z785.exr",
+                      "bytes":  171190
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z786.exr",
+                      "bytes":  171378
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z787.exr",
+                      "bytes":  170863
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z788.exr",
+                      "bytes":  167417
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z789.exr",
+                      "bytes":  168055
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z790.exr",
+                      "bytes":  167672
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z791.exr",
+                      "bytes":  167101
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z792.exr",
+                      "bytes":  160712
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z793.exr",
+                      "bytes":  160085
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z794.exr",
+                      "bytes":  159465
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z795.exr",
+                      "bytes":  158741
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z796.exr",
+                      "bytes":  99896
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z797.exr",
+                      "bytes":  99784
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z798.exr",
+                      "bytes":  99747
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z799.exr",
+                      "bytes":  99791
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z800.exr",
+                      "bytes":  19178
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z801.exr",
+                      "bytes":  19012
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z802.exr",
+                      "bytes":  18918
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z803.exr",
+                      "bytes":  18803
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z804.exr",
+                      "bytes":  13286
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z805.exr",
+                      "bytes":  13347
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z806.exr",
+                      "bytes":  13347
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z807.exr",
+                      "bytes":  13347
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z808.exr",
+                      "bytes":  117111
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z809.exr",
+                      "bytes":  117111
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z810.exr",
+                      "bytes":  118162
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z811.exr",
+                      "bytes":  117625
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z812.exr",
+                      "bytes":  116717
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z813.exr",
+                      "bytes":  115897
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z814.exr",
+                      "bytes":  115483
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z815.exr",
+                      "bytes":  114496
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z816.exr",
+                      "bytes":  114052
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z817.exr",
+                      "bytes":  113455
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z818.exr",
+                      "bytes":  113296
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z819.exr",
+                      "bytes":  111470
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z820.exr",
+                      "bytes":  95193
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z821.exr",
+                      "bytes":  94517
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z822.exr",
+                      "bytes":  94237
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z823.exr",
+                      "bytes":  94349
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z824.exr",
+                      "bytes":  96499
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z825.exr",
+                      "bytes":  95850
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z826.exr",
+                      "bytes":  95392
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z827.exr",
+                      "bytes":  95614
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z828.exr",
+                      "bytes":  74747
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z829.exr",
+                      "bytes":  74145
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z830.exr",
+                      "bytes":  73915
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z831.exr",
+                      "bytes":  73592
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z832.exr",
+                      "bytes":  43292
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z833.exr",
+                      "bytes":  43434
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z834.exr",
+                      "bytes":  43076
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z835.exr",
+                      "bytes":  43119
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z836.exr",
+                      "bytes":  8039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z837.exr",
+                      "bytes":  8039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z838.exr",
+                      "bytes":  8039
+                  },
+                  {
+                      "path":  "env_light_probe_volume_atlas_z839.exr",
+                      "bytes":  8039
+                  },
+                  {
+                      "path":  "irradiance.exr",
+                      "bytes":  354137168
+                  },
+                  {
+                      "path":  "lightmap_query_data.kv3",
+                      "bytes":  68167758
+                  }
+              ]
+}

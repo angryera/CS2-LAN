@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "uri": "hr_dust_asphalt_06_blendmod_blend_psd_51fcbb8.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_plaster_04_color_psd_8a2507ab.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_04_blendmod_blend_psd_7f0859b0.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_brick_01_color_psd_31a5a55d.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_17_blendmod_blend_psd_ceb098b8.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_stone_01_color_psd_f6c390bd.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_18_blendmod_blend_tga_6d3920de.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_stone_01c_color_psd_323d29ff.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_stone_01b_color_psd_685ce900.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_asphalt_05_color_psd_d881e2cd.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_sidewalk01_blendmod_blend_psd_827ccf50.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_floortile_03_blendmod_blend_tga_873648f0.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_ground_dirt_rough_02_blend_tga_a136f14f.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_sand_03_color_psd_63ce384b.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_ground_dirt_rough_01_blend_tga_467f64d3.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_ground_weeds_01_color_psd_64b1621a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_ground_weeds_01_blend_tga_8f4a9bb2.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_ground_stone_01_blend_tga_b1353690.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_mudbrick_plaster_smooth_01_color_psd_c06b0eac.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_mudbrick_plaster_rough_01_blend_tga_37e3f5eb.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_mudbrick_plaster_smooth_bottom_01_color_psd_4cb07387.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_mudbrick_plaster_rough_bottom_01_blend_tga_5f98055e.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_plaster_06_blendmod_blend_psd_2caff036.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_01_rusty_color_psd_a472fd5d.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_01_blend_tga_477c5e3e.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_02_rusty_color_psd_df2af8b7.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_02_blend_tga_fe58a087.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_03_rusty_color_psd_55b09a28.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_rollupdoor_metal_03_blend_tga_dff5054d.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_brick_ground_02_blendmod_blend_psd_7d977400.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_brick_ground_04_blendmod_blend_psd_87d899af.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_concrete_03_color_psd_5d0ac52a.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_05_blendmod_blend_psd_2127e3c5.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_plaster_16_color_psd_c2c1a93e.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_12_blendmod_blend_psd_4f55584e.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_stone_02_color_psd_9a5e8800.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_stone_02_blendmod_blend_psd_8a190933.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_stone_02b_color_psd_e4aca652.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_21b_color_psd_48a1d915.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_plaster_20_blendmod_blend_psd_c7b1ff4b.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_plaster_21c_color_psd_b227a6da.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_dust_sand_02_blendmod_blend_psd_8384ab0b.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_stone_ground_01_blendmod_blend_psd_45e21045.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_tile_01_blendmod_blend_psd_8c7c0dde.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_tile_02_blendmod_blend_psd_94fec912.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dust_tile_03_blendmod_blend_psd_29efa0a8.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_gravel_001_blendmod_blend_psd_b05c3e2a.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_dirt_001_color_psd_50b92813.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_grass_001_blend_psd_e6bfe17e.png",
+      "role": "data"
+    },
+    {
+      "uri": "hr_concrete_floor_05_dirty_color_psd_9ac4f622.png",
+      "role": "color"
+    },
+    {
+      "uri": "hr_concrete_floor_05_blendmod_blend_tga_f9057e2c.png",
+      "role": "data"
+    }
+  ]
+}

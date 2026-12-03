@@ -1,0 +1,11 @@
+"Layer0"
+{
+	"shader"	"generic.vfx"
+	"F_TRANSLUCENT"	"1"
+	"F_UNLIT"	"1"
+	"TextureColor"	"materials/effects/blood_color.png"
+	"Compiled Textures"
+	{
+		"g_tColor"	"materials/effects/blood_color_tga_7599f834.vtex"
+	}
+}

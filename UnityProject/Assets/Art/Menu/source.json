@@ -1,0 +1,11 @@
+{
+  "asset": "cs2-key-art.jpg",
+  "author": "Valve",
+  "game": "Counter-Strike 2",
+  "description": "Official two-operator Counter-Strike 2 Steam library hero image, copied without modification.",
+  "width": 3840,
+  "height": 1240,
+  "sha256": "a85363669821237969863f46cde7d1693f2eba48682475af1298a50211ebaeae",
+  "source_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/library_hero_2x.jpg",
+  "rights_note": "Original Valve artwork. This provenance record does not claim ownership or grant a license."
+}

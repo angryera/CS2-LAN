@@ -1,0 +1,29 @@
+// Reconstructed with Source 2 Viewer 20.1.0.0 - https://valveresourceformat.github.io
+
+
+sequence 0
+frame sparks_seq0.png 1
+
+sequence 1
+frame sparks_seq1.png 1
+
+sequence 2
+frame sparks_seq2.png 1
+
+sequence 3
+frame sparks_seq3.png 1
+
+sequence 4
+frame sparks_seq4.png 1
+
+sequence 5
+frame sparks_seq5.png 1
+
+sequence 6
+frame sparks_seq6.png 1
+
+sequence 7
+frame sparks_seq7.png 1
+
+sequence 8
+frame sparks_seq8.png 1

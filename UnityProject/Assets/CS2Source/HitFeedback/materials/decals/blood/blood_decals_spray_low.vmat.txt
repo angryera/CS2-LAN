@@ -1,0 +1,32 @@
+"Layer0"
+{
+	"shader"	"csgo_projected_decals.vfx"
+	"F_BLOOD_AGING"	"1"
+	"F_CUTOFF_ANGLE"	"1"
+	"F_FASTAPPROX"	"1"
+	"F_NORMAL_MAP"	"1"
+	"F_SPECULAR_DIRECT"	"1"
+	"g_bFogEnabled"	"1"
+	"g_flCutoffAngle"	"85"
+	"g_flCutoffAngleSoftness"	"1"
+	"g_vShrinkWrapBB_01"	"[-0.090700 0.408500 0.291500 1.063200]"
+	"g_vShrinkWrapBB_23"	"[1.207900 0.618900 0.628800 -0.043000]"
+	"TextureRoughness"	"[0.149020 0.149020 0.149020 0.000000]"
+	"TextureAmbientOcclusion"	"materials/decals/blood/blood_decals_22_ao_blr.png"
+	"TextureColor"	"materials/decals/blood/blood_decals_22_color.png"
+	"TextureNormal"	"materials/decals/blood/blood_decals_22_normal_blr.png"
+	"Compiled Textures"
+	{
+		"g_tAmbientOcclusion"	"materials/decals/blood/blood_decals_22_ao_blr.10_tga_24945d0e.vtex"
+		"g_tColor"	"materials/decals/blood/blood_decals_22_color.10_tga_5829b9e2.vtex"
+		"g_tNormal"	"materials/decals/blood/blood_decals_22_normal_blr.10_tga_34101899.vtex"
+	}
+	"Attributes"
+	{
+		"DecalDepth"	"10"
+		"DecalDepthOffset"	"-2"
+		"DecalSizeVariance"	"4"
+		"DecalWorldHeight"	"35.6"
+		"DecalWorldWidth"	"35.6"
+	}
+}

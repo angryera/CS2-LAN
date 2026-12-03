@@ -1,0 +1,14 @@
+// Reconstructed with Source 2 Viewer 20.1.0.0 - https://valveresourceformat.github.io
+
+
+sequence 0
+frame smoke_wisp_breakup_01_seq0.png 1
+
+sequence 1
+frame smoke_wisp_breakup_01_seq1.png 1
+
+sequence 2
+frame smoke_wisp_breakup_01_seq2.png 1
+
+sequence 3
+frame smoke_wisp_breakup_01_seq3.png 1
