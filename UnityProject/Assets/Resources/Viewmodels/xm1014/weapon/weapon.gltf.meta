@@ -1,0 +1,40 @@
+fileFormatVersion: 2
+guid: a2f3d0e54567b50499ac816ac1f965cd
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\xm1014\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\xm1014\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\xm1014\weapon\xm1014_default_color_psd_9f802d5c.png
+    assetPath: Assets\Resources\Viewmodels\xm1014\weapon\xm1014_default_color_psd_9f802d5c.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\xm1014\weapon\xm1014_default_normal_tga_7a777fd0.png
+    assetPath: Assets\Resources\Viewmodels\xm1014\weapon\xm1014_default_normal_tga_7a777fd0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\xm1014\weapon\xm1014_default_ao_tga_35f22dd8_orm_1050320648.png
+    assetPath: Assets\Resources\Viewmodels\xm1014\weapon\xm1014_default_ao_tga_35f22dd8_orm_1050320648.png
+  reportItems: []

@@ -1,0 +1,43 @@
+fileFormatVersion: 2
+guid: f4d1d0d2cce1830488976736c1bc450c
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\taser\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\taser\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\taser\weapon\taser_color_psd_25f382cb.png
+    assetPath: Assets\Resources\Viewmodels\taser\weapon\taser_color_psd_25f382cb.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\taser\weapon\taser_normal_tga_865babdd.png
+    assetPath: Assets\Resources\Viewmodels\taser\weapon\taser_normal_tga_865babdd.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\taser\weapon\taser_ao_tga_76cd49eb_orm_1688161201.png
+    assetPath: Assets\Resources\Viewmodels\taser\weapon\taser_ao_tga_76cd49eb_orm_1688161201.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\taser\weapon\taser_numerals_color_psd_a2513386.png
+    assetPath: Assets\Resources\Viewmodels\taser\weapon\taser_numerals_color_psd_a2513386.png
+  reportItems: []

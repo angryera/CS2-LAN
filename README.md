@@ -11,6 +11,10 @@ Unity project is in `UnityProject`; open that folder with Unity 2021.3.45f2.
 Unity will recreate `Library` and download the packages listed in
 `UnityProject/Packages/manifest.json` on first open.
 
+Only the six currently listed paths in `.gitattributes` use LFS. Before adding
+a new file of 50 MiB or more, add its exact path there so GitHub's regular Git
+file limit is not exceeded.
+
 Git excludes generated builds, caches, logs, local CS2 depots, and backups.
 The `Build/CS2.exe` mentioned below is a local player build and is not part of
 the repository.

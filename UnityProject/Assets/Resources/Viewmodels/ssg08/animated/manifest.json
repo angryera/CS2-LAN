@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "actionCount": 12,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "draw_lgcy",
+    "idle_lgcy",
+    "inspect_01_lgcy",
+    "reload_silent_lgcy",
+    "reload_silent",
+    "reload_lgcy",
+    "fire_lgcy"
+  ]
+}

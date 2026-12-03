@@ -1,0 +1,40 @@
+fileFormatVersion: 2
+guid: 31172581f2dcfe24f97012ebed2b4875
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\smokegrenade\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\smokegrenade\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\smokegrenade\weapon\smoke_grenade_default_color_psd_31a9f857.png
+    assetPath: Assets\Resources\Viewmodels\smokegrenade\weapon\smoke_grenade_default_color_psd_31a9f857.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\smokegrenade\weapon\smoke_grenade_normal_tga_b2e6a6bb.png
+    assetPath: Assets\Resources\Viewmodels\smokegrenade\weapon\smoke_grenade_normal_tga_b2e6a6bb.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\smokegrenade\weapon\smoke_grenade_ao_tga_4d4e6553_orm_3335067350.png
+    assetPath: Assets\Resources\Viewmodels\smokegrenade\weapon\smoke_grenade_ao_tga_4d4e6553_orm_3335067350.png
+  reportItems: []

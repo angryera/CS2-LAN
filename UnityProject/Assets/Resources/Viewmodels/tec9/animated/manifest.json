@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "actionCount": 7,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "reload_silent",
+    "fire_empty"
+  ]
+}

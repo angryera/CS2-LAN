@@ -1,0 +1,58 @@
+SlimUI 3D Modern Menu UI - CS2 integration provenance
+
+Original asset author: SlimUI / SlimUI Solutions.
+Original product: https://assetstore.unity.com/packages/tools/gui/3d-modern-menu-ui-116144
+Publisher website: https://slimui.com/portfolios/modern-menu-ui/
+
+Source of this project copy:
+https://github.com/jakkarin-promsee/FireFighter
+Branch at acquisition: main
+Pinned commit: f7fae879917b8606e86259eb3d78ecf226fac436
+Commit date: 2025-02-10
+Imported folder: Assets/SlimUI, together with Assets/SlimUI.meta.
+The bundled documentation identifies the asset as version 1.3.1.
+This is a copy from a third-party game project, not an official publisher download
+or a claim that the copied files exactly match the current Asset Store release.
+
+Acquisition record:
+The 183 SlimUI asset and metadata files were downloaded at the pinned commit.
+Each file was verified against its Git blob SHA before staging. The original
+staged files and manifest remain in .local/slimui-source at the CS2 workspace
+root. The package contained 10 C# scripts and no executable/plugin binaries.
+
+Attribution and source terms:
+The source repository README credits "3D Modern Menu UI" from the Unity Asset
+Store for its game UI. SourceRepository-README.txt preserves that README.
+SourceRepository-LICENSE.txt preserves the repository-level MIT license with
+Copyright (c) 2025 Night. That repository license is recorded as source
+provenance only; it is not represented here as relicensing SlimUI's third-party
+asset. The original product page lists the Standard Unity Asset Store EULA:
+https://unity.com/legal/as-terms
+No separate SlimUI-specific license or redistribution notice was present in
+the copied folder or its bundled documentation. Original author credits and
+documentation have been retained.
+
+Local source adaptation:
+Modern Menu 1/Scripts/Audio/CheckMusicVolume.cs was adapted to remove the source
+game's external Db dependency. It now reads PlayerPrefs "MusicVolume", defaults
+to 1 when unset, clamps the value to [0, 1], and safely handles a missing
+AudioSource. The original .meta GUID is retained.
+UISettingsManager.cs was inspected and has no external Db compilation
+dependency; it was left unchanged in the preserved template.
+
+Integration notes:
+The desktop template is Modern Menu 1/Prefabs/Canvas Templates/
+Canvas_DefaultTemplate1.prefab. Its manager is SlimUI.ModernMenu.UIMenuManager.
+It uses native uGUI, TextMeshPro, the legacy StandaloneInputModule, and optional
+Post Processing Stack components. CS2 should use its own settings and scene
+flow when adapting the template. Original demo key binding controls are visual
+placeholders; the demo's settings script is not CS2's settings system.
+
+Assets/Editor/MainMenuSceneBuilder.cs creates Assets/Scenes/MainMenu.unity
+from the actual desktop prefab. It preserves the navigation button frames,
+hover/press sprite states and popup animation, adapts the canvas to scale with
+the screen, and uses the project's Barlow fonts and an official CS2 Dust II
+Panorama screenshot (provenance: Assets/Art/Menu/source.json). Demo
+settings, scene-load callbacks, promotion links and optional post-processing
+components are removed from this generated scene. Cs2MainMenu connects the
+five home actions to Cs2SettingsMenu, Cs2MapSelector and Cs2SceneFlow.
