@@ -1,0 +1,100 @@
+fileFormatVersion: 2
+guid: 7420f50be8d57734aa9858b8bc71d809
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\weapon_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\weapon_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_idle_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_idle_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_draw_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_draw_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_fire_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_fire_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_reload_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_reload_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_inspect_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_inspect_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_bullet_hide_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_bullet_hide_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_empty_reload_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_empty_reload_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_idle_from_activity_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_idle_from_activity_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_reload_silent_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_reload_silent_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_fire_empty_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_fire_empty_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_bullet_hide_negev_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_bullet_hide_negev_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\negev\animated\clip_idle_from_activity_negev_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\negev\animated\clip_idle_from_activity_negev_non_additive_0.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_image_0.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_image_0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_image_1.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_image_1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_image_2.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_image_2.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_image_3.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_image_3.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_image_4.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_image_4.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\arms_image_5.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\arms_image_5.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\weapon_image_0.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\weapon_image_0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\weapon_image_1.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\weapon_image_1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\negev\animated\weapon_image_2.png
+    assetPath: Assets\Resources\Viewmodels\negev\animated\weapon_image_2.png
+  reportItems:
+  - type: 2
+    code: 3
+    messages: []

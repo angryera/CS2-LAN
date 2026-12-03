@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "skeletalPlaybackReady": false,
+  "actions": {
+    "idle": "idle/clip.gltf",
+    "draw": "draw/clip.gltf",
+    "throw": "throw/clip.gltf",
+    "pullpin": "pullpin/clip.gltf",
+    "inspect": "inspect/clip.gltf"
+  }
+}

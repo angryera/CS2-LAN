@@ -1,0 +1,40 @@
+fileFormatVersion: 2
+guid: 6ddf68405a2cf5f42925386c62a3efaa
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\p90\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\p90\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\p90\weapon\p90_default_color_psd_2727e8c1.png
+    assetPath: Assets\Resources\Viewmodels\p90\weapon\p90_default_color_psd_2727e8c1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\p90\weapon\p90_default_normal_tga_ce606f21.png
+    assetPath: Assets\Resources\Viewmodels\p90\weapon\p90_default_normal_tga_ce606f21.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\p90\weapon\p90_default_ao_tga_839baa85_orm_369548957.png
+    assetPath: Assets\Resources\Viewmodels\p90\weapon\p90_default_ao_tga_839baa85_orm_369548957.png
+  reportItems: []

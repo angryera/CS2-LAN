@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "actionCount": 27,
+  "actionNames": [
+    "idle",
+    "draw",
+    "fire",
+    "reload",
+    "inspect",
+    "chamber_position_anim_revolver_0",
+    "chamber_position_anim_revolver_1",
+    "chamber_position_anim_revolver_2",
+    "chamber_position_anim_revolver_3",
+    "chamber_position_anim_revolver_4",
+    "chamber_position_anim_revolver_5",
+    "chamber_position_anim_revolver_6",
+    "chamber_position_anim_revolver_7",
+    "draw_2",
+    "dryfire",
+    "prepare_shoot",
+    "reload_silent",
+    "fire_alt1",
+    "chamber_position_anim_revolver_0_non_additive",
+    "chamber_position_anim_revolver_1_non_additive",
+    "chamber_position_anim_revolver_2_non_additive",
+    "chamber_position_anim_revolver_3_non_additive",
+    "chamber_position_anim_revolver_4_non_additive",
+    "chamber_position_anim_revolver_5_non_additive",
+    "chamber_position_anim_revolver_6_non_additive",
+    "chamber_position_anim_revolver_7_non_additive",
+    "prepare_shoot_revolver_non_additive"
+  ]
+}

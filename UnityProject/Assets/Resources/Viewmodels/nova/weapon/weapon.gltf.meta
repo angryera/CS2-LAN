@@ -1,0 +1,49 @@
+fileFormatVersion: 2
+guid: 9691199e03692534491346738a4f252b
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\weapon.bin
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\weapon.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\nova_bullet_color_psd_987eaec3.png
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\nova_bullet_color_psd_987eaec3.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\xm1014_bullet_normal_tga_7889dcd2.png
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\xm1014_bullet_normal_tga_7889dcd2.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\xm1014_bullet_ao_tga_43327b54_orm_3752568107.png
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\xm1014_bullet_ao_tga_43327b54_orm_3752568107.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\nova_default_color_psd_fa500254.png
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\nova_default_color_psd_fa500254.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\nova_default_normal_tga_5dda54a9.png
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\nova_default_normal_tga_5dda54a9.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\nova\weapon\nova_ao_tga_8216cb2b_orm_1639162898.png
+    assetPath: Assets\Resources\Viewmodels\nova\weapon\nova_ao_tga_8216cb2b_orm_1639162898.png
+  reportItems: []

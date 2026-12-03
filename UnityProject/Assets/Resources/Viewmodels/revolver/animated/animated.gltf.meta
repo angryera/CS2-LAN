@@ -1,0 +1,145 @@
+fileFormatVersion: 2
+guid: b2d1986358b493f44b37f1b00b468f50
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\weapon_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\weapon_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_idle_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_idle_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_draw_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_draw_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_fire_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_fire_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_reload_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_reload_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_inspect_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_inspect_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_0_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_0_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_1_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_1_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_2_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_2_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_3_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_3_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_4_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_4_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_5_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_5_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_6_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_6_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_7_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_7_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_draw_2_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_draw_2_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_dryfire_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_dryfire_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_prepare_shoot_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_prepare_shoot_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_reload_silent_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_reload_silent_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_fire_alt1_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_fire_alt1_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_0_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_0_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_1_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_1_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_2_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_2_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_3_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_3_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_4_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_4_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_5_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_5_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_6_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_6_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_7_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_chamber_position_anim_revolver_7_non_additive_0.bin
+  - type: 0
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\clip_prepare_shoot_revolver_non_additive_0.bin
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\clip_prepare_shoot_revolver_non_additive_0.bin
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_image_0.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_image_0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_image_1.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_image_1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_image_2.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_image_2.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_image_3.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_image_3.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_image_4.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_image_4.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\arms_image_5.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\arms_image_5.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\weapon_image_0.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\weapon_image_0.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\weapon_image_1.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\weapon_image_1.png
+  - type: 1
+    originalUri: Assets\Resources\Viewmodels\revolver\animated\weapon_image_2.png
+    assetPath: Assets\Resources\Viewmodels\revolver\animated\weapon_image_2.png
+  reportItems:
+  - type: 2
+    code: 3
+    messages: []
