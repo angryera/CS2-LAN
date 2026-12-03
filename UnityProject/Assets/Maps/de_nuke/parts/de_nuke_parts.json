@@ -1,0 +1,212 @@
+{
+  "source": "D:\\Work\\CS2\\.local\\map-exports\\de_nuke\\3af56bc54a3743bbb26bffe0356a166a\\de_nuke.gltf",
+  "sourceBinBytes": 236868476,
+  "maxBinMiB": 50.0,
+  "maxMeshNodes": 300,
+  "maxVertices": 5000000,
+  "parts": [
+    {
+      "gltf": "de_nuke_part_001.gltf",
+      "bin": "de_nuke_part_001.bin",
+      "meshNodes": 300,
+      "vertices": 45134,
+      "binBytes": 2965784
+    },
+    {
+      "gltf": "de_nuke_part_002.gltf",
+      "bin": "de_nuke_part_002.bin",
+      "meshNodes": 300,
+      "vertices": 473808,
+      "binBytes": 30931376
+    },
+    {
+      "gltf": "de_nuke_part_003.gltf",
+      "bin": "de_nuke_part_003.bin",
+      "meshNodes": 300,
+      "vertices": 43958,
+      "binBytes": 3102128
+    },
+    {
+      "gltf": "de_nuke_part_004.gltf",
+      "bin": "de_nuke_part_004.bin",
+      "meshNodes": 300,
+      "vertices": 17546,
+      "binBytes": 1210728
+    },
+    {
+      "gltf": "de_nuke_part_005.gltf",
+      "bin": "de_nuke_part_005.bin",
+      "meshNodes": 300,
+      "vertices": 15126,
+      "binBytes": 1006248
+    },
+    {
+      "gltf": "de_nuke_part_006.gltf",
+      "bin": "de_nuke_part_006.bin",
+      "meshNodes": 300,
+      "vertices": 8825,
+      "binBytes": 574408
+    },
+    {
+      "gltf": "de_nuke_part_007.gltf",
+      "bin": "de_nuke_part_007.bin",
+      "meshNodes": 300,
+      "vertices": 411265,
+      "binBytes": 28373352
+    },
+    {
+      "gltf": "de_nuke_part_008.gltf",
+      "bin": "de_nuke_part_008.bin",
+      "meshNodes": 300,
+      "vertices": 314455,
+      "binBytes": 21347584
+    },
+    {
+      "gltf": "de_nuke_part_009.gltf",
+      "bin": "de_nuke_part_009.bin",
+      "meshNodes": 300,
+      "vertices": 365038,
+      "binBytes": 24191032
+    },
+    {
+      "gltf": "de_nuke_part_010.gltf",
+      "bin": "de_nuke_part_010.bin",
+      "meshNodes": 300,
+      "vertices": 468446,
+      "binBytes": 31203336
+    },
+    {
+      "gltf": "de_nuke_part_011.gltf",
+      "bin": "de_nuke_part_011.bin",
+      "meshNodes": 300,
+      "vertices": 364044,
+      "binBytes": 24163824
+    },
+    {
+      "gltf": "de_nuke_part_012.gltf",
+      "bin": "de_nuke_part_012.bin",
+      "meshNodes": 300,
+      "vertices": 139112,
+      "binBytes": 8593472
+    },
+    {
+      "gltf": "de_nuke_part_013.gltf",
+      "bin": "de_nuke_part_013.bin",
+      "meshNodes": 300,
+      "vertices": 228967,
+      "binBytes": 13143968
+    },
+    {
+      "gltf": "de_nuke_part_014.gltf",
+      "bin": "de_nuke_part_014.bin",
+      "meshNodes": 300,
+      "vertices": 124385,
+      "binBytes": 3116280
+    },
+    {
+      "gltf": "de_nuke_part_015.gltf",
+      "bin": "de_nuke_part_015.bin",
+      "meshNodes": 300,
+      "vertices": 91777,
+      "binBytes": 2575080
+    },
+    {
+      "gltf": "de_nuke_part_016.gltf",
+      "bin": "de_nuke_part_016.bin",
+      "meshNodes": 300,
+      "vertices": 91475,
+      "binBytes": 1391904
+    },
+    {
+      "gltf": "de_nuke_part_017.gltf",
+      "bin": "de_nuke_part_017.bin",
+      "meshNodes": 300,
+      "vertices": 40726,
+      "binBytes": 531648
+    },
+    {
+      "gltf": "de_nuke_part_018.gltf",
+      "bin": "de_nuke_part_018.bin",
+      "meshNodes": 300,
+      "vertices": 24600,
+      "binBytes": 242448
+    },
+    {
+      "gltf": "de_nuke_part_019.gltf",
+      "bin": "de_nuke_part_019.bin",
+      "meshNodes": 300,
+      "vertices": 10584,
+      "binBytes": 90192
+    },
+    {
+      "gltf": "de_nuke_part_020.gltf",
+      "bin": "de_nuke_part_020.bin",
+      "meshNodes": 300,
+      "vertices": 18470,
+      "binBytes": 420096
+    },
+    {
+      "gltf": "de_nuke_part_021.gltf",
+      "bin": "de_nuke_part_021.bin",
+      "meshNodes": 300,
+      "vertices": 227507,
+      "binBytes": 4301856
+    },
+    {
+      "gltf": "de_nuke_part_022.gltf",
+      "bin": "de_nuke_part_022.bin",
+      "meshNodes": 300,
+      "vertices": 64953,
+      "binBytes": 690936
+    },
+    {
+      "gltf": "de_nuke_part_023.gltf",
+      "bin": "de_nuke_part_023.bin",
+      "meshNodes": 300,
+      "vertices": 171159,
+      "binBytes": 4020096
+    },
+    {
+      "gltf": "de_nuke_part_024.gltf",
+      "bin": "de_nuke_part_024.bin",
+      "meshNodes": 300,
+      "vertices": 107301,
+      "binBytes": 1886288
+    },
+    {
+      "gltf": "de_nuke_part_025.gltf",
+      "bin": "de_nuke_part_025.bin",
+      "meshNodes": 300,
+      "vertices": 139986,
+      "binBytes": 2453568
+    },
+    {
+      "gltf": "de_nuke_part_026.gltf",
+      "bin": "de_nuke_part_026.bin",
+      "meshNodes": 300,
+      "vertices": 42610,
+      "binBytes": 547224
+    },
+    {
+      "gltf": "de_nuke_part_027.gltf",
+      "bin": "de_nuke_part_027.bin",
+      "meshNodes": 300,
+      "vertices": 19400,
+      "binBytes": 205944
+    },
+    {
+      "gltf": "de_nuke_part_028.gltf",
+      "bin": "de_nuke_part_028.bin",
+      "meshNodes": 300,
+      "vertices": 83318,
+      "binBytes": 1763688
+    },
+    {
+      "gltf": "de_nuke_part_029.gltf",
+      "bin": "de_nuke_part_029.bin",
+      "meshNodes": 247,
+      "vertices": 51756,
+      "binBytes": 693936
+    }
+  ]
+}
