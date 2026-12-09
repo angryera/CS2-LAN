@@ -122,6 +122,7 @@ public sealed class Cs2LoadingScreen : MonoBehaviour
 
     private static string DisplayName(string scene)
     {
+        if (scene == Cs2SceneFlow.TrainingScene) return "TRAINING RANGE";
         if (scene == "fy_2000") return "$2000$";
         if (scene == "de_dust2") return "DUST II";
         if (scene == "de_inferno") return "INFERNO";
@@ -132,6 +133,7 @@ public sealed class Cs2LoadingScreen : MonoBehaviour
 
     private static string Location(string scene)
     {
+        if (scene == Cs2SceneFlow.TrainingScene) return "PRACTICE / SHOOTING RANGE";
         if (scene == "fy_2000") return "CLASSIC ARENA";
         if (scene == "de_dust2") return "MOROCCO";
         if (scene == "de_inferno") return "ITALY";

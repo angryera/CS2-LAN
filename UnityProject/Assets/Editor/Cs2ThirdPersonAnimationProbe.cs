@@ -349,6 +349,8 @@ public static class Cs2ThirdPersonAnimationProbe
 
         VerifyEquipmentProfiles(agent, controller, pelvis, ankle, hand,
             gripHand, grenadePrimeClip);
+        VerifyCrouchedActions(agent, controller);
+        VerifyStationaryAirborne(agent, controller);
     }
 
     private static void VerifyEquipmentProfiles(string agent,
@@ -437,6 +439,119 @@ public static class Cs2ThirdPersonAnimationProbe
         Debug.Log("CS2 Viewer: " + agent +
             " knife and grenade profiles, held prime, and corpse pose seed passed; " +
             "prime hand travel=" + primeHandTravel.ToString("F3") + " m.");
+    }
+
+    private static void VerifyCrouchedActions(string agent,
+        Cs2WorldAnimation controller)
+    {
+        VerifyCrouchedAction(agent, controller, "weapon_ak47", false,
+            Cs2WorldAction.Equip, "draw_crouch_ak");
+        VerifyCrouchedAction(agent, controller, "weapon_glock", true,
+            Cs2WorldAction.Equip, "draw_crouch_glock");
+        VerifyCrouchedAction(agent, controller, "weapon_knife", false,
+            Cs2WorldAction.Equip, "draw_crouch_knife");
+        VerifyCrouchedAction(agent, controller, "weapon_knife", false,
+            Cs2WorldAction.KnifeAttack, "frontswing_crouching_knife");
+        VerifyCrouchedAction(agent, controller, "weapon_knife", false,
+            Cs2WorldAction.KnifeHeavyAttack, "frontstab_crouching_knife");
+        VerifyCrouchedAction(agent, controller, "weapon_hegrenade", false,
+            Cs2WorldAction.Equip, "draw_crouch_grenade");
+        VerifyCrouchedAction(agent, controller, "weapon_hegrenade", false,
+            Cs2WorldAction.GrenadePrime, "pullpin_crouch_grenade");
+        VerifyCrouchedAction(agent, controller, "weapon_hegrenade", false,
+            Cs2WorldAction.GrenadeThrow, "crouch_throw_far_grenade");
+        VerifyCrouchedAction(agent, controller, "weapon_hegrenade", false,
+            Cs2WorldAction.GrenadeThrowUnderhand,
+            "crouch_throw_near_grenade");
+        VerifyNewCrouchedThrowDuration(agent, controller);
+    }
+
+    private static void VerifyNewCrouchedThrowDuration(string agent,
+        Cs2WorldAnimation controller)
+    {
+        const uint standingSequence = 41;
+        const uint crouchedSequence = 42;
+        const float standingDuration = 1.1000f;
+        const float crouchedDuration = 1.1333f;
+        controller.SetWeapon("weapon_hegrenade", false, 0.1f);
+        controller.Reset();
+        controller.Evaluate(Vector3.zero, 0f, 0f, false, false,
+            Cs2WorldAction.GrenadeThrow, 0.2f, 0.05f, standingSequence);
+        Require(controller.ActionClipName == "throw_overhand_grenade" &&
+            Mathf.Abs(controller.ActionDuration(Cs2WorldAction.GrenadeThrow,
+                standingSequence, false) - standingDuration) < 0.01f,
+            agent + " did not lock the standing overhand throw duration");
+
+        // The next LAN action may arrive together with a crouch packet. Its
+        // duration must use that packet's stance before Evaluate updates the
+        // controller's previously standing stance.
+        float nextDuration = controller.ActionDuration(
+            Cs2WorldAction.GrenadeThrow, crouchedSequence, true);
+        Require(Mathf.Abs(nextDuration - crouchedDuration) < 0.01f,
+            agent + " reused the standing throw duration for a new crouched " +
+            "sequence (" + nextDuration.ToString("F4") + " s)");
+        controller.Evaluate(Vector3.zero, 0f, 0f, true, false,
+            Cs2WorldAction.GrenadeThrow, 0.2f, 0.05f, crouchedSequence);
+        Require(controller.ActionClipName == "crouch_throw_far_grenade" &&
+            Mathf.Abs(controller.ActionDuration(Cs2WorldAction.GrenadeThrow,
+                crouchedSequence, true) - crouchedDuration) < 0.01f,
+            agent + " did not lock the new crouched overhand throw");
+
+        controller.Evaluate(Vector3.zero, 0f, 0f, false, false,
+            Cs2WorldAction.GrenadeThrow, 0.4f, 0.05f, crouchedSequence);
+        Require(controller.ActionClipName == "crouch_throw_far_grenade" &&
+            Mathf.Abs(controller.ActionDuration(Cs2WorldAction.GrenadeThrow,
+                crouchedSequence, false) - crouchedDuration) < 0.01f,
+            agent + " changed a locked crouched throw after standing up");
+    }
+
+    private static void VerifyCrouchedAction(string agent,
+        Cs2WorldAnimation controller, string weaponId, bool pistol,
+        Cs2WorldAction action, string expectedClip)
+    {
+        controller.SetWeapon(weaponId, pistol, 2.4f);
+        controller.Reset();
+        controller.SnapMovementState(Vector3.zero, true);
+        controller.Evaluate(Vector3.zero, 0f, 0f, true, false,
+            action, 0.3f, 0f);
+        Require(controller.ActionClipName == expectedClip &&
+            controller.ActionWeight > 0.95f,
+            agent + " crouched " + action + " with " + weaponId +
+            " did not play " + expectedClip + " (selected " +
+            controller.ActionClipName + ")");
+    }
+
+    private static void VerifyStationaryAirborne(string agent,
+        Cs2WorldAnimation controller)
+    {
+        VerifyStationaryAirborneFamily(agent, controller,
+            "weapon_ak47", false, "rifle");
+        VerifyStationaryAirborneFamily(agent, controller,
+            "weapon_glock", true, "pistol");
+    }
+
+    private static void VerifyStationaryAirborneFamily(string agent,
+        Cs2WorldAnimation controller, string weaponId, bool pistol,
+        string family)
+    {
+        controller.SetWeapon(weaponId, pistol, 2.4f);
+        for (int stanceIndex = 0; stanceIndex < 2; stanceIndex++)
+        {
+            bool crouched = stanceIndex == 1;
+            string suffix = crouched ? "crouch_stand_" : "stand_";
+            controller.Reset();
+            controller.SnapMovementState(Vector3.up * 2f, crouched);
+            controller.Evaluate(Vector3.up * 2f, 0f, 0f, crouched, true,
+                Cs2WorldAction.None, 0f, 0.05f);
+            Require(controller.BaseClipName == "jump_" + suffix + family,
+                agent + " stationary " + family + " takeoff did not play " +
+                "jump_" + suffix + family);
+            controller.Evaluate(Vector3.up * 2f, 0f, 0f, crouched, true,
+                Cs2WorldAction.None, 0f, 0.4f);
+            Require(controller.BaseClipName == "inair_" + suffix + family,
+                agent + " stationary " + family + " in-air pose did not play " +
+                "inair_" + suffix + family);
+        }
     }
 
     private static void CollectPaths(Transform parent, string path,

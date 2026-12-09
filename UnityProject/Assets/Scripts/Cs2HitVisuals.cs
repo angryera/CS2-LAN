@@ -75,6 +75,9 @@ public sealed class Cs2HitVisuals
         public GameObject Object;
         public Transform Transform;
         public MeshRenderer Renderer;
+        public MaterialPropertyBlock Properties;
+        public float SpawnedAt;
+        public float Lifetime;
         public int Generation;
     }
 
@@ -134,8 +137,12 @@ public sealed class Cs2HitVisuals
                 // Body hitboxes can sit inside the visible bot mesh. Start the
                 // burst on the shooter's side so the model cannot depth-hide it.
                 burst.Object.transform.position = impact.Point + outward *
-                    (kind == 2 ? 0.04f : 0.1f);
+                    (kind == 2 ? 0.04f : 0.055f);
                 burst.Renderer.sharedMaterial = material;
+                burst.Renderer.renderMode = kind == 2
+                    ? ParticleSystemRenderMode.Stretch : ParticleSystemRenderMode.Billboard;
+                burst.Renderer.lengthScale = kind == 2 ? 1.6f : 1f;
+                burst.Renderer.velocityScale = kind == 2 ? 0.45f : 0f;
                 burst.Frames = kind == 0 && bodySequences != null &&
                     bodySequences.Length > 0
                     ? bodySequences[UnityEngine.Random.Range(0,
@@ -156,6 +163,8 @@ public sealed class Cs2HitVisuals
                 ParticleSystem.MainModule main = burst.System.main;
                 main.startLifetime = lifetime;
                 main.maxParticles = Mathf.Max(1, ParticleCount(kind));
+                main.gravityModifier = kind == 2 ? 0.65f :
+                    kind == 1 ? 0.25f : 0.16f;
                 // The helmet VPCF also has a blood-flash child. Its flame
                 // texture is absent from this archive, so reuse the sourced
                 // red smoke sprite for a short flash beside the sparks.
@@ -172,7 +181,7 @@ public sealed class Cs2HitVisuals
                     burst.SmokeRenderer.SetPropertyBlock(burst.SmokeProperties);
                     ParticleSystem.MainModule smokeMain = burst.SmokeSystem.main;
                     smokeMain.startLifetime = kind == 2
-                        ? Mathf.Min(lifetime, 0.12f) : lifetime;
+                        ? Mathf.Min(lifetime, 0.09f) : lifetime;
                     smokeMain.maxParticles = kind == 2
                         ? 1 : Mathf.Max(1, ParticleCount(kind));
                 }
@@ -183,22 +192,35 @@ public sealed class Cs2HitVisuals
                 float size = ParticleSize(kind);
                 for (int i = 0; i < count; i++)
                 {
-                    Vector3 direction = (outward +
-                        UnityEngine.Random.insideUnitSphere * 0.4f).normalized;
+                    // Blood follows the bullet; helmet fragments ricochet back
+                    // from the struck surface. The secondary sprite stays at
+                    // the entrance wound as a compact, short-lived puff.
+                    Vector3 axis = kind == 2 ? outward : incoming;
+                    Vector3 direction = (axis +
+                        UnityEngine.Random.insideUnitSphere *
+                        (kind == 2 ? 0.8f : 0.55f)).normalized;
                     ParticleSystem.EmitParams particle = new ParticleSystem.EmitParams
                     {
                         position = Vector3.zero,
-                        velocity = direction * (kind == 2 ? 1.6f : 0.8f),
-                        startColor = Color.white,
-                        startSize = size,
-                        startLifetime = lifetime
+                        velocity = direction * (kind == 2
+                            ? UnityEngine.Random.Range(1.7f, 3.2f)
+                            : kind == 1 ? UnityEngine.Random.Range(0.8f, 1.5f)
+                            : UnityEngine.Random.Range(0.6f, 1.2f)),
+                        startColor = kind == 2
+                            ? new Color(0.36f, 0.9f, 1f,
+                                UnityEngine.Random.Range(0.58f, 1f))
+                            : Color.white,
+                        startSize = size * UnityEngine.Random.Range(0.7f, 1.15f),
+                        startLifetime = lifetime * UnityEngine.Random.Range(0.7f, 1f)
                     };
                     burst.System.Emit(particle, 1);
                     if (kind == 0 && smokeMaterial != null)
                     {
-                        particle.velocity = direction * 0.5f;
-                        particle.startColor = new Color(1f, 1f, 1f, 0.82f);
-                        particle.startSize = size * 0.65f;
+                        particle.velocity = outward * 0.18f +
+                            UnityEngine.Random.insideUnitSphere * 0.09f;
+                        particle.startColor = new Color(1f, 1f, 1f, 0.48f);
+                        particle.startSize = size * 0.7f;
+                        particle.startLifetime = Mathf.Min(lifetime, 0.34f);
                         burst.SmokeSystem.Emit(particle, 1);
                     }
                 }
@@ -208,10 +230,10 @@ public sealed class Cs2HitVisuals
                         new ParticleSystem.EmitParams
                         {
                             position = Vector3.zero,
-                            velocity = outward * 0.2f,
-                            startColor = new Color(1f, 1f, 1f, 0.95f),
-                            startSize = 0.2f,
-                            startLifetime = Mathf.Min(lifetime, 0.12f)
+                            velocity = outward * 0.15f,
+                            startColor = new Color(1f, 1f, 1f, 0.55f),
+                            startSize = 0.12f,
+                            startLifetime = Mathf.Min(lifetime, 0.09f)
                         };
                     burst.SmokeSystem.Emit(bloodFlash, 1);
                 }
@@ -488,6 +510,20 @@ public sealed class Cs2HitVisuals
                 Mathf.FloorToInt(fraction * burst.Frames.Length));
             UpdateBurstFrame(burst, frame);
         }
+        for (int i = 0; i < decals.Count; i++)
+        {
+            Decal decal = decals[i];
+            if (decal.Object == null || !decal.Object.activeSelf) continue;
+            float remaining = decal.Lifetime - (now - decal.SpawnedAt);
+            if (remaining <= 0f)
+            {
+                decal.Object.SetActive(false);
+                continue;
+            }
+            decal.Properties.SetColor("_Color", new Color(1f, 1f, 1f,
+                0.86f * Mathf.Clamp01(remaining / 3f)));
+            decal.Renderer.SetPropertyBlock(decal.Properties);
+        }
     }
 
     private static void UpdateBurstFrame(Burst burst, int frame)
@@ -538,7 +574,7 @@ public sealed class Cs2HitVisuals
                 FirstPersonViewer.MetersPerSourceUnit;
         float source = kind == 2 ? manifest.helmetSize :
             kind == 1 ? manifest.headSize : manifest.bodySize;
-        return source > 0f ? source : kind == 0 ? 0.3f : 0.08f;
+        return source > 0f ? source : kind == 0 ? 0.17f : 0.08f;
     }
 
     private int ParticleCount(int kind)
@@ -566,6 +602,7 @@ public sealed class Cs2HitVisuals
         main.simulationSpace = ParticleSystemSimulationSpace.Local;
         ParticleSystem.EmissionModule emission = system.emission;
         emission.enabled = false;
+        ConfigureFade(system);
         ParticleSystem.ShapeModule shape = system.shape;
         shape.enabled = false;
         ParticleSystemRenderer renderer = go.GetComponent<ParticleSystemRenderer>();
@@ -595,6 +632,7 @@ public sealed class Cs2HitVisuals
         main.simulationSpace = ParticleSystemSimulationSpace.Local;
         ParticleSystem.EmissionModule emission = system.emission;
         emission.enabled = false;
+        ConfigureFade(system);
         ParticleSystem.ShapeModule shape = system.shape;
         shape.enabled = false;
         ParticleSystemRenderer renderer = go.GetComponent<ParticleSystemRenderer>();
@@ -604,6 +642,20 @@ public sealed class Cs2HitVisuals
         burst.SmokeSystem = system;
         burst.SmokeRenderer = renderer;
         burst.SmokeProperties = new MaterialPropertyBlock();
+    }
+
+    private static void ConfigureFade(ParticleSystem system)
+    {
+        Gradient gradient = new Gradient();
+        gradient.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f),
+                new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(1f, 0f),
+                new GradientAlphaKey(0.82f, 0.35f),
+                new GradientAlphaKey(0f, 1f) });
+        ParticleSystem.ColorOverLifetimeModule color = system.colorOverLifetime;
+        color.enabled = true;
+        color.color = new ParticleSystem.MinMaxGradient(gradient);
     }
 
     private void ProjectBloodDecal(Cs2ShotImpactReport impact)
@@ -653,6 +705,11 @@ public sealed class Cs2HitVisuals
         decal.Transform.localScale = Vector3.one * size;
         decal.Transform.SetParent(nearest.collider.transform, true);
         decal.Renderer.sharedMaterial = material;
+        decal.SpawnedAt = Time.unscaledTime;
+        decal.Lifetime = UnityEngine.Random.Range(12f, 18f);
+        decal.Properties.Clear();
+        decal.Properties.SetColor("_Color", new Color(1f, 1f, 1f, 0.86f));
+        decal.Renderer.SetPropertyBlock(decal.Properties);
         decal.Object.SetActive(true);
         decal.Generation++;
     }
@@ -701,7 +758,8 @@ public sealed class Cs2HitVisuals
         renderer.receiveShadows = false;
         Decal decal = new Decal
         {
-            Object = go, Transform = go.transform, Renderer = renderer
+            Object = go, Transform = go.transform, Renderer = renderer,
+            Properties = new MaterialPropertyBlock()
         };
         decals.Add(decal);
         return decal;

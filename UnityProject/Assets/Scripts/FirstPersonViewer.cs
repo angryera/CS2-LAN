@@ -35,18 +35,19 @@ public sealed class FirstPersonViewer : MonoBehaviour
     private const float JumpEndOfTickVelocity = 286.36838f;
     private const float JumpThrowLatchDelay = 0.1f;
     private const float JumpThrowCacheLifetime = 0.2f;
+    private const float GroundRecoverySeconds = 0.1f;
 
-    // Experimental approximation only. Official scripts/weapons.vdata_c includes
-    // flinch velocity modifiers, but does not define the runtime choice or
-    // recovery curve. No verified incoming aim-punch curve is available.
-    // These values must not be described as CS2's exact timings or formula.
-    private const float DamagePunchDegreesPerHealth = 0.025f;
-    private const float DamagePunchDegreesPerArmor = 0.012f;
-    private const float DamagePunchMinDegrees = 0.25f;
-    private const float DamagePunchMaxDegrees = 1.5f;
-    private const float DamagePunchHeadMultiplier = 1.25f;
-    private const float DamagePunchYawFraction = 0.5f;
-    private const float DamagePunchDecayPerSecond = 8f;
+    // A community comparison reported 0.478784 degrees of pitch
+    // for one armored AK-47 hit. The five-percent armored reduction comes
+    // from CS:GO. These calibrate that case only; other weapons, hit regions,
+    // and the recovery curve still require controlled current-CS2 measurements.
+    private const float ArmoredAkReferenceDamage = 36f;
+    private const float ArmoredAkReferencePeakDegrees = 0.478784f;
+    private const float ArmoredAimPunchFraction = 0.05f;
+    // CS2 exposes view_punch_decay = 18, but does not document how it applies
+    // to incoming damage. Keep the value here as a provisional recovery rate.
+    private const float DamagePunchDecayExponent = 18f;
+    private const float DamagePunchLimitDegrees = 90f;
     private const float DamageTagSpeedFraction = 0.45f;
     private const float DamageTagRecoverySeconds = 0.5f;
 
@@ -55,9 +56,7 @@ public sealed class FirstPersonViewer : MonoBehaviour
     [SerializeField, Min(0f)] private float mouseSensitivity = 0.5f;
     [SerializeField, Range(1f, 89f)] private float maxPitch = 89f;
 
-    [Header("Unverified damage feedback approximation")]
-    [Tooltip("Experimental damage aim punch. Disabled until its magnitude and recovery are checked against a CS2 capture.")]
-    [SerializeField] private bool enableDamageAimPunchApproximation;
+    [Header("Unverified movement tagging approximation")]
     [Tooltip("Experimental movement tagging. Disabled until the official flinch modifier selection and recovery are verified.")]
     [SerializeField] private bool enableDamageTaggingApproximation;
 
@@ -72,6 +71,7 @@ public sealed class FirstPersonViewer : MonoBehaviour
     private Cs2Damageable damageable;
     private bool damageSubscribed;
     private Vector2 damagePunchDegrees;
+    private int damagePunchAppliedFrame = -1;
     private float lastDamageTagTime = float.NegativeInfinity;
     private float pitch;
     private Vector3 velocityUnits;
@@ -87,6 +87,8 @@ public sealed class FirstPersonViewer : MonoBehaviour
     private bool jumpPoseReady;
     private bool jumpRequested;
     private bool grounded;
+    private float groundRecoveryRemaining;
+    private float groundRecoveryTravel;
     private bool fullyDucked;
     private bool cursorLocked;
     private bool uiInputBlocked;
@@ -107,9 +109,8 @@ public sealed class FirstPersonViewer : MonoBehaviour
     public Camera ViewCamera => viewCamera;
     public void ReadAim(out Vector3 forward, out Vector3 up)
     {
-        // Unlike cosmetic camera shake, incoming damage punch changes the
-        // direction passed to hitscan while it decays. Weapon recoil remains
-        // owned by Cs2LocalMatch's separate spray state.
+        // Incoming damage changes the shot direction and the rendered view
+        // together. Weapon recoil remains owned by the separate spray state.
         Quaternion aim = transform.rotation * Quaternion.Euler(
             pitch + damagePunchDegrees.x, damagePunchDegrees.y, 0f);
         forward = aim * Vector3.forward;
@@ -175,6 +176,8 @@ public sealed class FirstPersonViewer : MonoBehaviour
         velocityUnits = Vector3.zero;
         movementAccumulator = 0f;
         jumpRequested = false;
+        groundRecoveryRemaining = 0f;
+        groundRecoveryTravel = 0f;
         ResetDamageFeedback();
         previousMovementPosition = position;
         currentMovementPosition = position;
@@ -267,25 +270,27 @@ public sealed class FirstPersonViewer : MonoBehaviour
     {
         if (body != damageable || combatLocked ||
             (result.HealthDamage <= 0 && result.ArmorDamage <= 0)) return;
-        if (enableDamageAimPunchApproximation)
+        // Keep the reported armored AK case calibrated. The extrapolation
+        // to other hits is provisional until their live CS2 curves are known.
+        float degrees;
+        if (IsGrenadeOrFireDamage(result.WeaponId))
         {
-            float degrees = Mathf.Clamp(
-                result.HealthDamage * DamagePunchDegreesPerHealth +
-                result.ArmorDamage * DamagePunchDegreesPerArmor,
-                DamagePunchMinDegrees, DamagePunchMaxDegrees);
-            if (result.Headshot) degrees *= DamagePunchHeadMultiplier;
-            float side = 0f;
-            if (result.HitDirection.sqrMagnitude > 0.0001f)
-            {
-                Vector3 towardAttacker = transform.InverseTransformDirection(
-                    -result.HitDirection.normalized);
-                side = Mathf.Clamp(towardAttacker.x, -1f, 1f);
-            }
-            damagePunchDegrees += new Vector2(-degrees,
-                -side * degrees * DamagePunchYawFraction);
-            damagePunchDegrees = Vector2.ClampMagnitude(damagePunchDegrees,
-                DamagePunchMaxDegrees * DamagePunchHeadMultiplier);
+            // The AK bullet calibration does not describe blast or fire hits.
+            degrees = Mathf.Clamp(result.HealthDamage * 0.018f +
+                result.ArmorDamage * 0.008f, 0.35f, 1.15f);
         }
+        else
+        {
+            float referenceScale = ArmoredAkReferencePeakDegrees /
+                (ArmoredAkReferenceDamage * ArmoredAimPunchFraction);
+            float armorScale = result.WasArmored ? ArmoredAimPunchFraction : 1f;
+            degrees = Mathf.Clamp(result.IncomingDamage * armorScale *
+                referenceScale, 0f, DamagePunchLimitDegrees);
+        }
+        damagePunchDegrees.x = Mathf.Clamp(damagePunchDegrees.x - degrees,
+            -DamagePunchLimitDegrees, DamagePunchLimitDegrees);
+        damagePunchAppliedFrame = Time.frameCount;
+        ApplyRecoilPunch();
         if (enableDamageTaggingApproximation)
         {
             // Tagging changes movement speed without physically displacing the
@@ -299,6 +304,14 @@ public sealed class FirstPersonViewer : MonoBehaviour
         }
     }
 
+    private static bool IsGrenadeOrFireDamage(string weaponId)
+    {
+        return string.Equals(weaponId, "weapon_hegrenade", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(weaponId, "weapon_molotov", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(weaponId, "weapon_incgrenade", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(weaponId, "weapon_inferno", StringComparison.OrdinalIgnoreCase);
+    }
+
     private float DamageTagScale(float now)
     {
         float elapsed = now - lastDamageTagTime;
@@ -310,6 +323,7 @@ public sealed class FirstPersonViewer : MonoBehaviour
     private void ResetDamageFeedback()
     {
         damagePunchDegrees = Vector2.zero;
+        damagePunchAppliedFrame = -1;
         lastDamageTagTime = float.NegativeInfinity;
     }
 
@@ -351,6 +365,8 @@ public sealed class FirstPersonViewer : MonoBehaviour
             velocityUnits = Vector3.zero;
             movementAccumulator = 0f;
             jumpRequested = false;
+            groundRecoveryRemaining = 0f;
+            groundRecoveryTravel = 0f;
             if (gameplayAudio != null) gameplayAudio.ResetMovement();
             if (!noClip) grounded = (characterController.Move(Vector3.down * 0.001f) & CollisionFlags.Below) != 0;
             previousMovementPosition = transform.position;
@@ -431,7 +447,9 @@ public sealed class FirstPersonViewer : MonoBehaviour
     {
         if (viewCamera == null) return;
         if (deathViewActive) return;
-        damagePunchDegrees *= Mathf.Exp(-DamagePunchDecayPerSecond * Time.deltaTime);
+        // Preserve the hit frame's full impulse before beginning recovery.
+        if (damagePunchAppliedFrame != Time.frameCount)
+            damagePunchDegrees *= Mathf.Exp(-DamagePunchDecayExponent * Time.deltaTime);
         if (scope != null)
             viewCamera.fieldOfView = SourceHorizontalFovToVertical(scope.CurrentSourceFov);
         Vector3 visualOffset = Vector3.zero;
@@ -466,6 +484,11 @@ public sealed class FirstPersonViewer : MonoBehaviour
         bool startingGrounded = grounded || characterController.isGrounded;
         bool jumping = startingGrounded && jumpRequested;
         jumpRequested = false;
+        if (jumping)
+        {
+            groundRecoveryRemaining = 0f;
+            groundRecoveryTravel = 0f;
+        }
         Vector3 velocityBeforeTick = velocityUnits;
         Vector3 horizontal = new Vector3(velocityUnits.x, 0f, velocityUnits.z);
         if (startingGrounded && !jumping)
@@ -511,6 +534,24 @@ public sealed class FirstPersonViewer : MonoBehaviour
             * MetersPerSourceUnit;
         CollisionFlags collisions = characterController.Move(displacement);
         grounded = (collisions & CollisionFlags.Below) != 0;
+        if (!grounded && !jumping && velocityUnits.y <= 0f &&
+            (startingGrounded || groundRecoveryRemaining > 0f))
+        {
+            Vector3 travel = transform.position - before;
+            travel.y = 0f;
+            groundRecoveryTravel += travel.magnitude;
+            grounded = Cs2Grounding.TrySnapToGround(characterController,
+                groundRecoveryTravel, travel);
+        }
+        if (grounded)
+        {
+            groundRecoveryRemaining = GroundRecoverySeconds;
+            groundRecoveryTravel = 0f;
+        }
+        else
+        {
+            groundRecoveryRemaining = Mathf.Max(0f, groundRecoveryRemaining - dt);
+        }
         if ((collisions & CollisionFlags.Above) != 0 && velocityUnits.y > 0f)
             velocityUnits.y = 0f;
         if (grounded && velocityUnits.y < 0f)

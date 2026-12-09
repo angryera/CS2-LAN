@@ -57,6 +57,7 @@ public sealed class Cs2Damageable : MonoBehaviour
     {
         Cs2DamageResult result = new Cs2DamageResult
         {
+            IncomingDamage = hit.Damage,
             WeaponId = hit.WeaponId,
             Headshot = hit.Headshot,
             WasArmored = Armor > 0 && (!hit.Headshot || HasHelmet),
@@ -148,6 +149,7 @@ public struct Cs2Hit
 
 public struct Cs2DamageResult
 {
+    public int IncomingDamage;
     public int HealthDamage;
     public int ArmorDamage;
     public int HealthRemaining;

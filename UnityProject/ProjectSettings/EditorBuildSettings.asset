@@ -20,4 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/de_nuke.unity
     guid: 37e96807d96e771468d891b9a910efbf
+  - enabled: 1
+    path: Assets/Scenes/training_range.unity
+    guid: ff2bccc22f71bfa40ab235c5ade54c50
   m_configObjects: {}

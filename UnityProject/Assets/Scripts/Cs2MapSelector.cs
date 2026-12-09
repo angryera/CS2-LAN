@@ -50,9 +50,13 @@ public sealed class Cs2MapSelector : MonoBehaviour
     private GameObject canvasObject;
     private RawImage scenicBackdrop;
     private AspectRatioFitter scenicFit;
+    private Text footer;
     private readonly Texture2D[] scenicBackgrounds = new Texture2D[Maps.Length];
     private int defaultBackgroundIndex;
     private readonly Card[] cards = new Card[Maps.Length];
+    private Button trainingButton;
+
+    public bool IncludeTraining { get; set; } = true;
 
     public bool IsOpen { get; private set; }
     public event Action CloseRequested;
@@ -75,6 +79,12 @@ public sealed class Cs2MapSelector : MonoBehaviour
         if (open)
         {
             RefreshCards();
+            if (trainingButton != null)
+                trainingButton.gameObject.SetActive(IncludeTraining);
+            if (footer != null)
+                footer.text = "SELECT A MAP TO LOAD    •    1-" +
+                    (IncludeTraining ? "5" : "4") +
+                    " TO SELECT    •    ESC TO CLOSE";
             string currentScene = SceneManager.GetActiveScene().name;
             defaultBackgroundIndex = 1; // Dust II is the main menu's location.
             for (int i = 0; i < Maps.Length; i++)
@@ -99,11 +109,16 @@ public sealed class Cs2MapSelector : MonoBehaviour
 
         // Number keys select a map only while this browser is open. In normal
         // play they remain dedicated to CS2 weapon slots.
-        for (int i = 0; i < Maps.Length; i++)
+        for (int i = 0; i <= Maps.Length; i++)
         {
             if (!Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)) &&
                 !Input.GetKeyDown((KeyCode)((int)KeyCode.Keypad1 + i))) continue;
-            SelectMap(i);
+            if (i == Maps.Length)
+            {
+                if (IncludeTraining) SelectTraining();
+                else continue;
+            }
+            else SelectMap(i);
             return;
         }
     }
@@ -169,8 +184,17 @@ public sealed class Cs2MapSelector : MonoBehaviour
         for (int i = 0; i < Maps.Length; i++)
             cards[i] = BuildCard(root, Maps[i], i);
 
-        Text footer = MakeText("Map selector help", root,
-            "SELECT A MAP TO LOAD    •    1-" + Maps.Length + " TO SELECT    •    ESC TO CLOSE",
+        trainingButton = MakeButton("Training range", root,
+            new Vector2(0.5f, 0f), new Vector2(0f, 147f),
+            new Vector2(1090f, 76f), new Color(0.12f, 0.19f, 0.20f, 1f));
+        Text trainingLabel = MakeText("Training label", trainingButton.transform,
+            "5   TRAINING RANGE     •     MOVING TARGETS  /  DAMAGE STATS", 21,
+            boldFont, Accent, TextAnchor.MiddleCenter);
+        Stretch(trainingLabel.rectTransform);
+        trainingButton.onClick.AddListener(SelectTraining);
+
+        footer = MakeText("Map selector help", root,
+            "SELECT A MAP TO LOAD    •    1-5 TO SELECT    •    ESC TO CLOSE",
             16, regularFont, Muted, TextAnchor.MiddleCenter);
         Place(footer.rectTransform, new Vector2(0.5f, 0f),
             new Vector2(0f, 54f), new Vector2(1090f, 36f));
@@ -265,6 +289,14 @@ public sealed class Cs2MapSelector : MonoBehaviour
         if (!IsOpen || index < 0 || index >= Maps.Length) return;
         if (!Application.CanStreamedLevelBeLoaded(Maps[index].Scene)) return;
         MapSelected?.Invoke(Maps[index].Scene);
+    }
+
+    private void SelectTraining()
+    {
+        if (!IsOpen || !IncludeTraining ||
+            !Application.CanStreamedLevelBeLoaded(Cs2SceneFlow.TrainingScene))
+            return;
+        MapSelected?.Invoke(Cs2SceneFlow.TrainingScene);
     }
 
     private void ShowBackground(int index)

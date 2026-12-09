@@ -4,6 +4,7 @@ using System.Collections;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Live Dust II checks started by CrosshairPlayProbe.Run. This lives outside
@@ -98,6 +99,8 @@ public sealed class CrosshairPlayProbeRunner : MonoBehaviour
         string originalPreference = hadActivePreference
             ? PlayerPrefs.GetString(ActivePreferenceKey) : null;
         string originalScopeWeapon = scope.WeaponId;
+        FirstPersonViewmodel viewmodel = match.GetComponent<FirstPersonViewmodel>();
+        string originalViewmodelWeapon = viewmodel != null ? viewmodel.ActiveWeaponId : null;
         bool originalMenuOpen = gameUi.SettingsMenu != null &&
             gameUi.SettingsMenu.IsOpen;
         FieldInfo deathField = typeof(FirstPersonViewer).GetField(
@@ -164,14 +167,40 @@ public sealed class CrosshairPlayProbeRunner : MonoBehaviour
             camera.rect = originalCameraRect;
             Present(presenter, presentMethod);
 
+            Require(viewmodel != null, "viewmodel was missing for sniper visibility check");
+            Require(viewmodel.EquipWeapon("weapon_awp"),
+                "AWP could not be equipped for hip-fire visibility check");
+            Present(presenter, presentMethod);
+            Require(!geometry.gameObject.activeSelf,
+                "unzoomed AWP displayed a normal crosshair");
+            Require(viewmodel.EquipWeapon(originalViewmodelWeapon),
+                "previous weapon could not be restored after AWP check");
+            Present(presenter, presentMethod);
+            Require(geometry.gameObject.activeSelf,
+                "normal crosshair did not return after leaving the AWP");
+
             scope.SetWeapon("weapon_awp");
             Require(scope.TryCycle() && scope.OverlayVisible,
                 "scope overlay could not be activated");
+            MethodInfo scopeUpdate = typeof(Cs2Scope).GetMethod(
+                "LateUpdate", PrivateInstance);
+            Require(scopeUpdate != null, "scope overlay update was missing");
+            scopeUpdate.Invoke(scope, null);
+            Transform scopeVisual = match.transform.Find("CS2 Scope Overlay/Sniper scope");
+            RawImage circle = scopeVisual != null
+                ? scopeVisual.Find("Scope circular mask")?.GetComponent<RawImage>() : null;
+            RawImage lens = scopeVisual != null
+                ? scopeVisual.Find("Scope lens")?.GetComponent<RawImage>() : null;
+            Require(scopeVisual != null && scopeVisual.gameObject.activeSelf &&
+                circle != null && circle.texture == Resources.Load<Texture2D>("Scopes/scope_circle") &&
+                lens != null && lens.texture == Resources.Load<Texture2D>("Scopes/scope_lens"),
+                "scoped sniper view did not use the CS2 mask and lens textures");
             Present(presenter, presentMethod);
             Require(!geometry.gameObject.activeSelf,
                 "scope overlay did not hide the crosshair");
             scope.Cancel();
             scope.Tick(1f);
+            scopeUpdate.Invoke(scope, null);
             scope.SetWeapon(originalScopeWeapon);
             Present(presenter, presentMethod);
             Require(geometry.gameObject.activeSelf,
@@ -293,6 +322,8 @@ public sealed class CrosshairPlayProbeRunner : MonoBehaviour
                 gameUi.SettingsMenu.SetOpen(false);
             if (scope.IsZoomed) scope.Cancel();
             scope.Tick(1f);
+            if (viewmodel != null && !string.IsNullOrEmpty(originalViewmodelWeapon))
+                viewmodel.EquipWeapon(originalViewmodelWeapon);
             scope.SetWeapon(originalScopeWeapon);
             if (!hadSpray && sprayEntries != null)
                 sprayEntries.Remove(ownerId);
@@ -314,7 +345,7 @@ public sealed class CrosshairPlayProbeRunner : MonoBehaviour
             yield break;
         }
         Debug.Log("CS2 Viewer: crosshair integration play probe passed: " +
-            "partial camera viewport, scope/menu/death/spectator visibility, " +
+            "partial camera viewport, unzoomed sniper and scope/menu/death/spectator visibility, " +
             "static and dynamic live accuracy, and follow-recoil projection.");
         Finish(0);
     }

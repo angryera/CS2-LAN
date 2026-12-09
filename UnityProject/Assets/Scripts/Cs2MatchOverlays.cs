@@ -45,6 +45,7 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
     {
         public RectTransform Rect;
         public CanvasGroup Group;
+        public Image Background;
         public float Expiry;
     }
 
@@ -66,6 +67,8 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
     private Texture2D headshotIcon;
     private Texture2D penetrationIcon;
     private Texture2D smokeKillIcon;
+    private Cs2Hud hud;
+    private Material sceneBackdropMaterial;
 
     public bool IsRoundWinVisible => roundPanel != null && roundPanel.gameObject.activeSelf;
     public int VisibleKillCount => notices.Count;
@@ -82,6 +85,14 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
             "HitFeedback/panorama/images/hud/deathnotice/penetrate");
         smokeKillIcon = Resources.Load<Texture2D>(
             "HitFeedback/panorama/images/hud/deathnotice/smoke_kill");
+        Shader backdropShader = Resources.Load<Shader>(
+            "Hud/Shaders/Cs2HudWorldBlur");
+        if (backdropShader != null && backdropShader.isSupported)
+            sceneBackdropMaterial = new Material(backdropShader)
+            {
+                name = "CS2 match overlay scene backdrop",
+                hideFlags = HideFlags.HideAndDontSave
+            };
 
         BuildCanvas();
     }
@@ -122,6 +133,7 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
             * (notice.LocalPlayerKill ? LocalPlayerLifetimeMultiplier : 1f);
         notices.Add(live);
         LayoutNotices();
+        UpdateSceneBackdrops();
     }
 
     public void ShowRoundWin(Cs2MatchTeam winner, string reason = null,
@@ -157,6 +169,7 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
         roundGroup.alpha = 1f;
         roundFadeDuration = 0.3f;
         roundExpiry = Time.unscaledTime + Mathf.Max(0.1f, duration);
+        UpdateSceneBackdrops();
     }
 
     public void ClearKills()
@@ -174,6 +187,7 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
 
     private void Update()
     {
+        UpdateSceneBackdrops();
         float now = Time.unscaledTime;
         bool removed = false;
         for (int i = notices.Count - 1; i >= 0; i--)
@@ -197,6 +211,48 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
             if (remaining <= 0f) ClearRoundWin();
             else roundGroup.alpha = Mathf.Clamp01(remaining / roundFadeDuration);
         }
+    }
+
+    private void UpdateSceneBackdrops()
+    {
+        if (sceneBackdropMaterial == null) return;
+        if (hud == null) hud = GetComponent<Cs2Hud>();
+        bool useSceneBackdrop = hud != null && hud.UsesSceneBackdrop;
+        for (int i = 0; i < notices.Count; i++)
+        {
+            Image background = notices[i].Background;
+            if (background == null) continue;
+            if (useSceneBackdrop)
+            {
+                if (background.material != sceneBackdropMaterial)
+                    background.material = sceneBackdropMaterial;
+            }
+            else if (background.material == sceneBackdropMaterial)
+                background.material = null;
+        }
+
+        if (roundBackground == null) return;
+        if (useSceneBackdrop)
+        {
+            if (roundBackground.material != sceneBackdropMaterial)
+                roundBackground.material = sceneBackdropMaterial;
+        }
+        else if (roundBackground.material == sceneBackdropMaterial)
+            roundBackground.material = null;
+
+        float alpha = useSceneBackdrop ? 0.92f : 0.96f;
+        if (Mathf.Approximately(roundBackground.color.a, alpha)) return;
+        Color color = roundBackground.color;
+        color.a = alpha;
+        roundBackground.color = color;
+    }
+
+    private void OnDestroy()
+    {
+        if (sceneBackdropMaterial == null) return;
+        if (Application.isPlaying) Destroy(sceneBackdropMaterial);
+        else DestroyImmediate(sceneBackdropMaterial);
+        sceneBackdropMaterial = null;
     }
 
     private void BuildCanvas()
@@ -322,7 +378,8 @@ public sealed class Cs2MatchOverlays : MonoBehaviour
             border.raycastTarget = false;
         }
 
-        return new LiveNotice { Rect = row, Group = group };
+        return new LiveNotice { Rect = row, Group = group,
+            Background = background };
     }
 
     private static float AddKillIcon(string name, RectTransform row,

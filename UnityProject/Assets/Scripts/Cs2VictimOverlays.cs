@@ -11,6 +11,7 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
 {
     private const float DeathPanelFadeSeconds = 0.3f;
     private const int IndicatorSize = 300;
+    private const int DamageFlashTextureSize = 128;
     private static readonly Color32 IndicatorColor = new Color32(237, 79, 49, 255);
     private static readonly Color32 White = new Color32(243, 241, 230, 255);
     private static readonly Color32 Muted = new Color32(184, 192, 194, 255);
@@ -21,11 +22,15 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
     [Header("Damage indicator game-code approximation")]
     [SerializeField, Min(0f)] private float indicatorHoldSeconds = 0.15f;
     [SerializeField, Min(0.01f)] private float indicatorFadeSeconds = 0.45f;
+    [SerializeField, Min(0.01f)] private float damageFlashFadeSeconds = 0.42f;
 
     private readonly RawImage[] indicatorSegments = new RawImage[4];
     private readonly float[] indicatorHitAt = new float[4];
     private GameObject canvasObject;
     private Texture2D indicatorTexture;
+    private Texture2D damageFlashTexture;
+    private RawImage damageFlash;
+    private float damageFlashOpacity;
     private RectTransform deathPanel;
     private CanvasGroup deathGroup;
     private Text killerName;
@@ -43,6 +48,7 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
 
     public bool IsDeathPanelVisible => deathPanel != null && deathPanel.gameObject.activeSelf;
     public int LastIndicatorDirection { get; private set; } = -1;
+    public float CurrentDamageFlashOpacity => damageFlashOpacity;
 
     private void Awake()
     {
@@ -55,6 +61,11 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
         if (!result.Applied || result.Victim == null || !result.Victim.IsLocalPlayer ||
             (result.HealthDamage <= 0 && result.ArmorDamage <= 0)) return;
         if (canvasObject == null) BuildCanvas();
+        float damageWeight = result.HealthDamage + result.ArmorDamage * 0.5f;
+        float flashOpacity = Mathf.Clamp(0.22f + damageWeight * 0.0055f,
+            0.22f, 0.55f);
+        damageFlashOpacity = Mathf.Max(damageFlashOpacity, flashOpacity);
+        SetDamageFlashOpacity(damageFlashOpacity);
         Vector3 towardSource = -result.HitDirection;
         if (towardSource.sqrMagnitude < 0.0001f && result.Attacker != null)
             towardSource = result.Attacker.transform.position - transform.position;
@@ -132,6 +143,8 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
                 indicatorSegments[i].color = Color.clear;
         }
         LastIndicatorDirection = -1;
+        damageFlashOpacity = 0f;
+        SetDamageFlashOpacity(0f);
         savedGiven = savedGivenHits = 0;
         if (deathPanel != null) deathPanel.gameObject.SetActive(false);
     }
@@ -139,6 +152,9 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
     private void Update()
     {
         float now = Time.unscaledTime;
+        damageFlashOpacity = Mathf.MoveTowards(damageFlashOpacity, 0f,
+            Time.unscaledDeltaTime / damageFlashFadeSeconds);
+        SetDamageFlashOpacity(damageFlashOpacity);
         for (int i = 0; i < indicatorSegments.Length; i++)
         {
             if (indicatorSegments[i] == null) continue;
@@ -174,6 +190,14 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
         RectTransform root = canvasObject.GetComponent<RectTransform>();
+        damageFlashTexture = BuildDamageFlashTexture();
+        damageFlash = NewRaw("Damage edge flash", root, damageFlashTexture,
+            new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        damageFlash.rectTransform.anchorMin = Vector2.zero;
+        damageFlash.rectTransform.anchorMax = Vector2.one;
+        damageFlash.rectTransform.offsetMin = Vector2.zero;
+        damageFlash.rectTransform.offsetMax = Vector2.zero;
+        SetDamageFlashOpacity(0f);
         indicatorTexture = BuildIndicatorTexture();
 
         for (int i = 0; i < indicatorSegments.Length; i++)
@@ -300,6 +324,38 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
         return texture;
     }
 
+    private static Texture2D BuildDamageFlashTexture()
+    {
+        Texture2D texture = new Texture2D(DamageFlashTextureSize,
+            DamageFlashTextureSize, TextureFormat.RGBA32, false, false);
+        texture.name = "Damage edge flash vignette";
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.filterMode = FilterMode.Bilinear;
+        Color32[] pixels = new Color32[DamageFlashTextureSize *
+            DamageFlashTextureSize];
+        for (int y = 0; y < DamageFlashTextureSize; y++)
+        for (int x = 0; x < DamageFlashTextureSize; x++)
+        {
+            float horizontal = (x + 0.5f) / DamageFlashTextureSize * 2f - 1f;
+            float vertical = (y + 0.5f) / DamageFlashTextureSize * 2f - 1f;
+            float radius = Mathf.Sqrt(horizontal * horizontal + vertical * vertical);
+            float edge = Mathf.SmoothStep(0f, 1f,
+                Mathf.Clamp01((radius - 0.52f) / 0.63f));
+            pixels[y * DamageFlashTextureSize + x] =
+                new Color32(255, 255, 255, (byte)Mathf.RoundToInt(edge * 255f));
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        return texture;
+    }
+
+    private void SetDamageFlashOpacity(float opacity)
+    {
+        if (damageFlash != null)
+            damageFlash.color = new Color(0.72f, 0.055f, 0.025f,
+                Mathf.Clamp01(opacity));
+    }
+
     private static string DamageText(string label, int amount, int hits)
     {
         int safeHits = Mathf.Max(0, hits);
@@ -373,6 +429,7 @@ public sealed class Cs2VictimOverlays : MonoBehaviour
     private void OnDestroy()
     {
         if (indicatorTexture != null) Destroy(indicatorTexture);
+        if (damageFlashTexture != null) Destroy(damageFlashTexture);
         if (canvasObject != null) Destroy(canvasObject);
     }
 }

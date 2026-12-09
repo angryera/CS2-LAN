@@ -15,11 +15,13 @@ using UnityEngine.SceneManagement;
 [DisallowMultipleComponent]
 public sealed class Cs2LanSession : MonoBehaviour
 {
-    // Version 14 carries bounded shotgun pellet paths in shot effects.
-    public const byte ProtocolVersion = 14;
+    // Version 16 adds host-validated held-weapon drops.
+    public const byte ProtocolVersion = 16;
     private const float SnapshotInterval = 1f / 15f;
     private const float AvatarPresentationDelay = 0.1f;
     private const float AvatarMaximumExtrapolation = 0.04f;
+    private const float AvatarVelocityFadeStart = 0.14f;
+    private const float AvatarVelocityFadeEnd = 0.22f;
     private const float AvatarClockCorrection = 0.5f;
     private const float AvatarHistoryResetSeconds = 0.5f;
     private const int AvatarPoseHistory = 4;
@@ -63,7 +65,9 @@ public sealed class Cs2LanSession : MonoBehaviour
         PickupRequest = 23,
         PickupGrant = 24,
         PickupConsumed = 25,
-        RefundItem = 26
+        RefundItem = 26,
+        WeaponDropRequest = 27,
+        WeaponDropGrant = 28
     }
 
     private sealed class RemoteAvatar
@@ -556,6 +560,15 @@ public sealed class Cs2LanSession : MonoBehaviour
             writer => WriteString(writer, itemId, MaximumItemBytes)));
     }
 
+    public bool RequestWeaponDrop(string itemId)
+    {
+        if (!joining || !ready || transport == null || !transport.IsConnected ||
+            string.IsNullOrEmpty(itemId)) return false;
+        transport.SendToServer(MakePacket(PacketType.WeaponDropRequest,
+            writer => WriteString(writer, itemId, MaximumItemBytes)));
+        return true;
+    }
+
     public void BroadcastEquipmentDrop(Vector3 position, string itemId,
         int dropId, bool requireUse = false, int donorPeerId = -1)
     {
@@ -978,6 +991,20 @@ public sealed class Cs2LanSession : MonoBehaviour
                     BroadcastEquipmentDrop(pickup.ReplacedDropPosition,
                         pickup.ReplacedItemId, pickup.ReplacedDropId);
                 break;
+            case PacketType.WeaponDropRequest:
+                string requestedWeaponDrop = ReadString(reader, MaximumItemBytes);
+                if (!readyPeers.Contains(peerId) || match == null) break;
+                Vector3 weaponDropPosition;
+                int weaponDropId;
+                if (!match.TryLanDropWeapon(peerId, requestedWeaponDrop,
+                    out weaponDropPosition, out weaponDropId)) break;
+                BroadcastEquipmentDrop(weaponDropPosition,
+                    requestedWeaponDrop, weaponDropId, true, peerId);
+                transport.SendToPeer(peerId,
+                    MakePacket(PacketType.WeaponDropGrant, writer =>
+                        WriteString(writer, requestedWeaponDrop,
+                            MaximumItemBytes)));
+                break;
             case PacketType.RefundItem:
                 string refundItemId = ReadString(reader, MaximumItemBytes);
                 if (!readyPeers.Contains(peerId) || match == null) break;
@@ -1147,7 +1174,9 @@ public sealed class Cs2LanSession : MonoBehaviour
                             Cs2LanPlayerState latest = ChronologicalFrame(
                                 avatar, avatar.FrameCount - 1).State;
                             avatar.Bot.PresentLanPose(
-                                latest.VelocityUnitsPerSecond,
+                                latest.VelocityUnitsPerSecond *
+                                    AvatarVelocityWeight(Time.time -
+                                        latestSnapshotReceivedTime),
                                 avatar.ImmediateShotYaw,
                                 avatar.ImmediateShotPitch, latest.Crouched,
                                 latest.Airborne, avatarPresentationTime,
@@ -1361,6 +1390,17 @@ public sealed class Cs2LanSession : MonoBehaviour
                 if (ready && ui != null && ui.Inventory != null)
                     ui.Inventory.ApplyLanPickup(pickedUpItem);
                 break;
+            case PacketType.WeaponDropGrant:
+                string droppedWeapon = ReadString(reader, MaximumItemBytes);
+                Cs2WeaponCatalog.WeaponInfo droppedWeaponInfo;
+                if (!Cs2WeaponCatalog.TryGet(droppedWeapon,
+                    out droppedWeaponInfo) ||
+                    droppedWeaponInfo.Slot ==
+                        FirstPersonViewmodel.WeaponSlot.Melee)
+                    throw new InvalidDataException("Invalid LAN weapon drop grant.");
+                if (ready && ui != null && ui.Inventory != null)
+                    ui.Inventory.ApplyLanDrop(droppedWeapon);
+                break;
             case PacketType.GrenadeSpawn:
                 int throwerId = reader.ReadInt32();
                 string replicatedGrenade = ReadString(reader, MaximumItemBytes);
@@ -1388,7 +1428,7 @@ public sealed class Cs2LanSession : MonoBehaviour
             case PacketType.Kill:
                 string attacker = ReadString(reader, MaximumNameBytes);
                 string victim = ReadString(reader, MaximumNameBytes);
-                ReadString(reader, MaximumItemBytes);
+                string killWeaponId = ReadString(reader, MaximumItemBytes);
                 Cs2MatchTeam attackerTeam = ReadTeam(reader);
                 Cs2MatchTeam victimTeam = ReadTeam(reader);
                 bool headshot = reader.ReadBoolean();
@@ -1398,9 +1438,13 @@ public sealed class Cs2LanSession : MonoBehaviour
                     throw new InvalidDataException("Invalid LAN kill notice.");
                 if (ready && ui != null && ui.MatchOverlays != null)
                 {
-                    bool local = IsLocalName(attacker) || IsLocalName(victim);
-                    ui.MatchOverlays.AddKill(attacker, victim, null,
-                        attackerTeam, victimTeam, headshot, local,
+                    bool localAttacker = IsLocalName(attacker);
+                    bool localVictim = IsLocalName(victim);
+                    ui.MatchOverlays.AddKill(localAttacker ? "YOU" : attacker,
+                        localVictim ? "YOU" : victim,
+                        Cs2LocalMatch.WeaponIcon(killWeaponId),
+                        attackerTeam, victimTeam, headshot,
+                        localAttacker || localVictim,
                         penetrated, throughSmoke);
                 }
                 break;
@@ -1617,7 +1661,37 @@ public sealed class Cs2LanSession : MonoBehaviour
                     next.State.Yaw, blend);
                 aimPitch = Mathf.LerpAngle(previous.State.AimPitchDegrees,
                     next.State.AimPitchDegrees, blend);
-                return previous.State;
+                Cs2LanPlayerState selected = previous.State;
+                // Position and aim are interpolated through this interval.
+                // Change discrete stance near the transition as well, so a
+                // rising character does not keep its grounded run pose until
+                // the exact next snapshot boundary.
+                if (previous.State.Airborne != next.State.Airborne)
+                {
+                    float airborneThreshold = next.State.Airborne &&
+                        next.State.Position.y > previous.State.Position.y + 0.02f
+                        ? 0.15f : previous.State.Airborne ? 0.85f : 0.5f;
+                    if (blend >= airborneThreshold)
+                        selected.Airborne = next.State.Airborne;
+                }
+                if (blend >= 0.5f)
+                {
+                    selected.Crouched = next.State.Crouched;
+                    selected.GrenadeBits = next.State.GrenadeBits;
+                }
+                // Actions include a host start timestamp. Advance weapon and
+                // action together when that timestamp enters the visual
+                // timeline, instead of waiting for the next frame boundary.
+                if (next.State.ActionSequence > previous.State.ActionSequence &&
+                    presentationTime >= next.State.ActionStartTime)
+                {
+                    selected.WeaponId = next.State.WeaponId;
+                    selected.Action = next.State.Action;
+                    selected.ActionSequence = next.State.ActionSequence;
+                    selected.ActionStartTime = next.State.ActionStartTime;
+                    selected.GrenadeBits = next.State.GrenadeBits;
+                }
+                return selected;
             }
             previous = next;
         }
@@ -1674,6 +1748,8 @@ public sealed class Cs2LanSession : MonoBehaviour
             avatarPresentationTime, latestSnapshotHostTime,
             Time.time - latestSnapshotReceivedTime, Time.deltaTime);
         float presentationTime = avatarPresentationTime;
+        float velocityWeight = AvatarVelocityWeight(Time.time -
+            latestSnapshotReceivedTime);
         foreach (RemoteAvatar avatar in remoteAvatars)
         {
             if (avatar.Bot == null || avatar.FrameCount == 0) continue;
@@ -1684,6 +1760,8 @@ public sealed class Cs2LanSession : MonoBehaviour
             Cs2LanPlayerState state = EvaluateAvatarFrame(avatar,
                 presentationTime, out Vector3 position, out Vector3 velocity,
                 out float aimYaw, out float aimPitch);
+            velocity *= velocityWeight;
+            avatar.Bot.OverheadGrenadeBits = state.GrenadeBits;
             avatar.Bot.transform.position = position;
             avatar.Bot.PresentLanBufferedWeapon(state.WeaponId,
                 state.ActionSequence);
@@ -1705,6 +1783,13 @@ public sealed class Cs2LanSession : MonoBehaviour
             avatar.Bot.PresentLanVitals(state.Health, state.Armor,
                 state.HasHelmet);
         }
+    }
+
+    private static float AvatarVelocityWeight(float packetAge)
+    {
+        return 1f - Mathf.SmoothStep(0f, 1f,
+            Mathf.InverseLerp(AvatarVelocityFadeStart,
+                AvatarVelocityFadeEnd, Mathf.Max(0f, packetAge)));
     }
 
     private void PublishClientScoreboard()
@@ -2220,6 +2305,7 @@ public sealed class Cs2LanSession : MonoBehaviour
         writer.Write(state.RoundKills);
         writer.Write(state.Deaths);
         WriteString(writer, state.WeaponId, MaximumItemBytes);
+        writer.Write(state.GrenadeBits);
         float speed = float.IsNaN(state.SpeedUnits) ||
             float.IsInfinity(state.SpeedUnits) ? 0f : state.SpeedUnits;
         writer.Write((ushort)Mathf.Clamp(Mathf.RoundToInt(speed), 0, 500));
@@ -2249,6 +2335,7 @@ public sealed class Cs2LanSession : MonoBehaviour
         state.RoundKills = reader.ReadInt32();
         state.Deaths = reader.ReadInt32();
         state.WeaponId = ReadString(reader, MaximumItemBytes);
+        state.GrenadeBits = reader.ReadByte();
         state.SpeedUnits = reader.ReadUInt16();
         byte motionFlags = reader.ReadByte();
         state.Crouched = (motionFlags & 1) != 0;
@@ -2266,6 +2353,7 @@ public sealed class Cs2LanSession : MonoBehaviour
             state.Kills < 0 || state.RoundKills < 0 ||
             state.RoundKills > state.Kills || state.Deaths < 0 ||
             state.Kills > 1000000 || state.Deaths > 1000000 ||
+            !Cs2GrenadeLoadout.IsValid(state.GrenadeBits) ||
             state.SpeedUnits > 500f || motionFlags > 3 ||
             state.VelocityUnitsPerSecond.sqrMagnitude > 500f * 500f ||
             state.AimPitchDegrees < -89f || state.AimPitchDegrees > 89f ||

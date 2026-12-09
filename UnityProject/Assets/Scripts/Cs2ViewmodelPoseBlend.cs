@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 internal sealed class Cs2ViewmodelPoseBlend
 {
-    public enum Easing { Linear, InOutQuad }
+    public enum Easing { Linear, InOutQuad, SmoothStep }
 
     private struct Pose
     {
@@ -53,13 +53,16 @@ internal sealed class Cs2ViewmodelPoseBlend
         blendDuration = 0f;
     }
 
-    public void Sample(AnimationClip clip, float sampleTime, float deltaTime)
+    public void Sample(AnimationClip clip, float sampleTime, float deltaTime,
+        Transform rotatedBone = null, Quaternion additionalRotation = default(Quaternion))
     {
         // Clips need a stable base pose: several action clips omit curves for
         // bones they do not move. Otherwise a prior action can leak into idle.
         for (int i = 0; i < bones.Length; i++)
             Write(bones[i], restPose[i]);
         clip.SampleAnimation(model, sampleTime);
+        if (rotatedBone != null)
+            rotatedBone.localRotation = additionalRotation * rotatedBone.localRotation;
 
         if (blendDuration <= 0f) return;
         blendTime += Mathf.Max(0f, deltaTime);
@@ -68,7 +71,9 @@ internal sealed class Cs2ViewmodelPoseBlend
             ? (fraction < 0.5f
                 ? 2f * fraction * fraction
                 : 1f - 2f * (1f - fraction) * (1f - fraction))
-            : fraction;
+            : blendEasing == Easing.SmoothStep
+                ? fraction * fraction * (3f - 2f * fraction)
+                : fraction;
         for (int i = 0; i < bones.Length; i++)
         {
             Pose target = Read(bones[i]);

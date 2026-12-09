@@ -136,39 +136,39 @@ public static class Cs2BotSpawns
         2584.0f, -504.0f, -335.0f,
     });
 
-    // Compact fy_2000 arena: both teams start along opposite ends of the
-    // arena and face across its centre. Each slot is more than one
-    // player diameter away from the next.
+    // Authored fy_2000 feet positions. Slot 0 is the central team anchor;
+    // the other slots alternate between two staggered rear-floor rows.
+    // Keep these inside the clear floor between the long block and rear shelf.
     private static readonly Vector3[] Fy2000T =
     {
         new Vector3(0f, FeetLift, 16.5f),
-        new Vector3(-1.6f, FeetLift, 16.5f),
-        new Vector3(1.6f, FeetLift, 16.5f),
-        new Vector3(-3.2f, FeetLift, 16.5f),
-        new Vector3(3.2f, FeetLift, 16.5f),
-        new Vector3(-4.8f, FeetLift, 16.5f),
-        new Vector3(4.8f, FeetLift, 16.5f),
-        new Vector3(-6.4f, FeetLift, 16.5f),
-        new Vector3(6.4f, FeetLift, 16.5f),
-        new Vector3(-8f, FeetLift, 16.5f),
-        new Vector3(8f, FeetLift, 16.5f),
-        new Vector3(0f, FeetLift, 14.9f)
+        new Vector3(-2.8f, FeetLift, 15f),
+        new Vector3(2.8f, FeetLift, 15f),
+        new Vector3(-5.5f, FeetLift, 17f),
+        new Vector3(5.5f, FeetLift, 17f),
+        new Vector3(-8.2f, FeetLift, 15f),
+        new Vector3(8.2f, FeetLift, 15f),
+        new Vector3(-10.9f, FeetLift, 17f),
+        new Vector3(10.9f, FeetLift, 17f),
+        new Vector3(-13.2f, FeetLift, 15f),
+        new Vector3(13.2f, FeetLift, 15f),
+        new Vector3(0f, FeetLift, 13.8f)
     };
 
     private static readonly Vector3[] Fy2000CT =
     {
         new Vector3(0f, FeetLift, -16.5f),
-        new Vector3(-1.6f, FeetLift, -16.5f),
-        new Vector3(1.6f, FeetLift, -16.5f),
-        new Vector3(-3.2f, FeetLift, -16.5f),
-        new Vector3(3.2f, FeetLift, -16.5f),
-        new Vector3(-4.8f, FeetLift, -16.5f),
-        new Vector3(4.8f, FeetLift, -16.5f),
-        new Vector3(-6.4f, FeetLift, -16.5f),
-        new Vector3(6.4f, FeetLift, -16.5f),
-        new Vector3(-8f, FeetLift, -16.5f),
-        new Vector3(8f, FeetLift, -16.5f),
-        new Vector3(0f, FeetLift, -14.9f)
+        new Vector3(-2.8f, FeetLift, -15f),
+        new Vector3(2.8f, FeetLift, -15f),
+        new Vector3(-5.5f, FeetLift, -17f),
+        new Vector3(5.5f, FeetLift, -17f),
+        new Vector3(-8.2f, FeetLift, -15f),
+        new Vector3(8.2f, FeetLift, -15f),
+        new Vector3(-10.9f, FeetLift, -17f),
+        new Vector3(10.9f, FeetLift, -17f),
+        new Vector3(-13.2f, FeetLift, -15f),
+        new Vector3(13.2f, FeetLift, -15f),
+        new Vector3(0f, FeetLift, -13.8f)
     };
 
     /// <summary>Returns a caller-owned copy of team feet-position estimates.</summary>

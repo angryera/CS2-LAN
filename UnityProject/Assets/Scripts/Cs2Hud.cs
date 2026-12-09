@@ -103,6 +103,7 @@ public sealed class Cs2Hud : MonoBehaviour
     private Text extraKillCountText;
     private Material killFlagAdditiveMaterial;
     private Material killFlagFlashMaterial;
+    private Material sceneBackdropMaterial;
     private int displayedRoundKills;
     private int trackedKillRound = int.MinValue;
     private bool trackedClientKills;
@@ -143,6 +144,17 @@ public sealed class Cs2Hud : MonoBehaviour
     private float overviewScale;
 
     public int DisplayedRoundKills => displayedRoundKills;
+    public bool UsesSceneBackdrop
+    {
+        get
+        {
+            if (!isActiveAndEnabled || sceneBackdropMaterial == null ||
+                canvasObject == null || !canvasObject.activeInHierarchy)
+                return false;
+            Cs2GameUi gameUi = GetComponent<Cs2GameUi>();
+            return gameUi == null || !gameUi.IsGameplayInputBlocked;
+        }
+    }
 
     private void Awake()
     {
@@ -165,6 +177,13 @@ public sealed class Cs2Hud : MonoBehaviour
         killCardBeamBorderSprite = MakeKillCardBeamSprite(true);
         killCardLineGlowSprite = MakeKillCardLineGlowSprite();
         tacticalBaselineSprite = MakeTacticalBaselineSprite();
+        Shader sceneBackdropShader = Resources.Load<Shader>(
+            "Hud/Shaders/Cs2HudWorldBlur");
+        if (sceneBackdropShader != null && sceneBackdropShader.isSupported)
+            sceneBackdropMaterial = new Material(sceneBackdropShader)
+            {
+                hideFlags = HideFlags.HideAndDontSave
+            };
         ConfigureMap();
         BuildCanvas();
     }
@@ -228,10 +247,11 @@ public sealed class Cs2Hud : MonoBehaviour
 
     private void BuildBottomGradient(RectTransform root)
     {
-        // Keep bright maps readable without veiling the lower third of the view.
+        // Panorama's broad fade anchors the text to bright maps while leaving
+        // the aiming area clear; the local backplates sample the scene below it.
         Image gradient = NewImage("HUD bottom gradient", root, bottomGradientSprite,
             Color.white, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-            Vector2.zero, new Vector2(0f, 360f));
+            Vector2.zero, new Vector2(0f, 600f));
         RectTransform rect = gradient.rectTransform;
         rect.anchorMin = new Vector2(0f, 0f);
         rect.anchorMax = new Vector2(1f, 0f);
@@ -341,9 +361,10 @@ public sealed class Cs2Hud : MonoBehaviour
                 42f + slotWidth * 0.5f + i * (slotWidth + slotGap));
         }
 
-        NewImage("Score and time background", root, null,
+        Image scoreBackground = NewImage("Score and time background", root, null,
             new Color(0.035f, 0.046f, 0.052f, 0.82f), new Vector2(0.5f, 1f),
             new Vector2(0.5f, 0.5f), new Vector2(0f, -43f), new Vector2(84f, 82f));
+        ApplySceneBackdrop(scoreBackground, 0.91f);
         roundClockText = NewText("No round timer", root, "--:--", 28, boldFont, White,
             TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f),
             new Vector2(0f, -21f), new Vector2(82f, 35f));
@@ -369,6 +390,7 @@ public sealed class Cs2Hud : MonoBehaviour
         teamSlotBackgrounds[team, index] = NewImage("Player tile", slot, null,
             new Color(0.055f, 0.068f, 0.075f, 0.76f), new Vector2(0.5f, 0.5f),
             new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(44f, 46f));
+        ApplySceneBackdrop(teamSlotBackgrounds[team, index], 0.88f);
         teamSlotAccents[team, index] = NewImage("Team accent", slot, null,
             new Color(accent.r, accent.g, accent.b, 0.9f),
             new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
@@ -417,9 +439,10 @@ public sealed class Cs2Hud : MonoBehaviour
         healthBar = NewImage("Health bar", root, null, TeamHudWash(0.84f),
             new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f),
             new Vector2(-306f, 21f), new Vector2(65f, 4f));
-        NewImage("Team medallion", root, circleSprite,
+        Image medallion = NewImage("Team medallion", root, circleSprite,
             new Color(0.03f, 0.04f, 0.04f, 0.88f), new Vector2(0.5f, 0f),
             new Vector2(0.5f, 0.5f), new Vector2(0f, 49f), new Vector2(64f, 64f));
+        ApplySceneBackdrop(medallion, 0.94f);
         teamMedallionBorder = NewImage("Team medallion border", root,
             circleBorderSprite, White,
             new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f),
@@ -532,6 +555,7 @@ public sealed class Cs2Hud : MonoBehaviour
                 mask, new Color(0.018f, 0.025f, 0.03f, 0.82f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 Vector2.zero, new Vector2(58f, 152f));
+            ApplySceneBackdrop(backdrop, 0.93f);
             Mask clip = backdrop.gameObject.AddComponent<Mask>();
             clip.showMaskGraphic = true;
             if (dots != null)
@@ -680,6 +704,7 @@ public sealed class Cs2Hud : MonoBehaviour
             new Color(0.025f, 0.035f, 0.04f, 0.22f),
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
             Vector2.zero, new Vector2(185f, 28f));
+        ApplySceneBackdrop(weaponSlotBackgrounds[index], 0.55f);
         weaponSlotEdges[index] = NewImage("Slot edge", row, null,
             new Color(1f, 1f, 1f, 0.2f),
             new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
@@ -993,10 +1018,15 @@ public sealed class Cs2Hud : MonoBehaviour
         for (int i = 0; i < weaponSlotBackgrounds.Length; i++)
         {
             bool selected = viewmodel != null && viewmodel.ActiveSlot == WeaponSlots[i];
-            weaponSlotBackgrounds[i].color = selected
-                ? new Color(TeamHudColor.r * 0.3f,
-                    TeamHudColor.g * 0.3f, TeamHudColor.b * 0.3f, 0.16f)
-                : new Color(0f, 0f, 0f, 0f);
+            weaponSlotBackgrounds[i].color = sceneBackdropMaterial != null
+                ? selected
+                    ? new Color(TeamHudColor.r * 0.3f,
+                        TeamHudColor.g * 0.3f, TeamHudColor.b * 0.3f, 0.88f)
+                    : new Color(0.025f, 0.035f, 0.04f, 0.28f)
+                : selected
+                    ? new Color(TeamHudColor.r * 0.3f,
+                        TeamHudColor.g * 0.3f, TeamHudColor.b * 0.3f, 0.16f)
+                    : new Color(0f, 0f, 0f, 0f);
             weaponSlotEdges[i].color = selected ? TeamHudWash(0.65f)
                 : new Color(1f, 1f, 1f, 0f);
             weaponSlotLabels[i].color = selected ? TeamHudWash(HudPrimaryOpacity)
@@ -1418,9 +1448,12 @@ public sealed class Cs2Hud : MonoBehaviour
                     alive = aliveBeyondFour > 0;
                 }
                 teamSlotBackgrounds[team, visualSlot].color = alive
-                    ? local ? new Color(0.16f, 0.18f, 0.17f, 0.9f)
-                        : new Color(0.055f, 0.068f, 0.075f, 0.76f)
-                    : new Color(0.02f, 0.025f, 0.028f, 0.42f);
+                    ? local ? new Color(0.16f, 0.18f, 0.17f,
+                            sceneBackdropMaterial != null ? 0.94f : 0.9f)
+                        : new Color(0.055f, 0.068f, 0.075f,
+                            sceneBackdropMaterial != null ? 0.88f : 0.76f)
+                    : new Color(0.02f, 0.025f, 0.028f,
+                        sceneBackdropMaterial != null ? 0.66f : 0.42f);
                 Color accent = team == 0 ? (Color)CtBlue : (Color)TGold;
                 accent.a = alive ? 0.9f : 0.25f;
                 teamSlotAccents[team, visualSlot].color = accent;
@@ -1625,6 +1658,15 @@ public sealed class Cs2Hud : MonoBehaviour
         return image;
     }
 
+    private void ApplySceneBackdrop(Image image, float opacity)
+    {
+        if (image == null || sceneBackdropMaterial == null) return;
+        image.material = sceneBackdropMaterial;
+        Color tint = image.color;
+        tint.a = opacity;
+        image.color = tint;
+    }
+
     private static RawImage NewRawImage(string name, Transform parent, Texture texture, Color color,
         Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size)
     {
@@ -1690,7 +1732,7 @@ public sealed class Cs2Hud : MonoBehaviour
         for (int y = 0; y < height; y++)
         {
             float t = y / (height - 1f);
-            byte alpha = (byte)(255f * 0.5f * Mathf.Clamp01(1f - 2f * t));
+            byte alpha = (byte)(255f * 0.8f * Mathf.Clamp01(1f - 2f * t));
             pixels[y * 2] = pixels[y * 2 + 1] = new Color32(0, 0, 0, alpha);
         }
         texture.SetPixels32(pixels);
@@ -1877,6 +1919,7 @@ public sealed class Cs2Hud : MonoBehaviour
         }
         if (killFlagAdditiveMaterial != null) Destroy(killFlagAdditiveMaterial);
         if (killFlagFlashMaterial != null) Destroy(killFlagFlashMaterial);
+        if (sceneBackdropMaterial != null) Destroy(sceneBackdropMaterial);
         if (canvasObject != null) Destroy(canvasObject);
     }
 }

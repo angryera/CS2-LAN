@@ -180,6 +180,42 @@ public sealed class Cs2BuyActionsPlayProbe : MonoBehaviour
             Cs2DroppedEquipment.FindById(donatedDropId) == null,
             "donated rifle could not be collected without a second charge");
 
+        Require(inventory.TryEquipWeapon("weapon_ak47") &&
+            inventory.TryDropActiveWeapon() &&
+            inventory.GetWeaponId(FirstPersonViewmodel.WeaponSlot.Primary) == null &&
+            inventory.ActiveWeaponId == "weapon_glock",
+            "held rifle did not drop and equip the sidearm");
+        Cs2DroppedEquipment rifleDrop = LatestDrop("weapon_ak47");
+        Require(rifleDrop != null && rifleDrop.RequireUse &&
+            pickup.TryPickupDrop(rifleDrop) &&
+            inventory.GetWeaponId(FirstPersonViewmodel.WeaponSlot.Primary) ==
+                "weapon_ak47",
+            "dropped rifle could not be picked up again");
+        Require(inventory.TryEquipWeapon("weapon_glock") &&
+            inventory.TryDropActiveWeapon() &&
+            inventory.GetWeaponId(FirstPersonViewmodel.WeaponSlot.Secondary) == null &&
+            inventory.ActiveWeaponId == "weapon_ak47",
+            "held sidearm did not drop and select the remaining rifle");
+        Cs2DroppedEquipment sidearmDrop = LatestDrop("weapon_glock");
+        Require(sidearmDrop != null && pickup.TryPickupDrop(sidearmDrop) &&
+            inventory.GetWeaponId(FirstPersonViewmodel.WeaponSlot.Secondary) ==
+                "weapon_glock",
+            "dropped sidearm could not be picked up again");
+        Require(inventory.TryEquipWeapon("weapon_knife") &&
+            !inventory.TryDropActiveWeapon() &&
+            inventory.IsOwned("weapon_knife"),
+            "knife could be dropped");
+
+        int duplicateDropId = Cs2DroppedEquipment.SpawnMany(
+            match.transform.position, new[] { "weapon_ak47" });
+        Cs2DroppedEquipment duplicateDrop =
+            Cs2DroppedEquipment.FindById(duplicateDropId);
+        Require(duplicateDrop != null && pickup.TryPickupDrop(duplicateDrop) &&
+            Cs2DroppedEquipment.FindById(duplicateDropId) == null &&
+            inventory.GetWeaponId(FirstPersonViewmodel.WeaponSlot.Primary) ==
+                "weapon_ak47",
+            "same-type dropped rifle could not be collected");
+
         inventory.SetBuyTime(0f);
         Require(!inventory.TryAutobuy() && !inventory.TryRebuy() &&
             inventory.TryRefundAll() == 0 &&
@@ -207,6 +243,27 @@ public sealed class Cs2BuyActionsPlayProbe : MonoBehaviour
         Require(!Purchase(inventory, "weapon_decoy"),
             "fifth grenade purchase succeeded after throwing one");
 
+        inventory.BeginRound(false, false);
+        body.ResetVitals(100, 0, false);
+        inventory.SetMoney(16000);
+        inventory.SetBuyTime(20f);
+        Require(Purchase(inventory, "weapon_flashbang") &&
+            Purchase(inventory, "weapon_flashbang") &&
+            inventory.FlashbangCount == 2 &&
+            inventory.TryDropActiveWeapon() &&
+            inventory.FlashbangCount == 1 &&
+            inventory.ActiveWeaponId == "weapon_flashbang",
+            "dropping one of two held flashes removed the wrong count");
+        Cs2DroppedEquipment flashDrop = LatestDrop("weapon_flashbang");
+        Require(flashDrop != null && pickup.TryPickupDrop(flashDrop) &&
+            inventory.FlashbangCount == 2,
+            "dropped flashbang could not be picked up again");
+        Require(inventory.TryDropActiveWeapon() &&
+            inventory.TryDropActiveWeapon() &&
+            inventory.FlashbangCount == 0 &&
+            !inventory.CanRefundItem("weapon_flashbang"),
+            "two dropped flashbangs left a refundable copy");
+
         Debug.Log("CS2 Viewer: buy actions play probe passed.");
         Finish(0);
     }
@@ -216,6 +273,16 @@ public sealed class Cs2BuyActionsPlayProbe : MonoBehaviour
         int price;
         return Cs2BuyMenu.TryGetItemPrice(id, out price) &&
             inventory.TryPurchase(new Cs2PurchaseRequest(id, id, string.Empty, price));
+    }
+
+    private static Cs2DroppedEquipment LatestDrop(string itemId)
+    {
+        Cs2DroppedEquipment latest = null;
+        foreach (Cs2DroppedEquipment drop in
+            FindObjectsOfType<Cs2DroppedEquipment>())
+            if (drop.ItemId == itemId &&
+                (latest == null || drop.DropId > latest.DropId)) latest = drop;
+        return latest;
     }
 
     private static void Require(bool condition, string message)

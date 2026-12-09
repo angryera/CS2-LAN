@@ -3,6 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 /// <summary>Renders saved map scenes for local visual checks without taking desktop focus.</summary>
@@ -21,6 +22,64 @@ public static class MapPreviewCapture
     public static void CaptureFy2000BaselinePreview()
     {
         Capture("fy_2000");
+    }
+
+    [MenuItem("Tools/CS2 Viewer/Capture Training Range Preview")]
+    public static void CaptureTrainingRangePreview()
+    {
+        RenderPipelineAsset previous = QualitySettings.renderPipeline;
+        RenderPipelineAsset profile = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(
+            "Assets/Resources/MapRenderProfiles/training_range.asset");
+        try
+        {
+            if (profile != null) QualitySettings.renderPipeline = profile;
+            Capture(Cs2SceneFlow.TrainingScene);
+        }
+        finally { QualitySettings.renderPipeline = previous; }
+    }
+
+    public static void RebuildAndCaptureTrainingRangePreview()
+    {
+        Cs2TrainingRangeBuilder.Build();
+        CaptureTrainingRangePreview();
+        CaptureTrainingRangeFeetPreview();
+    }
+
+    [MenuItem("Tools/CS2 Viewer/Capture Training Range Feet Preview")]
+    public static void CaptureTrainingRangeFeetPreview()
+    {
+        RenderPipelineAsset previousPipeline = QualitySettings.renderPipeline;
+        RenderPipelineAsset profile = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(
+            "Assets/Resources/MapRenderProfiles/training_range.asset");
+        try
+        {
+            if (profile != null) QualitySettings.renderPipeline = profile;
+            EditorSceneManager.OpenScene("Assets/Scenes/training_range.unity",
+                OpenSceneMode.Single);
+            Camera camera = Camera.main;
+            if (camera == null)
+                throw new InvalidOperationException("Training range has no MainCamera.");
+            Vector3 previousPosition = camera.transform.position;
+            Quaternion previousRotation = camera.transform.rotation;
+            float previousFieldOfView = camera.fieldOfView;
+            try
+            {
+                camera.transform.position = new Vector3(2.2f, 0.9f, 4.7f);
+                camera.transform.rotation = Quaternion.LookRotation(
+                    new Vector3(0f, 0.9f, 8f) - camera.transform.position);
+                camera.fieldOfView = 48f;
+                string workspace = Directory.GetParent(Application.dataPath).Parent.FullName;
+                CaptureFrame(camera, Path.Combine(workspace, ".local",
+                    "training-feet-preview.png"));
+            }
+            finally
+            {
+                camera.transform.SetPositionAndRotation(previousPosition,
+                    previousRotation);
+                camera.fieldOfView = previousFieldOfView;
+            }
+        }
+        finally { QualitySettings.renderPipeline = previousPipeline; }
     }
 
     [MenuItem("Tools/CS2 Viewer/Capture Dust2 Lighting Preview")]

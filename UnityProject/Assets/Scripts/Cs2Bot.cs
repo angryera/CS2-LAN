@@ -23,6 +23,7 @@ public sealed class Cs2Bot : MonoBehaviour
     private const float ArrivalRadius = 0.55f;
     private const float FootstepStrideMeters = 1.15f;
     private const float ImmediateShotPoseSeconds = 0.035f;
+    private const float GroundRecoverySeconds = 0.1f;
     private const float StandingHitboxHeight = 72f *
         FirstPersonViewer.MetersPerSourceUnit;
     private const float CrouchedHitboxHeight = 54f *
@@ -44,6 +45,7 @@ public sealed class Cs2Bot : MonoBehaviour
     private CapsuleCollider bodyCollider;
     private SphereCollider headCollider;
     private Transform model;
+    private Transform overheadHead;
     private bool hasLanHostVisualPosition;
     private Vector3 lanHostVisualPosition;
     private Vector3 appliedLanVisualLocalOffset;
@@ -72,6 +74,7 @@ public sealed class Cs2Bot : MonoBehaviour
     private float lanPresentationTime;
     private float lanPoseReceivedAt;
     private float networkActionStartPresentationTime;
+    private float previousNetworkActionClock;
     private bool lanExtrapolateClock;
     private Cs2WorldAction worldAction;
     private uint actionSequence;
@@ -127,6 +130,8 @@ public sealed class Cs2Bot : MonoBehaviour
     private float alertUntil;
     private float blindedUntil;
     private float verticalSpeed;
+    private float groundRecoveryRemaining;
+    private float groundRecoveryTravel;
     private float stuckFor;
     private float avoidUntil;
     private float avoidSign;
@@ -145,6 +150,12 @@ public sealed class Cs2Bot : MonoBehaviour
     public Cs2Damageable Body { get; private set; }
     public bool IsFlashed => Time.time < blindedUntil;
     public string WeaponId => weaponId;
+    public byte OverheadGrenadeBits { get; set; }
+    public Vector3 OverheadAnchor => overheadHead != null
+        ? overheadHead.position + Vector3.up * 0.1f
+        : headCollider != null
+        ? headCollider.transform.position + Vector3.up * headCollider.radius
+        : transform.position + Vector3.up * 1.83f;
     public Transform MuzzleTransform => muzzle;
     /// <summary>The animated muzzle with only the host's visual blend removed.
     /// Gameplay cover traces must follow the approved avatar root.</summary>
@@ -231,6 +242,7 @@ public sealed class Cs2Bot : MonoBehaviour
 
     public void Spawn(Vector3 feet, Quaternion facing, Cs2MatchTeam team)
     {
+        OverheadGrenadeBits = 0;
         ClearLanHostVisualPosition();
         combatActive = false;
         lanMotion = false;
@@ -244,6 +256,7 @@ public sealed class Cs2Bot : MonoBehaviour
         lanPresentationTime = 0f;
         lanPoseReceivedAt = 0f;
         networkActionStartPresentationTime = 0f;
+        previousNetworkActionClock = float.NegativeInfinity;
         lanExtrapolateClock = false;
         worldAction = Cs2WorldAction.None;
         actionSequence = 0;
@@ -285,7 +298,8 @@ public sealed class Cs2Bot : MonoBehaviour
             model.localScale = Vector3.one * 0.92f;
         }
         animationPosition = feet;
-        if (worldAnimation != null) worldAnimation.Reset();
+        if (worldAnimation != null)
+            worldAnimation.Reset(Random.Range(0f, 3f));
         if (!hasRallyPoint)
         {
             rallyPoint = feet;
@@ -299,6 +313,8 @@ public sealed class Cs2Bot : MonoBehaviour
         hasCombatGoal = false;
         cornerIndex = 0;
         verticalSpeed = -2f;
+        groundRecoveryRemaining = 0f;
+        groundRecoveryTravel = 0f;
         stuckFor = 0f;
         footstepDistance = 0f;
         lastFootstepMoveTime = 0f;
@@ -492,16 +508,10 @@ public sealed class Cs2Bot : MonoBehaviour
 
     private void UpdateLanBodyFacing(float deltaTime)
     {
-        float bodyYaw = transform.eulerAngles.y;
-        float delta = Mathf.DeltaAngle(bodyYaw, lanAimYaw);
-        // Keep the torso within its presentation limit, then turn the body.
-        // This is a Unity reconstruction of Source 2's body-turn graph.
-        float requestedTurn = Mathf.Abs(delta) > 45f
-            ? delta - Mathf.Sign(delta) * 35f
-            : Mathf.Abs(delta) > 18f ? delta * 0.25f : 0f;
-        float turn = Mathf.Clamp(requestedTurn,
-            -540f * deltaTime, 540f * deltaTime);
-        transform.rotation = Quaternion.Euler(0f, bodyYaw + turn, 0f);
+        float speed = new Vector2(lanVelocity.x, lanVelocity.z).magnitude;
+        float yaw = Cs2WorldFacing.Step(transform.eulerAngles.y,
+            lanAimYaw, speed, deltaTime);
+        transform.rotation = Quaternion.Euler(0f, yaw, 0f);
     }
 
     /// <summary>Seek an ordered network action without replaying old snapshots.</summary>
@@ -560,6 +570,7 @@ public sealed class Cs2Bot : MonoBehaviour
             networkActionStartPresentationTime = lanPresentationTime +
                 (lanExtrapolateClock ? Time.time - lanPoseReceivedAt : 0f) -
                 actionElapsed;
+            previousNetworkActionClock = float.NegativeInfinity;
         }
         else if (action == worldAction && elapsedSeconds >= actionElapsed)
             actionElapsed = elapsedSeconds;
@@ -640,7 +651,7 @@ public sealed class Cs2Bot : MonoBehaviour
             lanMotion ? lanAimPitch : botAimPitch,
             lanMotion && lanCrouched,
             lanMotion ? lanAirborne : controller != null && !controller.isGrounded,
-            worldAction, actionElapsed, 0f);
+            worldAction, actionElapsed, 0f, actionSequence);
         ApplyLanVisualOffset();
         UpdateElitePistols();
     }
@@ -800,12 +811,16 @@ public sealed class Cs2Bot : MonoBehaviour
         {
             float clock = lanPresentationTime +
                 (lanExtrapolateClock ? Time.time - lanPoseReceivedAt : 0f);
-            actionElapsed = Mathf.Max(actionElapsed,
-                clock - networkActionStartPresentationTime);
+            actionElapsed = AdvanceNetworkActionElapsed(actionElapsed, clock,
+                previousNetworkActionClock,
+                networkActionStartPresentationTime, Time.deltaTime,
+                lanExtrapolateClock);
+            previousNetworkActionClock = clock;
         }
         else actionElapsed += Time.deltaTime;
         if (worldAction != Cs2WorldAction.None &&
-            actionElapsed >= worldAnimation.ActionDuration(worldAction))
+            actionElapsed >= worldAnimation.ActionDuration(worldAction,
+                actionSequence, lanMotion && lanCrouched))
             worldAction = Cs2WorldAction.None;
         Vector3 velocity = lanMotion ? lanVelocity : botVelocity;
         if (!combatActive && !lanMotion) velocity = Vector3.zero;
@@ -815,12 +830,24 @@ public sealed class Cs2Bot : MonoBehaviour
             lanMotion ? lanAimPitch : botAimPitch,
             lanMotion && lanCrouched,
             lanMotion ? lanAirborne : controller != null && !controller.isGrounded,
-            worldAction, actionElapsed, Time.deltaTime);
+            worldAction, actionElapsed, Time.deltaTime, actionSequence);
         ApplyLanVisualOffset();
         UpdateElitePistols();
         // Sample the pose first, then use the current animated ankle positions
         // for footsteps queued by this frame's CharacterController movement.
         FlushFootsteps();
+    }
+
+    private static float AdvanceNetworkActionElapsed(float elapsed,
+        float clock, float previousClock, float startClock, float deltaTime,
+        bool extrapolateClock)
+    {
+        // The client playhead stops a short time after the last snapshot.
+        // Keep a started action moving until packets resume, while ordinary
+        // buffered playback continues to follow the presentation clock.
+        if (!extrapolateClock && clock <= previousClock)
+            elapsed += Mathf.Max(0f, deltaTime);
+        return Mathf.Max(elapsed, clock - startClock);
     }
 
     private void StartWorldAction(Cs2WorldAction action)
@@ -1034,17 +1061,36 @@ public sealed class Cs2Bot : MonoBehaviour
         float speed = visibleEnemy != null ? FightSpeed : WalkSpeed;
         if (enableDamageTaggingApproximation) speed *= DamageTagScale(now);
         Vector3 before = transform.position;
-        verticalSpeed = controller.isGrounded ? -2f :
+        bool wasGrounded = controller.isGrounded;
+        verticalSpeed = wasGrounded ? -2f :
             Mathf.Max(-25f, verticalSpeed - 22f * dt);
         CollisionFlags flags = controller.Move(direction * speed * dt +
             Vector3.up * verticalSpeed * dt);
-        if ((flags & CollisionFlags.Below) != 0) verticalSpeed = -2f;
+        bool grounded = (flags & CollisionFlags.Below) != 0;
+        if (!grounded && (wasGrounded || groundRecoveryRemaining > 0f))
+        {
+            Vector3 travel = transform.position - before;
+            travel.y = 0f;
+            groundRecoveryTravel += travel.magnitude;
+            grounded = Cs2Grounding.TrySnapToGround(controller,
+                groundRecoveryTravel, travel);
+        }
+        if (grounded)
+        {
+            groundRecoveryRemaining = GroundRecoverySeconds;
+            groundRecoveryTravel = 0f;
+        }
+        else
+        {
+            groundRecoveryRemaining = Mathf.Max(0f, groundRecoveryRemaining - dt);
+        }
+        if (grounded) verticalSpeed = -2f;
         botVelocity = dt > 0.0001f
             ? (transform.position - before) / dt : Vector3.zero;
 
         float travelled = FlatDistance(before, transform.position);
         if (dt > 0.0001f && combatActive &&
-            (flags & CollisionFlags.Below) != 0 &&
+            grounded &&
             direction.sqrMagnitude > 0f && travelled > 0.001f &&
             travelled <= speed * dt * 1.5f)
         {
@@ -1059,7 +1105,7 @@ public sealed class Cs2Bot : MonoBehaviour
                     (dt * FirstPersonViewer.MetersPerSourceUnit);
             }
         }
-        else if ((flags & CollisionFlags.Below) == 0)
+        else if (!grounded)
         {
             footstepDistance = 0f;
             footstepMoving = false;
@@ -1285,7 +1331,7 @@ public sealed class Cs2Bot : MonoBehaviour
                 lanMotion ? lanAimYaw : transform.eulerAngles.y,
                 lanMotion ? lanAimPitch : botAimPitch,
                 lanMotion && lanCrouched, finalAirborne,
-                worldAction, actionElapsed, 0f);
+                worldAction, actionElapsed, 0f, actionSequence);
             ApplyLanVisualOffset();
         }
         worldAction = Cs2WorldAction.None;
@@ -1382,6 +1428,7 @@ public sealed class Cs2Bot : MonoBehaviour
         ClearElitePistols();
         leftAnkle = null;
         rightAnkle = null;
+        overheadHead = null;
         worldAnimation = null;
         if (model != null)
         {
@@ -1433,6 +1480,7 @@ public sealed class Cs2Bot : MonoBehaviour
         model.localScale = Vector3.one * 0.92f;
         leftAnkle = FindBone(model, "ankle_L");
         rightAnkle = FindBone(model, "ankle_R");
+        overheadHead = FindBone(model, "head_0");
         animationPosition = transform.position;
         worldAction = Cs2WorldAction.None;
         actionElapsed = 0f;
@@ -1451,6 +1499,7 @@ public sealed class Cs2Bot : MonoBehaviour
         if (animationClips.Count > 0)
         {
             worldAnimation = new Cs2WorldAnimation(model, animationClips);
+            worldAnimation.AnimateIdle = true;
             worldAnimation.SetWeapon(weaponId,
                 weapon != null &&
                 weapon.Slot == FirstPersonViewmodel.WeaponSlot.Secondary,

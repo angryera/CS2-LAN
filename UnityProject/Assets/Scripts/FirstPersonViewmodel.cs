@@ -27,6 +27,10 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         public bool IsCounterTerrorist;
         public GameObject Root;
         public GameObject AnimatedModel;
+        public Cs2SniperLens Lens;
+        public bool HasScopedEyePose;
+        public Vector3 ScopedLensCenterLocal;
+        public float ScopedLensRadius;
         public Cs2ViewmodelPoseBlend PoseBlend;
         public Transform Muzzle;
         public string CurrentSkeletalAction;
@@ -38,22 +42,38 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         public int InspectVariantIndex;
         public int Magazine;
         public int Reserve;
+        public Transform RevolverCylinder;
+        public int RevolverChamberIndex;
+        public int RevolverSpinFrom;
+        public int RevolverSpinTo;
+        public float RevolverSpinTime;
     }
 
     private const int ViewmodelLayer = 8;
+    private static readonly Vector3 RestingRootOffset = new Vector3(0f, 0f, 0.03f);
     private const float DrawDuration = 0.42f;
     private const float FireAnimationDuration = 0.18f;
     // The weapon script has cycle times but no cocking delay field.
     private const float RevolverChargeDuration = 0.2f;
+    private const float RevolverPrepareClipEnd = 0.3f;
+    private const float RevolverChamberSpinDuration = 0.1f;
     // The XM1014 reload clip inserts four shells; the other tube-fed reload
-    // clips insert one. Credit ammo just after each clip's AddAmmo sound cue.
-    private static readonly float[] SingleShellInsertFractions = { 0.42f };
-    private static readonly float[] Xm1014InsertFractions = { 0.36f, 0.55f, 0.74f, 0.93f };
-    // Nova and Sawed-Off clips have one insert followed by a pump. Repeat only
-    // the insert section; play the pump once when the last shell is loaded.
-    private const float SingleShellLoopEnd = 0.7f;
-    // End a partial XM1014 clip after its last AddAmmo cue and before the next
-    // Insertshell cue. A full clip inserts four shells.
+    // clips insert one. The exported AddAmmo cues decide when ammo is granted.
+    private static readonly float[] NovaInsertFallback = { 0.3877551f };
+    private static readonly float[] SawedoffInsertFallback = { 0.3846154f };
+    private static readonly float[] Xm1014InsertFallback =
+        { 0.3297872f, 0.5212766f, 0.712766f, 0.9042553f };
+    // These boundaries have matching hand and weapon poses in the imported
+    // clips. Keep the opening, repeat the insertion, then play the finish.
+    private const float NovaLoopStart = 0.22f;
+    private const float NovaLoopEnd = 0.49f;
+    private const float SawedoffLoopStart = 0.24f;
+    private const float SawedoffLoopEnd = 0.55f;
+    private const float Xm1014LoopStart = 0.4f;
+    private const float Xm1014LoopEnd = 0.57f;
+    private const float ShellLoopPoseBlendDuration = 0.025f;
+    // End a short XM1014 reload after its last AddAmmo cue and before the
+    // next InsertShell cue. A full clip inserts four shells.
     private static readonly float[] Xm1014ClipEnds = { 0.42f, 0.61f, 0.80f, 1f };
     // The Source 2 gun, knife, and grenade graphs enter Attack immediately.
     private const float AttackPoseBlendDuration = 0f;
@@ -70,6 +90,7 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
     private const float GrenadeReadyPoseBlendDuration = 0.2f;
     private const float ProceduralRootBlendDuration = 0.1f;
     private const int MaxAutomaticShotsPerFrame = 12;
+    private const float SniperFireTapBuffer = 0.15f;
     private const float MeleeDuration = 0.43f;
     private const float GrenadePrimeDuration = 0.22f;
     private const float UtilityUseDuration = 0.58f;
@@ -114,9 +135,14 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
     private bool shellReloadInserted;
     private int shellReloadNextInsert;
     private int shellReloadInsertsPerCycle;
+    private int shellReloadCueStartIndex;
+    private float shellReloadClipStart;
     private float shellReloadClipEnd = 1f;
+    private float[] shellReloadInsertFractions;
     private float fireCooldown;
     private bool automaticTriggerHeld;
+    private bool sniperShotQueued;
+    private float sniperShotQueuedAt;
     private float revolverChargeTime;
     private uint inputSequence;
     private float fireAnimationTime;
@@ -162,6 +188,7 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
     public int ReserveAmmo => activeWeapon != null ? activeWeapon.Reserve : 0;
     public bool UsesAmmo => activeWeapon != null && activeWeapon.Info.MagazineSize > 0;
     public bool IsReloading => reloadTime > 0f;
+    public bool IsConsumableUsePending => pendingConsumable != null;
     public bool IsInspecting => inspectTime > 0f;
     public string ActiveSkeletalAction => activeWeapon != null
         ? activeWeapon.CurrentSkeletalAction : null;
@@ -263,7 +290,9 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         worldPost.SetFinalCamera(viewmodelCamera);
 
         viewmodelRoot = new GameObject("Hands and Weapons").transform;
-        viewmodelRoot.SetParent(cameraObject.transform, false);
+        // Keep the weapon at the player's eye while the overlay camera moves
+        // toward a dot scope. Parenting it to that camera cancels the move.
+        viewmodelRoot.SetParent(worldCamera.transform, false);
         viewmodelRoot.gameObject.layer = ViewmodelLayer;
 
         ViewmodelLighting.Create(cameraObject.transform, mask);
@@ -332,12 +361,15 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             else if (activeWeapon.IsCounterTerrorist != next.IsCounterTerrorist)
             {
                 next.Magazine = activeWeapon.Magazine;
+                next.RevolverChamberIndex = activeWeapon.RevolverChamberIndex;
+                next.RevolverSpinTime = 0f;
                 next.Reserve = activeWeapon.Reserve;
             }
             activeWeapon.Root.SetActive(false);
         }
         activeWeapon = next;
         automaticTriggerHeld = false;
+        sniperShotQueued = false;
         next.Root.SetActive(true);
         appliedScopeLevel = -1;
         PushScopeWeapon();
@@ -354,6 +386,8 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         {
             weapon.Magazine = weapon.Info.MagazineSize;
             weapon.Reserve = weapon.Info.ReserveAmmo;
+            weapon.RevolverChamberIndex = 0;
+            weapon.RevolverSpinTime = 0f;
             if (weapon == activeWeapon)
             {
                 // A fresh purchase replaces the previous copy, including an
@@ -363,6 +397,17 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
                 recoil = 0f;
             }
         }
+    }
+
+    public void ResetAfterDrop()
+    {
+        // A LAN drop grant can arrive after the player began a throw. The
+        // host already removed this item, so that pending use must be canceled.
+        pendingConsumable = null;
+        pendingGrenadeId = null;
+        pendingGrenadeActionSequence = 0;
+        ResetActionTimers();
+        StartDrawWhenVisible();
     }
 
     /// <summary>Begin a fresh round without carrying an unfinished action or
@@ -379,6 +424,8 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         {
             weapon.Magazine = weapon.Info.MagazineSize;
             weapon.Reserve = weapon.Info.ReserveAmmo;
+            weapon.RevolverChamberIndex = 0;
+            weapon.RevolverSpinTime = 0f;
         }
 
         bool sameWeapon = activeWeapon != null &&
@@ -424,6 +471,10 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         }
         GameObject arms = AddModel(armsPrefab, root.transform, "Arms");
         GameObject weapon = AddModel(weaponPrefab, root.transform, "Weapon");
+        Cs2SniperLens.Apply(weapon, info.Id);
+        ViewmodelMaterialCalibration.Apply(arms);
+        ViewmodelMaterialCalibration.Apply(weapon);
+        instance.Lens = weapon.GetComponent<Cs2SniperLens>();
         if (!AttachWeaponToHands(arms.transform, weapon.transform))
         {
             Destroy(root);
@@ -449,6 +500,9 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         GameObject model = Instantiate(prefab, instance.Root.transform, false);
         model.name = "Animated Hands and Weapon";
         SetLayerAndShadows(model.transform);
+        Cs2SniperLens.Apply(model, instance.Info.Id);
+        ViewmodelMaterialCalibration.Apply(model);
+        instance.Lens = model.GetComponent<Cs2SniperLens>();
         if (model.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length < 2)
         {
             model.SetActive(false);
@@ -470,15 +524,37 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             {
                 if (imported == null || imported.empty) continue;
                 string action = GetActionName(imported.name);
-                if (action == null || (!action.StartsWith("idle", StringComparison.Ordinal)
-                    && imported.length <= 0f)
-                    || instance.ActionClips.ContainsKey(action)) continue;
+                // Static one-frame actions are valid poses. In particular,
+                // ironsight_fidget is the AUG / SG 553 scoped idle.
+                if (action == null || instance.ActionClips.ContainsKey(action)) continue;
                 instance.ActionClips.Add(action, imported);
             }
             if (!instance.ActionClips.ContainsKey("idle"))
                 throw new InvalidOperationException("Animated viewmodel has no idle clip.");
             instance.AnimatedModel = model;
             instance.PoseBlend = new Cs2ViewmodelPoseBlend(model);
+            AnimationClip scopedIdle;
+            AnimationClip hipIdle;
+            if (instance.Lens != null &&
+                instance.ActionClips.TryGetValue("ironsight_fidget", out scopedIdle) &&
+                instance.ActionClips.TryGetValue("idle", out hipIdle))
+            {
+                // Cache the authored aimed lens position once. Following the
+                // live fire clip with the eye makes automatic shots flicker.
+                scopedIdle.SampleAnimation(model, 0f);
+                Vector3 center, forward;
+                float radius;
+                if (instance.Lens.TryGetLensPose(out center, out forward, out radius))
+                {
+                    instance.ScopedLensCenterLocal =
+                        instance.Root.transform.InverseTransformPoint(center);
+                    instance.ScopedLensRadius = radius;
+                    instance.HasScopedEyePose = true;
+                }
+                instance.PoseBlend.Sample(hipIdle, 0f, 0f);
+            }
+            if (instance.Info.Id == "weapon_revolver")
+                instance.RevolverCylinder = FindBone(model.transform, "cylinder");
             instance.Muzzle = FindBone(model.transform, "muzzle") ??
                 FindBone(model.transform, "wpnTip");
             return true;
@@ -573,6 +649,9 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         fireCooldown = Mathf.Max(0f, cooldownAfterFrame);
         drawTime = Mathf.Max(0f, drawTime - dt);
         fireAnimationTime = Mathf.Max(0f, fireAnimationTime - dt);
+        if (activeWeapon != null)
+            activeWeapon.RevolverSpinTime = Mathf.Max(0f,
+                activeWeapon.RevolverSpinTime - dt);
         meleeTime = Mathf.Max(0f, meleeTime - dt);
         inspectTime = Mathf.Max(0f, inspectTime - dt);
         grenadePrimeTime = Mathf.Max(0f, grenadePrimeTime - dt);
@@ -611,6 +690,7 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         if (!cursorLocked || !wasCursorLocked || menuToggle || combatLocked)
         {
             automaticTriggerHeld = false;
+            sniperShotQueued = false;
             CancelRevolverCharge();
             if (grenadePrimed && (!cursorLocked || menuToggle || combatLocked))
             {
@@ -678,9 +758,12 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F)) StartInspect();
         if (Input.GetKeyDown(KeyCode.H)) isLeftHanded = !isLeftHanded;
         if (Input.GetKeyDown(KeyCode.R)) StartReload();
+        if (Input.GetKeyDown(KeyCode.G) && inventory != null &&
+            inventory.TryDropActiveWeapon()) return;
         if (activeWeapon == null)
         {
             automaticTriggerHeld = false;
+            sniperShotQueued = false;
             CancelRevolverCharge();
             return;
         }
@@ -692,15 +775,28 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         if (activeWeapon.Info.Id == "weapon_revolver")
         {
             automaticTriggerHeld = false;
+            sniperShotQueued = false;
             HandleRevolverInput(dt);
             return;
         }
+        HandleCombatButtons(Input.GetMouseButtonDown(0), Input.GetMouseButton(0),
+            Input.GetMouseButtonDown(1), cooldownAfterFrame);
+    }
+
+    private void HandleCombatButtons(bool primaryDown, bool primaryHeld,
+        bool secondaryDown, float cooldownAfterFrame)
+    {
+        // Resolve scope before a same-frame shot so quickscoping uses the
+        // scoped firing action and accuracy immediately.
+        bool scopeToggled = !grenadePrimed && reloadTime <= 0f &&
+            secondaryDown && scope != null && scope.TryCycle();
         // Keep an empty automatic weapon in the held-fire path while reserve
         // ammo remains. The next trigger attempt starts its reload instead of
         // requiring the player to release and press the mouse button again.
-        bool automaticHeld = activeWeapon.Info.Automatic && Input.GetMouseButton(0) &&
+        bool automaticHeld = activeWeapon.Info.Automatic && primaryHeld &&
             (activeWeapon.Magazine > 0 || activeWeapon.Reserve > 0) &&
-            reloadTime <= 0f && drawTime <= 0f &&
+            reloadTime <= 0f &&
+            (drawTime <= 0f || Cs2WeaponZoomTable.IsSniper(activeWeapon.Info.Id)) &&
             utilityUseTime <= 0f && !grenadePrimed;
         if (automaticHeld)
         {
@@ -717,12 +813,25 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         else
         {
             automaticTriggerHeld = false;
-            if (Input.GetMouseButtonDown(0)) Fire(false);
+            bool sniperCanQueue = Cs2WeaponZoomTable.IsSniper(activeWeapon.Info.Id) &&
+                scope != null && scope.IsZoomed && activeWeapon.Magazine > 0 &&
+                reloadTime <= 0f && utilityUseTime <= 0f && !grenadePrimed;
+            bool queuedSniper = sniperShotQueued && sniperCanQueue &&
+                (primaryHeld || Time.time - sniperShotQueuedAt <= SniperFireTapBuffer);
+            if (!queuedSniper) sniperShotQueued = false;
+            if (primaryDown && fireCooldown > 0f && sniperCanQueue)
+            {
+                sniperShotQueued = true;
+                sniperShotQueuedAt = Time.time;
+            }
+            else if (primaryDown || (queuedSniper && fireCooldown <= 0f))
+            {
+                sniperShotQueued = false;
+                Fire(false);
+            }
         }
-        bool scopeToggled = !grenadePrimed && reloadTime <= 0f &&
-            Input.GetMouseButtonDown(1) && scope != null && scope.TryCycle();
         if (!scopeToggled && (activeWeapon.Info.Slot == WeaponSlot.Grenade ||
-             activeWeapon.Info.Slot == WeaponSlot.Melee) && Input.GetMouseButtonDown(1))
+             activeWeapon.Info.Slot == WeaponSlot.Melee) && secondaryDown)
             Fire(true);
     }
 
@@ -797,8 +906,13 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
 
     private void Fire(bool secondaryAction)
     {
-        if (activeWeapon == null || fireCooldown > 0f || drawTime > 0f ||
+        if (activeWeapon == null || fireCooldown > 0f ||
+            (drawTime > 0f && !Cs2WeaponZoomTable.IsSniper(activeWeapon.Info.Id)) ||
             reloadTime > 0f || utilityUseTime > 0f || grenadePrimed) return;
+        // The visual draw clip may continue past its 65% firing-ready point.
+        // Replace that pose when a sniper shot is actually accepted.
+        if (drawTime > 0f) drawTime = 0f;
+        sniperShotQueued = false;
         QueueProceduralInspectTransition();
         inspectTime = 0f;
         if (activeWeapon.Info.Slot == WeaponSlot.Melee)
@@ -816,9 +930,10 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             if (!activeWeapon.Info.IsConsumable)
             {
                 if (activeWeapon.Reserve > 0) StartReload();
-                else if (HasSkeletalAction("fire_empty"))
+                else if (HasSkeletalAction("fire_empty") || HasSkeletalAction("dryfire"))
                 {
-                    fireAnimationDuration = PlaySkeletalAction("fire_empty", FireAnimationDuration);
+                    string emptyAction = HasSkeletalAction("fire_empty") ? "fire_empty" : "dryfire";
+                    fireAnimationDuration = PlaySkeletalAction(emptyAction, FireAnimationDuration);
                     fireAnimationTime = fireAnimationDuration;
                     fireCooldown = Mathf.Max(0.15f, activeWeapon.Info.FireInterval);
                 }
@@ -845,6 +960,15 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         int roundsBeforeShot = activeWeapon.Magazine;
         float shotTime = Time.time + Mathf.Min(0f, fireCooldown);
         activeWeapon.Magazine--;
+        if (activeWeapon.Info.Id == "weapon_revolver")
+        {
+            int previous = activeWeapon.RevolverChamberIndex;
+            activeWeapon.RevolverChamberIndex = (previous + 1) & 7;
+            activeWeapon.RevolverSpinFrom = previous;
+            activeWeapon.RevolverSpinTo = previous + 1;
+            activeWeapon.RevolverSpinTime = secondaryAction
+                ? RevolverChamberSpinDuration : 0f;
+        }
         recoil = Mathf.Min(1.5f, recoil +
             (activeWeapon.Info.Slot == WeaponSlot.Secondary ? 0.72f : 0.56f));
         // The graph restarts Attack at each accepted round without changing
@@ -865,7 +989,15 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             else if (activeWeapon.Magazine % 2 == 0 && HasSkeletalAction("fire_left"))
                 shotAction = "fire_left";
         }
-        fireAnimationDuration = PlaySkeletalAction(shotAction, FireAnimationDuration);
+        bool repeatedScopedShot = shotAction == "fire_ironsight" &&
+            IsCurrentSkeletalAction("fire_ironsight");
+        float shotBlend = shotAction == "fire_ironsight"
+            ? repeatedScopedShot ? 0.065f : 0.03f : -1f;
+        fireAnimationDuration = PlaySkeletalAction(shotAction,
+            FireAnimationDuration, transitionOverride: shotBlend,
+            transitionEasing: repeatedScopedShot
+                ? Cs2ViewmodelPoseBlend.Easing.SmoothStep
+                : Cs2ViewmodelPoseBlend.Easing.Linear);
         fireAnimationTime = fireAnimationDuration;
         fireCooldown = activeWeapon.Info.Automatic ? fireCooldown + interval : interval;
         RaiseShotAt(activeWeapon.Info.Id, secondaryAction, shotTime);
@@ -900,11 +1032,18 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
                 Fire(false);
             return;
         }
-        if (revolverChargeTime <= 0f && HasSkeletalAction("prepare_shoot"))
+        // Let the previous shot finish before the next cocking motion. Start
+        // only when the remaining cooldown fits the wind-up, so cadence stays
+        // at the weapon's configured cycle time while the trigger is held.
+        if (revolverChargeTime <= 0f && fireCooldown > RevolverChargeDuration)
+            return;
+        string prepare = HasSkeletalAction("prepare_shoot_revolver_non_additive")
+            ? "prepare_shoot_revolver_non_additive" : "prepare_shoot";
+        if (revolverChargeTime <= 0f && HasSkeletalAction(prepare))
         {
             QueueProceduralInspectTransition();
             inspectTime = 0f;
-            PlaySkeletalAction("prepare_shoot", RevolverChargeDuration, true);
+            PlaySkeletalAction(prepare, RevolverChargeDuration, true);
             activeWeapon.HoldLastFrame = true;
         }
         revolverChargeTime = Mathf.Min(RevolverChargeDuration, revolverChargeTime + dt);
@@ -917,7 +1056,9 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
     {
         if (revolverChargeTime <= 0f) return;
         revolverChargeTime = 0f;
-        if (IsCurrentSkeletalAction("prepare_shoot")) PlaySkeletalIdle();
+        if (IsCurrentSkeletalAction("prepare_shoot") ||
+            IsCurrentSkeletalAction("prepare_shoot_revolver_non_additive"))
+            PlaySkeletalIdle();
     }
 
     private float ShotInterval(bool secondaryAction)
@@ -972,15 +1113,15 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             StartShellReloadCycle();
             return;
         }
-        reloadDuration = Mathf.Max(0.25f, activeWeapon.Info.ReloadSeconds);
-        reloadTime = reloadDuration;
-        fireCooldown = reloadDuration;
         string action = "reload";
         if (activeWeapon.Magazine == 0)
         {
             if (HasSkeletalAction("reload_empty")) action = "reload_empty";
             else if (HasSkeletalAction("empty_reload")) action = "empty_reload";
         }
+        reloadDuration = ReloadActionDuration(action);
+        reloadTime = reloadDuration;
+        fireCooldown = reloadDuration;
         PlaySkeletalAction(action, reloadDuration, true);
         Cs2GameplayAudio audio = Cs2GameplayAudio.Instance;
         if (audio != null)
@@ -994,35 +1135,76 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         }
     }
 
+    private float ReloadActionDuration(string action)
+    {
+        AnimationClip clip;
+        if (activeWeapon.ActionClips.TryGetValue(action, out clip) &&
+            clip != null && clip.length > 0f)
+            return Mathf.Max(0.25f, clip.length);
+        return Mathf.Max(0.25f, Cs2GameplayAudio.ReloadSourceDuration(
+            activeWeapon.Info.Id, action, activeWeapon.Info.ReloadSeconds));
+    }
+
     private void StartShellReloadCycle()
     {
         bool xm1014 = activeWeapon.Info.Id == "weapon_xm1014";
         int remaining = Mathf.Min(activeWeapon.Info.MagazineSize - activeWeapon.Magazine,
             activeWeapon.Reserve);
-        shellReloadInsertsPerCycle = Mathf.Min(xm1014 ? 4 : 1, remaining);
         shellReloadNextInsert = 0;
-        shellReloadClipEnd = xm1014
-            ? Xm1014ClipEnds[shellReloadInsertsPerCycle - 1]
-            : remaining == 1 ? 1f : SingleShellLoopEnd;
-        float fullCycleDuration = Mathf.Max(0.25f,
-            activeWeapon.Info.ReloadSeconds / activeWeapon.Info.MagazineSize) *
-            (xm1014 ? 4 : 1);
-        reloadDuration = fullCycleDuration * shellReloadClipEnd /
-            (xm1014 ? 1f : SingleShellLoopEnd);
+        shellReloadCueStartIndex = 0;
+        if (!shellReloadInserted)
+        {
+            shellReloadInsertFractions = Cs2GameplayAudio.ReloadAmmoCueTimes(
+                activeWeapon.Info.Id, "reload");
+            if (shellReloadInsertFractions == null ||
+                shellReloadInsertFractions.Length < (xm1014 ? 4 : 1))
+                shellReloadInsertFractions = xm1014 ? Xm1014InsertFallback
+                    : activeWeapon.Info.Id == "weapon_nova" ? NovaInsertFallback
+                    : SawedoffInsertFallback;
+        }
+        if (xm1014)
+        {
+            if (!shellReloadInserted)
+            {
+                shellReloadClipStart = 0f;
+                shellReloadInsertsPerCycle = remaining > 4 ? 1 : remaining;
+                shellReloadClipEnd = remaining > 4 ? Xm1014LoopStart
+                    : Xm1014ClipEnds[remaining - 1];
+            }
+            else
+            {
+                shellReloadClipStart = Xm1014LoopStart;
+                shellReloadCueStartIndex = 1;
+                shellReloadInsertsPerCycle = remaining > 3 ? 1 : remaining;
+                shellReloadClipEnd = remaining > 3 ? Xm1014LoopEnd
+                    : Xm1014ClipEnds[remaining];
+            }
+        }
+        else
+        {
+            bool nova = activeWeapon.Info.Id == "weapon_nova";
+            shellReloadClipStart = shellReloadInserted
+                ? nova ? NovaLoopStart : SawedoffLoopStart : 0f;
+            shellReloadClipEnd = remaining == 1 ? 1f
+                : nova ? NovaLoopEnd : SawedoffLoopEnd;
+            shellReloadInsertsPerCycle = 1;
+        }
+        reloadDuration = ReloadActionDuration("reload") *
+            (shellReloadClipEnd - shellReloadClipStart);
         reloadTime = reloadDuration;
         PlaySkeletalAction("reload", reloadDuration, true,
-            shellReloadInserted ? 0.08f : ReloadPoseBlendDuration);
+            shellReloadInserted ? ShellLoopPoseBlendDuration : ReloadPoseBlendDuration);
         Cs2GameplayAudio.Instance?.BeginReload(activeWeapon.Info.Id,
-            "reload", reloadDuration, shellReloadClipEnd);
+            "reload", reloadDuration, shellReloadClipEnd, shellReloadClipStart);
     }
 
     private void AdvanceShellReload()
     {
-        float[] insertFractions = activeWeapon.Info.Id == "weapon_xm1014"
-            ? Xm1014InsertFractions : SingleShellInsertFractions;
         while (shellReloadActive && shellReloadNextInsert < shellReloadInsertsPerCycle &&
             reloadTime <= reloadDuration *
-                (1f - insertFractions[shellReloadNextInsert] / shellReloadClipEnd))
+                (1f - (shellReloadInsertFractions[shellReloadCueStartIndex +
+                    shellReloadNextInsert] - shellReloadClipStart) /
+                    (shellReloadClipEnd - shellReloadClipStart)))
         {
             InsertReloadShell();
         }
@@ -1047,6 +1229,8 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         shellReloadInserted = false;
         shellReloadNextInsert = 0;
         shellReloadInsertsPerCycle = 0;
+        shellReloadCueStartIndex = 0;
+        shellReloadClipStart = 0f;
         shellReloadClipEnd = 1f;
         PlaySkeletalIdle();
     }
@@ -1070,6 +1254,8 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
                 shellReloadInserted = false;
                 shellReloadNextInsert = 0;
                 shellReloadInsertsPerCycle = 0;
+                shellReloadCueStartIndex = 0;
+                shellReloadClipStart = 0f;
                 shellReloadClipEnd = 1f;
                 PlaySkeletalIdle();
             }
@@ -1079,6 +1265,11 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         int transfer = Mathf.Min(activeWeapon.Info.MagazineSize, activeWeapon.Reserve);
         activeWeapon.Magazine = transfer;
         activeWeapon.Reserve -= transfer;
+        if (activeWeapon.Info.Id == "weapon_revolver")
+        {
+            activeWeapon.RevolverChamberIndex = 0;
+            activeWeapon.RevolverSpinTime = 0f;
+        }
         reloadTime = 0f;
         Cs2GameplayAudio.Instance?.CompleteReload();
         PlaySkeletalIdle();
@@ -1232,17 +1423,21 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
 
     private void ResetActionTimers()
     {
+        sniperShotQueued = false;
         // Releasing a grenade or firing a Zeus commits the use. Switching
         // weapons may skip the rest of its animation, but not its inventory cost.
         if (pendingConsumable != null) FinishUtilityUse();
         Cs2GameplayAudio.Instance?.CancelReload();
         revolverChargeTime = 0f;
+        if (activeWeapon != null) activeWeapon.RevolverSpinTime = 0f;
         reloadTime = 0f;
         reloadDuration = 0f;
         shellReloadActive = false;
         shellReloadInserted = false;
         shellReloadNextInsert = 0;
         shellReloadInsertsPerCycle = 0;
+        shellReloadCueStartIndex = 0;
+        shellReloadClipStart = 0f;
         shellReloadClipEnd = 1f;
         fireAnimationTime = 0f;
         meleeTime = 0f;
@@ -1327,8 +1522,29 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             : action == "pullpin" || action.StartsWith("throwcharge", StringComparison.Ordinal)
                 ? GrenadeReadyPoseBlendDuration : ActionPoseBlendDuration;
         activeWeapon.PoseBlend.Begin(transition, transitionEasing);
-        activeWeapon.PoseBlend.Sample(clip, 0f, 0f);
+        SampleSkeletalPose(clip, 0f, 0f);
         return duration;
+    }
+
+    private void SampleSkeletalPose(AnimationClip clip, float sampleTime, float deltaTime)
+    {
+        if (activeWeapon == null || activeWeapon.PoseBlend == null) return;
+        Transform cylinder = activeWeapon.RevolverCylinder;
+        if (cylinder == null)
+        {
+            activeWeapon.PoseBlend.Sample(clip, sampleTime, deltaTime);
+            return;
+        }
+        float chamber = activeWeapon.RevolverChamberIndex;
+        if (activeWeapon.RevolverSpinTime > 0f)
+        {
+            float progress = 1f - activeWeapon.RevolverSpinTime /
+                RevolverChamberSpinDuration;
+            chamber = Mathf.Lerp(activeWeapon.RevolverSpinFrom,
+                activeWeapon.RevolverSpinTo, progress);
+        }
+        activeWeapon.PoseBlend.Sample(clip, sampleTime, deltaTime, cylinder,
+            Quaternion.AngleAxis(-45f * chamber, Vector3.right));
     }
 
     private void PlaySkeletalIdle()
@@ -1348,12 +1564,24 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         AnimationClip idle;
         if (!activeWeapon.ActionClips.TryGetValue(idleAction, out idle)) return;
         if (activeWeapon.CurrentSkeletalAction == idleAction) return;
+        bool scopeTransition = idleAction == "ironsight_fidget" ||
+            activeWeapon.CurrentSkeletalAction == "ironsight_fidget";
+        float blendDuration = IdlePoseBlendDuration;
+        if (scopeTransition)
+        {
+            Cs2ZoomInfo zoom;
+            if (Cs2WeaponZoomTable.TryGet(activeWeapon.Info.Id, out zoom))
+                blendDuration = idleAction == "ironsight_fidget"
+                    ? zoom.ZoomTime1 : zoom.ZoomTime0;
+        }
         activeWeapon.CurrentSkeletalAction = idleAction;
         activeWeapon.ActionTime = 0f;
         activeWeapon.ActionDuration = idle.length;
         activeWeapon.HoldLastFrame = false;
-        activeWeapon.PoseBlend.Begin(IdlePoseBlendDuration);
-        activeWeapon.PoseBlend.Sample(idle, 0f, 0f);
+        activeWeapon.PoseBlend.Begin(blendDuration,
+            scopeTransition ? Cs2ViewmodelPoseBlend.Easing.SmoothStep
+                : Cs2ViewmodelPoseBlend.Easing.Linear);
+        SampleSkeletalPose(idle, 0f, 0f);
     }
 
     private void PushScopeWeapon()
@@ -1392,8 +1620,12 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         float shown = hip;
         if (scope != null && scope.Style == Cs2ScopeStyle.Dot)
         {
-            float zoomed = FirstPersonViewer.SourceHorizontalFovToVertical(scope.CurrentSourceFov);
-            shown = Mathf.Lerp(hip, zoomed, scope.AimFraction);
+            Cs2ZoomInfo zoom;
+            if (Cs2WeaponZoomTable.TryGet(scope.WeaponId, out zoom))
+            {
+                float aimed = FirstPersonViewer.SourceHorizontalFovToVertical(zoom.Fov1);
+                shown = Mathf.Lerp(hip, aimed, scope.AimFraction);
+            }
         }
         viewmodelCamera.fieldOfView = shown;
     }
@@ -1407,13 +1639,87 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         activeWeapon.Root.transform.localPosition = ScopeFrameOffset(activeWeapon.Info.Id) * blend;
     }
 
+    private void ApplyScopeEye(Vector3 positionOffset, float handSign)
+    {
+        if (viewmodelCamera == null || worldCamera == null) return;
+        float blend = activeWeapon != null && scope != null &&
+            scope.Style == Cs2ScopeStyle.Dot &&
+            string.Equals(scope.WeaponId, activeWeapon.Info.Id, StringComparison.OrdinalIgnoreCase)
+            ? scope.AimFraction : 0f;
+        Vector3 target = Vector3.zero;
+        if (blend > 0f && activeWeapon.HasScopedEyePose)
+        {
+            // This target comes from the clip's aimed pose, not the animated
+            // fire pose. The eye moves toward the scope on the same zoom
+            // fraction as the FOV and remains still through repeated shots.
+            Vector3 center = activeWeapon.ScopedLensCenterLocal +
+                ScopeFrameOffset(activeWeapon.Info.Id);
+            center.x *= handSign;
+            // Use the same resting translation as the weapon root below.
+            Vector3 basePosition = positionOffset + RestingRootOffset;
+            basePosition.x *= handSign;
+            center += basePosition;
+            Cs2ZoomInfo zoom;
+            float aimedFov = Cs2WeaponZoomTable.TryGet(activeWeapon.Info.Id, out zoom)
+                ? FirstPersonViewer.SourceHorizontalFovToVertical(zoom.Fov1)
+                : viewmodelCamera.fieldOfView;
+            float distance = Mathf.Clamp(activeWeapon.ScopedLensRadius /
+                (Cs2WeaponZoomTable.DotScopeScreenRadius *
+                    Mathf.Tan(aimedFov * Mathf.Deg2Rad * 0.5f)),
+                0.12f, 0.19f);
+            target = new Vector3(center.x, center.y,
+                Mathf.Clamp(center.z - distance, 0f, 0.5f));
+        }
+        else if (blend > 0f && activeWeapon.Lens != null)
+        {
+            // Static fallback models have no authored ironsight clip.
+            Vector3 center, forward;
+            float radius;
+            if (activeWeapon.Lens.TryGetLensPose(out center, out forward, out radius))
+            {
+                Vector3 lensLocal = worldCamera.transform.InverseTransformPoint(center);
+                target = new Vector3(lensLocal.x, lensLocal.y,
+                    Mathf.Clamp(lensLocal.z - 0.16f, 0f, 0.5f));
+            }
+        }
+        viewmodelCamera.transform.localPosition = Vector3.Lerp(Vector3.zero,
+            target, blend);
+    }
+
+    public static Vector3 AimedOpticCorrection(Transform weaponRoot,
+        Vector3 referenceLensCenterLocal, Vector3 liveLensCenter)
+    {
+        return weaponRoot.TransformPoint(referenceLensCenterLocal) - liveLensCenter;
+    }
+
+    private void StabilizeAimedOptic()
+    {
+        if (activeWeapon == null || activeWeapon.Lens == null ||
+            !activeWeapon.HasScopedEyePose || scope == null ||
+            scope.Style != Cs2ScopeStyle.Dot ||
+            !IsCurrentSkeletalAction("fire_ironsight")) return;
+        Vector3 liveCenter, forward;
+        float radius;
+        if (!activeWeapon.Lens.TryGetLensPose(out liveCenter, out forward,
+            out radius)) return;
+        // The authored firing clip pulls the optic almost 3 cm toward the eye.
+        // Keep its aimed aperture at the same distance and screen position;
+        // the world camera still carries recoil and the rest of the clip runs.
+        Vector3 referenceLocal = activeWeapon.ScopedLensCenterLocal +
+            ScopeFrameOffset(activeWeapon.Info.Id);
+        float weight = Mathf.SmoothStep(0f, 1f,
+            Mathf.InverseLerp(0.6f, 1f, scope.AimFraction));
+        viewmodelRoot.position += AimedOpticCorrection(viewmodelRoot,
+            referenceLocal, liveCenter) * weight;
+    }
+
     // Lens center of the ironsight pose, moved onto the camera axis.
     // Measured from the exported glTF skin (weapon_offset) in metres.
     private static Vector3 ScopeFrameOffset(string weaponId)
     {
-        // The ironsight clip already puts the AUG lens on the camera axis.
-        // The SG 553 lens stays 8cm below that axis, so the model is raised.
-        if (weaponId == "weapon_sg556") return new Vector3(-0.0005f, 0.08f, 0f);
+        // Both ironsight clips put the optic on the camera axis. Raising the
+        // SG 553 another 8 cm placed its aperture above the reticle.
+        if (weaponId == "weapon_sg556") return Vector3.zero;
         if (weaponId == "weapon_aug") return new Vector3(0.0001f, 0.0001f, 0f);
         return Vector3.zero;
     }
@@ -1478,18 +1784,31 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
                 {
                     float sampleTime = clip.length > 0f
                         ? activeWeapon.ActionTime % clip.length : 0f;
-                    activeWeapon.PoseBlend.Sample(clip, sampleTime, Time.deltaTime);
+                    SampleSkeletalPose(clip, sampleTime, Time.deltaTime);
                 }
                 else
                 {
-                    float phase = activeWeapon.ActionDuration > 0f
-                        ? Mathf.Clamp01(activeWeapon.ActionTime / activeWeapon.ActionDuration)
-                        : 1f;
+                    bool reloadAction = action == "reload" || action == "reload_empty" ||
+                        action == "empty_reload";
+                    // The reload timer also drives the audio schedule and shell
+                    // credit. Sampling it keeps the pose on the same frame.
+                    float phase = reloadAction && reloadTime > 0f && reloadDuration > 0f
+                        ? Mathf.Clamp01(1f - reloadTime / reloadDuration)
+                        : activeWeapon.ActionDuration > 0f
+                            ? Mathf.Clamp01(activeWeapon.ActionTime /
+                                activeWeapon.ActionDuration) : 1f;
                     float clipEnd = shellReloadActive && action == "reload"
                         ? shellReloadClipEnd : 1f;
-                    activeWeapon.PoseBlend.Sample(clip, clip.length * clipEnd * phase,
-                        Time.deltaTime);
-                    if (phase >= 1f && !activeWeapon.HoldLastFrame)
+                    float clipStart = shellReloadActive && action == "reload"
+                        ? shellReloadClipStart : 0f;
+                    float sampleEnd = action == "prepare_shoot" ||
+                        action == "prepare_shoot_revolver_non_additive"
+                        ? Mathf.Min(clip.length, RevolverPrepareClipEnd)
+                        : clip.length * clipEnd;
+                    SampleSkeletalPose(clip, Mathf.Lerp(clip.length * clipStart,
+                        sampleEnd, phase), Time.deltaTime);
+                    if (phase >= 1f && !activeWeapon.HoldLastFrame &&
+                        !(reloadAction && reloadTime > 0f))
                     {
                         if (IsInspectAction(action)) inspectTime = 0f;
                         PlaySkeletalIdle();
@@ -1521,10 +1840,11 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         float reloadArc = reloadTime > 0f &&
             !IsCurrentSkeletalAction("reload") && !IsCurrentSkeletalAction("reload_empty")
             ? Mathf.Sin(reloadPhase * Mathf.PI) : 0f;
-        float fire = fireAnimationTime > 0f && !IsCurrentSkeletalAction("fire") &&
-            !IsCurrentSkeletalAction("fire_left") && !IsCurrentSkeletalAction("fire_empty") &&
-            !IsCurrentSkeletalAction("fire_rightlast") && !IsCurrentSkeletalAction("fire_leftlast") &&
-            !IsCurrentSkeletalAction("fire_ironsight")
+        bool skeletalFire = activeWeapon != null &&
+            activeWeapon.CurrentSkeletalAction != null &&
+            (activeWeapon.CurrentSkeletalAction.StartsWith("fire", StringComparison.Ordinal) ||
+             activeWeapon.CurrentSkeletalAction == "dryfire");
+        float fire = fireAnimationTime > 0f && !skeletalFire
             ? Mathf.Sin((1f - fireAnimationTime / fireAnimationDuration) * Mathf.PI) : 0f;
         float melee = meleeTime > 0f && !IsCurrentSkeletalAction("fire") &&
             !IsCurrentSkeletalAction("heavy")
@@ -1540,11 +1860,18 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
             activeWeapon.CurrentSkeletalAction.StartsWith("inspect", StringComparison.Ordinal);
         float inspectArc = inspectTime > 0f && !samplingInspect
             ? Mathf.Sin(inspectPhase * Mathf.PI) : 0f;
-        float recoilMotion = HasSkeletalAction("fire") ? recoil * 0.25f : recoil;
+        float dotAim = scope != null && scope.Style == Cs2ScopeStyle.Dot
+            ? scope.AimFraction : 0f;
+        // The authored ironsight fire clip and spray punch already kick the
+        // aimed optic. A second procedural root kick makes its lens jump
+        // independently of the camera on every shot.
+        float recoilMotion = HasSkeletalAction("fire")
+            ? recoil * 0.25f * (1f - dotAim) : recoil;
 
         float bobX = Mathf.Cos(bobPhase) * 0.012f * bobWeight * swayScale;
         float bobY = Mathf.Abs(Mathf.Sin(bobPhase)) * 0.013f * bobWeight * swayScale;
-        float breathe = Mathf.Sin(Time.time * 1.6f) * 0.003f;
+        float breathe = Mathf.Sin(Time.time * 1.6f) * 0.003f *
+            Mathf.Lerp(1f, 0.15f, dotAim);
         float inspectRoll = inspectArc * Mathf.Sin(inspectPhase * Mathf.PI * 0.5f);
 
         // The exported CS2 clips already contain their authored base pose.
@@ -1560,17 +1887,21 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         // together, including their authored fire and inspect animations.
         float handSign = isLeftHanded ? -1f : 1f;
         viewmodelRoot.localScale = new Vector3(handSign, 1f, 1f);
-        Vector3 posePosition = positionOffset + new Vector3(
+        Vector3 posePosition = positionOffset + RestingRootOffset + new Vector3(
             bobX + swayX + inspectArc * 0.055f - utilityArc * 0.04f,
             bobY + swayY + breathe - draw * 0.25f - reloadArc * 0.11f
                 - fire * 0.012f - recoilMotion * 0.015f + inspectArc * 0.035f,
-            0.03f - recoilMotion * 0.045f + melee * 0.055f + utilityArc * 0.11f
+            -recoilMotion * 0.045f + melee * 0.055f + utilityArc * 0.11f
                 + inspectArc * 0.035f);
         posePosition.x *= handSign;
         Vector2 viewmodelExtra = Vector2.zero;
         Vector2 cameraPunch;
         Cs2LocalMatch match = Cs2LocalMatch.Instance;
         if (match != null) match.ReadCameraPunch(out cameraPunch, out viewmodelExtra);
+        // The world camera already carries the spray punch. Preserve the
+        // authored scoped fire animation without adding another large optic
+        // rotation around the camera's eye.
+        viewmodelExtra *= 1f - dotAim;
         float pitch = recoilMotion * 8f + fire * 4f + melee * 34f + reloadArc * 21f
                 - utilityArc * 29f - inspectArc * 8f + viewmodelExtra.x;
         float yaw = -swayX * 110f - melee * 23f + utilityArc * 16f + inspectArc * 32f
@@ -1592,6 +1923,10 @@ public sealed class FirstPersonViewmodel : MonoBehaviour
         }
         viewmodelRoot.localPosition = posePosition;
         viewmodelRoot.localRotation = poseRotation;
+        StabilizeAimedOptic();
+        ApplyScopeEye(positionOffset, handSign);
+        if (activeWeapon != null && activeWeapon.Lens != null)
+            activeWeapon.Lens.UpdateView(worldCamera, viewmodelCamera, scope);
     }
 
     private void OnEnable()

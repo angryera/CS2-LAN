@@ -10,7 +10,7 @@ public static class BuildViewer
     private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
     private static readonly string[] MapSceneNames =
     {
-        "fy_2000", "de_dust2", "de_inferno", "de_nuke"
+        "fy_2000", "de_dust2", "de_inferno", "de_nuke", "training_range"
     };
 
     [MenuItem("Tools/CS2 Viewer/Build Windows Viewer")]

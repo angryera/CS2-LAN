@@ -412,6 +412,10 @@ public sealed class Cs2CombatPlayProbeRunner : MonoBehaviour
         }
         Vector3 blast = player.AimPoint + viewer.transform.right * 0.6f -
             Vector3.up * 0.15f;
+        Quaternion cameraBeforeDamage = viewer.ViewCamera.transform.localRotation;
+        Vector3 aimBeforeDamage;
+        Vector3 ignoredAimUp;
+        viewer.ReadAim(out aimBeforeDamage, out ignoredAimUp);
         Cs2LocalMatch.NotifyExplosion(blast, player.transform,
             "weapon_hegrenade", 25, 1.5f);
         if (player.Health >= 100 || victimOverlays.LastIndicatorDirection != 1)
@@ -419,6 +423,29 @@ public sealed class Cs2CombatPlayProbeRunner : MonoBehaviour
             Fail("self-inflicted HE did not show the right-side damage indicator. " +
                 "health=" + player.Health + " direction=" +
                 victimOverlays.LastIndicatorDirection);
+            yield break;
+        }
+        Transform flashTransform = viewer.transform.Find(
+            "CS2 victim feedback/Damage edge flash");
+        RawImage flash = flashTransform != null
+            ? flashTransform.GetComponent<RawImage>() : null;
+        if (victimOverlays.CurrentDamageFlashOpacity <= 0f ||
+            flash == null || flash.texture == null || flash.color.a <= 0f)
+        {
+            Fail("incoming damage did not show the screen-edge flash");
+            yield break;
+        }
+        if (Quaternion.Angle(cameraBeforeDamage,
+                viewer.ViewCamera.transform.localRotation) < 0.15f)
+        {
+            Fail("incoming damage did not kick the player camera");
+            yield break;
+        }
+        Vector3 aimAfterDamage;
+        viewer.ReadAim(out aimAfterDamage, out ignoredAimUp);
+        if (Vector3.Angle(aimBeforeDamage, aimAfterDamage) < 0.15f)
+        {
+            Fail("incoming damage changed the camera without changing shot aim");
             yield break;
         }
         player.ResetVitals(100, 100, true);

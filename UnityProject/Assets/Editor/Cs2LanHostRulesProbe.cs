@@ -40,9 +40,12 @@ public static class Cs2LanHostRulesProbe
             CheckDamage(match, attacker, teammate, enemy);
             CheckMatchCapacity(match);
             CheckRejectedMovementKeepsWeapon(match);
+            CheckHostPresentationInterpolation();
             CheckHostBuyRules(match);
             CheckClientPoseClock();
             CheckClientClockRecovery();
+            CheckClientAvatarFrameTransitions();
+            CheckClientNetworkActionStall();
             CheckLanSendCadence();
             CheckClientRejections(fixture);
             CheckClientSpectatorVisibility(fixture.GetComponent<Cs2LanSession>());
@@ -52,6 +55,7 @@ public static class Cs2LanHostRulesProbe
             Debug.Log("CS2 LAN host rules probe PASS: " + assertions +
                 " assertions; options isolation, capacity boundaries, shared damage gate, " +
                 "rejected movement weapon coherence, pre-map rejection/version errors, " +
+                "host/client avatar pose interpolation and stale velocity, " +
                 "host buy/refund/rebuy/autobuy authority, flushed TCP rejection, " +
                 "persistent discovery warning/recovery.");
         }
@@ -202,7 +206,9 @@ public static class Cs2LanHostRulesProbe
                 "rejected movement changed weapon or action without its pose");
 
             match.MoveLanPlayer(7, new Vector3(0.1f, 0f, 0f), 45f,
-                "weapon_ak47", action: Cs2WorldAction.Fire,
+                "weapon_ak47", velocityUnitsPerSecond:
+                new Vector3(100f, 0f, 0f), aimPitchDegrees: 30f,
+                action: Cs2WorldAction.Fire,
                 actionSequence: 1);
             Require((string)recordType.GetField("WeaponId").GetValue(player) ==
                     "weapon_ak47" && avatar.WeaponId == "weapon_ak47" &&
@@ -230,9 +236,60 @@ public static class Cs2LanHostRulesProbe
                     Mathf.Abs(avatar.transform.Find("Body").position.x - 0.1f) < 0.0001f &&
                     Mathf.Abs(visual.transform.position.x - 0.05f) < 0.0001f,
                 "host model blend moved gameplay hitboxes");
+            Require(Mathf.Abs(Mathf.DeltaAngle(avatar.PresentationAimYaw,
+                    22.5f)) < 0.001f &&
+                    Mathf.Abs(avatar.PresentationAimPitch - 15f) < 0.001f &&
+                    avatar.PresentationVelocity.x > 2f,
+                "host avatar did not blend aim with its visual position");
             Invoke(match, "AdvanceHostLanAvatars", start + duration);
             Require(Mathf.Abs(visual.transform.position.x - 0.1f) < 0.0001f,
                 "host visual model did not reach approved position");
+            Invoke(match, "AdvanceHostLanAvatars", start + 0.25f);
+            Require(avatar.PresentationVelocity.sqrMagnitude < 0.000001f &&
+                    Mathf.Abs(visual.transform.position.x - 0.1f) < 0.0001f,
+                "stalled host avatar continued running at a fixed position");
+
+            // A live shot changes aim immediately while the model is still
+            // between approved positions. It must not restart that position
+            // blend from its old endpoint.
+            recordType.GetField("EquipmentWeapon").SetValue(player,
+                "weapon_taser");
+            recordType.GetField("VisualFromPosition").SetValue(player,
+                Vector3.zero);
+            recordType.GetField("VisualToPosition").SetValue(player,
+                new Vector3(0.1f, 0f, 0f));
+            recordType.GetField("VisualDuration").SetValue(player, 0.1f);
+            float shotBlendStart = Time.time - 0.05f;
+            recordType.GetField("VisualStartTime").SetValue(player,
+                shotBlendStart);
+            Vector3 beforeShot = (Vector3)sample.Invoke(null,
+                new object[] { player, Time.time });
+            PropertyInfo shotsCount = typeof(Cs2LocalMatch).GetProperty(
+                "ShotsCount", BindingFlags.Public | BindingFlags.Instance);
+            Require(shotsCount != null && shotsCount.GetSetMethod(true) != null,
+                "shot gate is missing from the host blend probe");
+            bool wasShotsCount = match.ShotsCount;
+            try
+            {
+                shotsCount.GetSetMethod(true).Invoke(match,
+                    new object[] { true });
+                Require(match.FireLanShot(7, 1,
+                    new Vector3(0.1f, 1.58f, 0f), Vector3.forward,
+                    Vector3.up, "weapon_taser", false),
+                    "shot during host position blend was not accepted");
+            }
+            finally
+            {
+                shotsCount.GetSetMethod(true).Invoke(match,
+                    new object[] { wasShotsCount });
+            }
+            Vector3 afterShot = (Vector3)sample.Invoke(null,
+                new object[] { player, Time.time });
+            Require(Mathf.Abs(beforeShot.x - 0.05f) < 0.01f &&
+                    Vector3.Distance(beforeShot, afterShot) < 0.01f &&
+                    Mathf.Abs((float)recordType.GetField("VisualStartTime")
+                        .GetValue(player) - shotBlendStart) < 0.0001f,
+                "shot restarted an in-progress host model position blend");
         }
         finally
         {
@@ -241,6 +298,57 @@ public static class Cs2LanHostRulesProbe
             Set(match, "lanClient", wasClient);
             UnityEngine.Object.DestroyImmediate(avatarObject);
         }
+    }
+
+    private static void CheckHostPresentationInterpolation()
+    {
+        Type recordType = typeof(Cs2LocalMatch).GetNestedType(
+            "LanPlayerRecord", BindingFlags.NonPublic);
+        MethodInfo yawAt = typeof(Cs2LocalMatch).GetMethod(
+            "HostAvatarAimYawAt", BindingFlags.NonPublic | BindingFlags.Static);
+        MethodInfo pitchAt = typeof(Cs2LocalMatch).GetMethod(
+            "HostAvatarAimPitchAt", BindingFlags.NonPublic | BindingFlags.Static);
+        MethodInfo velocityWeight = typeof(Cs2LocalMatch).GetMethod(
+            "HostLanVelocityWeight", BindingFlags.NonPublic | BindingFlags.Static);
+        Require(recordType != null && yawAt != null && pitchAt != null &&
+            velocityWeight != null, "host presentation helpers are missing");
+        object player = Activator.CreateInstance(recordType, true);
+        recordType.GetField("VisualFromAimYaw").SetValue(player, 350f);
+        recordType.GetField("VisualToAimYaw").SetValue(player, 10f);
+        recordType.GetField("VisualFromAimPitch").SetValue(player, -30f);
+        recordType.GetField("VisualToAimPitch").SetValue(player, 30f);
+        recordType.GetField("VisualStartTime").SetValue(player, 1f);
+        recordType.GetField("VisualDuration").SetValue(player, 0.1f);
+        recordType.GetField("LastMoveTime").SetValue(player, 1f);
+
+        float midpointYaw = (float)yawAt.Invoke(null,
+            new object[] { player, 1.05f });
+        float midpointPitch = (float)pitchAt.Invoke(null,
+            new object[] { player, 1.05f });
+        Require(Mathf.Abs(Mathf.DeltaAngle(midpointYaw, 0f)) < 0.001f &&
+            Mathf.Abs(midpointPitch) < 0.001f,
+            "host aim blend did not take the short path across 360 degrees");
+        Require(Mathf.Abs(Mathf.DeltaAngle((float)yawAt.Invoke(null,
+                new object[] { player, 0.9f }), 350f)) < 0.001f &&
+            Mathf.Abs((float)pitchAt.Invoke(null,
+                new object[] { player, 1.2f }) - 30f) < 0.001f,
+            "host aim blend did not clamp to its endpoints");
+        recordType.GetField("VisualDuration").SetValue(player, 0f);
+        Require(Mathf.Abs(Mathf.DeltaAngle((float)yawAt.Invoke(null,
+                new object[] { player, 1f }), 10f)) < 0.001f &&
+            Mathf.Abs((float)pitchAt.Invoke(null,
+                new object[] { player, 1f }) - 30f) < 0.001f,
+            "host teleport did not snap its visual aim");
+
+        float fresh = (float)velocityWeight.Invoke(null,
+            new object[] { player, 1f });
+        float fading = (float)velocityWeight.Invoke(null,
+            new object[] { player, 1.14f });
+        float stale = (float)velocityWeight.Invoke(null,
+            new object[] { player, 1.2f });
+        Require(Mathf.Abs(fresh - 1f) < 0.001f &&
+            fading > 0f && fading < 1f && stale < 0.001f,
+            "stale host movement did not fade to an idle presentation");
     }
 
     private static void CheckHostBuyRules(Cs2LocalMatch match)
@@ -517,6 +625,105 @@ public static class Cs2LanHostRulesProbe
                 recovered <= newestHostTime + 0.04001f,
                 "client clock rewound, jumped or over-extrapolated after recovery");
         }
+    }
+
+    private static void CheckClientAvatarFrameTransitions()
+    {
+        Type avatarType = typeof(Cs2LanSession).GetNestedType(
+            "RemoteAvatar", BindingFlags.NonPublic);
+        MethodInfo push = typeof(Cs2LanSession).GetMethod(
+            "PushAvatarFrame", BindingFlags.NonPublic | BindingFlags.Static);
+        MethodInfo evaluate = typeof(Cs2LanSession).GetMethod(
+            "EvaluateAvatarFrame", BindingFlags.NonPublic | BindingFlags.Static);
+        Require(avatarType != null && push != null && evaluate != null,
+            "client avatar frame evaluator is missing");
+        object avatar = Activator.CreateInstance(avatarType, true);
+        Cs2LanPlayerState previous = new Cs2LanPlayerState
+        {
+            Position = Vector3.zero,
+            VelocityUnitsPerSecond = Vector3.zero,
+            Yaw = 350f,
+            AimPitchDegrees = -20f,
+            WeaponId = "weapon_glock",
+            Action = Cs2WorldAction.None,
+            ActionSequence = 1
+        };
+        Cs2LanPlayerState next = previous;
+        next.Position = new Vector3(0f, 0.4f, 1f);
+        next.VelocityUnitsPerSecond = new Vector3(0f, 100f, 100f);
+        next.Yaw = 10f;
+        next.AimPitchDegrees = 20f;
+        next.Crouched = true;
+        next.Airborne = true;
+        next.WeaponId = "weapon_ak47";
+        next.Action = Cs2WorldAction.Reload;
+        next.ActionSequence = 2;
+        next.ActionStartTime = 10.06f;
+        push.Invoke(null, new object[] { avatar, previous, 10f });
+        push.Invoke(null, new object[] { avatar, next, 10.1f });
+
+        object[] earlyArgs = { avatar, 10.02f, Vector3.zero,
+            Vector3.zero, 0f, 0f };
+        Cs2LanPlayerState early = (Cs2LanPlayerState)evaluate.Invoke(
+            null, earlyArgs);
+        Require(early.Airborne && !early.Crouched &&
+            early.ActionSequence == 1 &&
+            Mathf.Abs(Mathf.DeltaAngle((float)earlyArgs[4], 354f)) < 0.01f,
+            "client takeoff did not lead interpolated rise or yaw wrapped badly");
+
+        object[] middleArgs = { avatar, 10.05f, Vector3.zero,
+            Vector3.zero, 0f, 0f };
+        Cs2LanPlayerState middle = (Cs2LanPlayerState)evaluate.Invoke(
+            null, middleArgs);
+        Require(middle.Airborne && middle.Crouched &&
+            middle.ActionSequence == 1 &&
+            Mathf.Abs(Mathf.DeltaAngle((float)middleArgs[4], 0f)) < 0.01f &&
+            Mathf.Abs((float)middleArgs[5]) < 0.01f &&
+            Mathf.Abs(((Vector3)middleArgs[2]).y - 0.2f) < 0.001f,
+            "client midpoint stance, position, or aim blend changed");
+
+        object[] lateArgs = { avatar, 10.07f, Vector3.zero,
+            Vector3.zero, 0f, 0f };
+        Cs2LanPlayerState late = (Cs2LanPlayerState)evaluate.Invoke(
+            null, lateArgs);
+        Require(late.Action == Cs2WorldAction.Reload &&
+            late.ActionSequence == 2 && late.WeaponId == "weapon_ak47" &&
+            Mathf.Abs(late.ActionStartTime - 10.06f) < 0.001f &&
+            Mathf.Abs(Mathf.DeltaAngle((float)lateArgs[4], 4f)) < 0.01f,
+            "client action and weapon did not switch at host start time");
+    }
+
+    private static void CheckClientNetworkActionStall()
+    {
+        MethodInfo advance = typeof(Cs2Bot).GetMethod(
+            "AdvanceNetworkActionElapsed",
+            BindingFlags.NonPublic | BindingFlags.Static);
+        Require(advance != null, "network action clock helper is missing");
+
+        float buffered = (float)advance.Invoke(null, new object[] {
+            0.25f, 10.01f, 10f, 9.75f, 0.016f, false });
+        Require(Mathf.Abs(buffered - 0.26f) < 0.0001f,
+            "moving client playhead advanced action at local frame rate");
+
+        float first = (float)advance.Invoke(null, new object[] {
+            0.25f, 10f, float.NegativeInfinity, 9.75f, 0.016f, false });
+        Require(Mathf.Abs(first - 0.25f) < 0.0001f,
+            "new action advanced before its first network clock sample");
+
+        float stalled = (float)advance.Invoke(null, new object[] {
+            0.25f, 10f, 10f, 9.75f, 0.016f, false });
+        Require(Mathf.Abs(stalled - 0.266f) < 0.0001f,
+            "stalled client playhead froze its active action");
+
+        float recovered = (float)advance.Invoke(null, new object[] {
+            stalled, 10.01f, 10f, 9.75f, 0.016f, false });
+        Require(Mathf.Abs(recovered - stalled) < 0.0001f,
+            "resumed client playhead rewound or accelerated an action");
+
+        float host = (float)advance.Invoke(null, new object[] {
+            0.25f, 10f, 10f, 9.75f, 0.016f, true });
+        Require(Mathf.Abs(host - 0.25f) < 0.0001f,
+            "host action used client stall fallback");
     }
 
     private static void CheckLanSendCadence()

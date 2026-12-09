@@ -105,6 +105,8 @@ public sealed class Cs2GameplayAudio : MonoBehaviour
     private readonly System.Random variation = new System.Random();
     private readonly Dictionary<string, Dictionary<string, ReloadEvent[]>> reloadTimelines =
         new Dictionary<string, Dictionary<string, ReloadEvent[]>>(StringComparer.OrdinalIgnoreCase);
+    private static ReloadEventManifest sharedReloadManifest;
+    private static bool reloadManifestLoaded;
     private GameObject voiceRoot;
     private float stepDistanceUnits;
     private float stepIdleSeconds;
@@ -262,12 +264,13 @@ public sealed class Cs2GameplayAudio : MonoBehaviour
     }
 
     public void BeginReload(string weaponId, string action, float duration,
-        float clipEnd = 1f)
+        float clipEnd = 1f, float clipStart = 0f)
     {
         CancelReload();
         if (string.IsNullOrEmpty(weaponId)) return;
         reloadingWeapon = weaponId;
-        activeReloadSchedule = CreateReloadSchedule(weaponId, action, duration, clipEnd);
+        activeReloadSchedule = CreateReloadSchedule(weaponId, action, duration,
+            clipEnd, clipStart);
         reloadStartedAt = Time.time;
         reloadDuration = Mathf.Max(0.1f, duration);
     }
@@ -387,16 +390,10 @@ public sealed class Cs2GameplayAudio : MonoBehaviour
 
     private void LoadReloadTimelines()
     {
-        TextAsset json = Resources.Load<TextAsset>("Sounds/reload-event-manifest");
-        if (json == null)
+        ReloadEventManifest manifest = GetReloadManifest();
+        if (manifest == null)
         {
-            Debug.LogError("CS2 Viewer: reload event manifest is missing.");
-            return;
-        }
-        ReloadEventManifest manifest = JsonUtility.FromJson<ReloadEventManifest>(json.text);
-        if (manifest == null || manifest.weapons == null)
-        {
-            Debug.LogError("CS2 Viewer: reload event manifest is invalid.");
+            Debug.LogError("CS2 Viewer: reload event manifest is missing or invalid.");
             return;
         }
         foreach (ReloadWeapon weapon in manifest.weapons)
@@ -418,6 +415,56 @@ public sealed class Cs2GameplayAudio : MonoBehaviour
         }
     }
 
+    private static ReloadEventManifest GetReloadManifest()
+    {
+        if (reloadManifestLoaded) return sharedReloadManifest;
+        reloadManifestLoaded = true;
+        TextAsset json = Resources.Load<TextAsset>("Sounds/reload-event-manifest");
+        if (json != null)
+        {
+            sharedReloadManifest = JsonUtility.FromJson<ReloadEventManifest>(json.text);
+            if (sharedReloadManifest != null && sharedReloadManifest.weapons == null)
+                sharedReloadManifest = null;
+        }
+        return sharedReloadManifest;
+    }
+
+    private static ReloadAction FindReloadAction(string weaponId, string action)
+    {
+        ReloadEventManifest manifest = GetReloadManifest();
+        if (manifest == null || string.IsNullOrEmpty(weaponId)) return null;
+        foreach (ReloadWeapon weapon in manifest.weapons)
+        {
+            if (weapon == null || weapon.actions == null ||
+                !string.Equals(weapon.weaponId, weaponId, StringComparison.OrdinalIgnoreCase))
+                continue;
+            foreach (ReloadAction candidate in weapon.actions)
+                if (candidate != null && string.Equals(candidate.action, action,
+                    StringComparison.OrdinalIgnoreCase)) return candidate;
+            break;
+        }
+        return null;
+    }
+
+    public static float ReloadSourceDuration(string weaponId, string action, float fallback)
+    {
+        ReloadAction reload = FindReloadAction(weaponId, action);
+        return reload != null && reload.durationSeconds > 0f
+            ? reload.durationSeconds : fallback;
+    }
+
+    public static float[] ReloadAmmoCueTimes(string weaponId, string action)
+    {
+        ReloadAction reload = FindReloadAction(weaponId, action);
+        if (reload == null || reload.events == null) return null;
+        var times = new List<float>();
+        foreach (ReloadEvent cue in reload.events)
+            if (cue != null && !string.IsNullOrEmpty(cue.path) &&
+                cue.path.IndexOf("_addammo", StringComparison.OrdinalIgnoreCase) >= 0)
+                times.Add(cue.time);
+        return times.ToArray();
+    }
+
     private ReloadEvent[] FindReloadEvents(string weaponId, string action)
     {
         Dictionary<string, ReloadEvent[]> actions;
@@ -432,20 +479,22 @@ public sealed class Cs2GameplayAudio : MonoBehaviour
     }
 
     public ReloadSchedule CreateReloadSchedule(string weaponId,
-        string action, float duration, float clipEnd = 1f)
+        string action, float duration, float clipEnd = 1f, float clipStart = 0f)
     {
         ReloadEvent[] events = FindReloadEvents(weaponId, action);
         if (events == null) return null;
         float seconds = Mathf.Max(0.1f, duration);
         float end = Mathf.Clamp(clipEnd, 0.01f, 1f);
+        float start = Mathf.Clamp(clipStart, 0f, end - 0.001f);
+        float span = end - start;
         var selected = new List<ScheduledReloadEvent>(events.Length);
         for (int i = 0; i < events.Length; i++)
         {
-            if (events[i].time > end) continue;
+            if (events[i].time < start || events[i].time > end) continue;
             selected.Add(new ScheduledReloadEvent
             {
                 Cue = events[i],
-                Time = events[i].time / end +
+                Time = (events[i].time - start) / span +
                     Mathf.Max(0f, events[i].delaySeconds) / seconds,
                 Order = i
             });

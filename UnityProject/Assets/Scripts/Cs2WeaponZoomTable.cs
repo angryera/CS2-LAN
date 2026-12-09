@@ -46,12 +46,25 @@ public static class Cs2WeaponZoomTable
 {
     public const float DefaultSourceFov = 90f;
     public const float SensitivityRatio = 1f;
+    public const float DotScopeScreenRadius = 0.24f;
+
+    public static float DotScopeOpticFov(float aimedViewmodelFov)
+    {
+        return 2f * Mathf.Atan(DotScopeScreenRadius *
+            Mathf.Tan(aimedViewmodelFov * Mathf.Deg2Rad * 0.5f)) * Mathf.Rad2Deg;
+    }
 
     private static readonly Dictionary<string, Cs2ZoomInfo> Weapons = Build();
 
     public static bool TryGet(string weaponId, out Cs2ZoomInfo zoom)
     {
         return Weapons.TryGetValue(weaponId ?? string.Empty, out zoom);
+    }
+
+    public static bool IsSniper(string weaponId)
+    {
+        Cs2ZoomInfo zoom;
+        return TryGet(weaponId, out zoom) && zoom.Style == Cs2ScopeStyle.Sniper;
     }
 
     public static int Count { get { return Weapons.Count; } }
@@ -74,6 +87,14 @@ public static class Cs2WeaponZoomTable
         if (Weapons.Count != 6 || TryGet("weapon_ak47", out zoom))
         {
             detail = "zoom table should be the six scoped guns only";
+            return false;
+        }
+
+        if (!IsSniper("weapon_awp") || !IsSniper("weapon_ssg08") ||
+            !IsSniper("weapon_scar20") || !IsSniper("weapon_g3sg1") ||
+            IsSniper("weapon_aug") || IsSniper("weapon_sg556"))
+        {
+            detail = "sniper classification does not match the four sniper rifles";
             return false;
         }
 

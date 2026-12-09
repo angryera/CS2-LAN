@@ -94,6 +94,7 @@ public struct Cs2LanPlayerState
     public int RoundKills;
     public int Deaths;
     public string WeaponId;
+    public byte GrenadeBits;
     public float SpeedUnits;
     public bool Crouched;
     public bool Airborne;
@@ -153,6 +154,8 @@ public sealed class Cs2LocalMatch : MonoBehaviour
     public const float HeArmorPenetration = 0.85f;
     private const float LanAvatarMaximumBlendSeconds = 0.1f;
     private const float LanAvatarTeleportMeters = 2.5f;
+    private const float LanVelocityFadeStartSeconds = 0.1f;
+    private const float LanVelocityFadeEndSeconds = 0.18f;
 
     public static readonly int HitMask = Physics.DefaultRaycastLayers & ~(1 << 8);
 
@@ -211,6 +214,10 @@ public sealed class Cs2LocalMatch : MonoBehaviour
         public Vector3 NetworkPosition;
         public Vector3 VisualFromPosition;
         public Vector3 VisualToPosition;
+        public float VisualFromAimYaw;
+        public float VisualToAimYaw;
+        public float VisualFromAimPitch;
+        public float VisualToAimPitch;
         public float VisualStartTime;
         public float VisualDuration;
         public Cs2RecoilStance Stance;
@@ -257,6 +264,7 @@ public sealed class Cs2LocalMatch : MonoBehaviour
     private Cs2MatchTeam playerTeam = Cs2MatchTeam.Terrorists;
     private bool spectating;
     private bool running;
+    private bool trainingMode;
     private bool hasStartedRound;
     private Cs2MatchTeam previousRoundTeam;
     private bool processingShot;
@@ -366,7 +374,10 @@ public sealed class Cs2LocalMatch : MonoBehaviour
     {
         if (index < 0 || index >= lanPlayers.Count) return default(Cs2LanPlayerState);
         LanPlayerRecord player = lanPlayers[index];
+        byte grenadeBits = Cs2GrenadeLoadout.Pack(player.Grenades);
+        if (player.Avatar != null) player.Avatar.OverheadGrenadeBits = grenadeBits;
         Cs2Damageable body = player.Avatar != null ? player.Avatar.Body : null;
+        float velocityWeight = HostLanVelocityWeight(player, Time.time);
         return new Cs2LanPlayerState
         {
             Id = player.Id,
@@ -382,10 +393,11 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             RoundKills = player.RoundKills,
             Deaths = player.Deaths,
             WeaponId = player.WeaponId,
-            SpeedUnits = player.Stance.SpeedUnits,
+            GrenadeBits = grenadeBits,
+            SpeedUnits = player.Stance.SpeedUnits * velocityWeight,
             Crouched = player.Stance.Crouched,
             Airborne = player.Stance.Airborne,
-            VelocityUnitsPerSecond = player.VelocityUnitsPerSecond,
+            VelocityUnitsPerSecond = player.VelocityUnitsPerSecond * velocityWeight,
             AimPitchDegrees = player.AimPitchDegrees,
             Action = body != null && body.IsAlive ? player.Action : Cs2WorldAction.None,
             ActionSequence = player.ActionSequence,
@@ -418,6 +430,9 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             RoundKills = roundKills,
             Deaths = deaths,
             WeaponId = viewmodel != null ? viewmodel.ActiveWeaponId : "weapon_glock",
+            GrenadeBits = inventory != null
+                ? Cs2GrenadeLoadout.Pack(inventory.Grenades,
+                    inventory.FlashbangCount) : (byte)0,
             SpeedUnits = viewer != null ? viewer.HorizontalSpeedUnits : 0f,
             Crouched = viewer != null && viewer.IsDucked,
             Airborne = viewer != null && viewer.IsAirborne,
@@ -719,7 +734,9 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             SecondaryWeapon = pistol,
             NetworkPosition = avatar.transform.position,
             VisualFromPosition = avatar.transform.position,
-            VisualToPosition = avatar.transform.position
+            VisualToPosition = avatar.transform.position,
+            VisualFromAimYaw = avatar.transform.eulerAngles.y,
+            VisualToAimYaw = avatar.transform.eulerAngles.y
         };
         lanPlayers.Add(player);
         avatar.Body.Damaged += OnBodyDamaged;
@@ -796,6 +813,8 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 player.Avatar.SetPresentedWeapon(weaponId);
             }
             Vector3 visiblePosition = HostAvatarPositionAt(player, Time.time);
+            float visibleAimYaw = HostAvatarAimYawAt(player, Time.time);
+            float visibleAimPitch = HostAvatarAimPitchAt(player, Time.time);
             player.NetworkPosition = position;
             // Gameplay colliders follow the latest approved move. Only the
             // animated child model lags slightly to hide packet cadence.
@@ -814,6 +833,13 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 player.VisualDuration = Mathf.Clamp(elapsed, 0.04f,
                     LanAvatarMaximumBlendSeconds);
             }
+            // The host sees movement packets at 18 Hz. Interpolate the aim
+            // along the same short visual timeline as position so the torso
+            // and body turn do not jump at every packet boundary.
+            player.VisualFromAimYaw = visibleAimYaw;
+            player.VisualToAimYaw = yaw;
+            player.VisualFromAimPitch = visibleAimPitch;
+            player.VisualToAimPitch = Mathf.Clamp(aimPitchDegrees, -89f, 89f);
             player.VisualStartTime = Time.time;
             player.Avatar.SetLanHostVisualPosition(player.VisualFromPosition);
             player.LastMoveTime = Time.time;
@@ -828,7 +854,7 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 SpeedUnits = Mathf.Clamp(speedUnits, 0f, 500f)
             };
             player.Avatar.PresentLanPose(player.VelocityUnitsPerSecond,
-                player.AimYawDegrees, player.AimPitchDegrees, crouched, airborne,
+                visibleAimYaw, visibleAimPitch, crouched, airborne,
                 Time.time);
             if (actionSequence > player.ActionSequence)
             {
@@ -855,6 +881,30 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 player.VisualDuration));
     }
 
+    private static float HostAvatarAimYawAt(LanPlayerRecord player, float now)
+    {
+        if (player.VisualDuration <= 0f) return player.VisualToAimYaw;
+        return Mathf.LerpAngle(player.VisualFromAimYaw, player.VisualToAimYaw,
+            Mathf.Clamp01((now - player.VisualStartTime) /
+                player.VisualDuration));
+    }
+
+    private static float HostAvatarAimPitchAt(LanPlayerRecord player, float now)
+    {
+        if (player.VisualDuration <= 0f) return player.VisualToAimPitch;
+        return Mathf.Lerp(player.VisualFromAimPitch, player.VisualToAimPitch,
+            Mathf.Clamp01((now - player.VisualStartTime) /
+                player.VisualDuration));
+    }
+
+    private static float HostLanVelocityWeight(LanPlayerRecord player, float now)
+    {
+        float age = Mathf.Max(0f, now - player.LastMoveTime);
+        return 1f - Mathf.SmoothStep(0f, 1f,
+            Mathf.InverseLerp(LanVelocityFadeStartSeconds,
+                LanVelocityFadeEndSeconds, age));
+    }
+
     private void AdvanceHostLanAvatars(float now)
     {
         foreach (LanPlayerRecord player in lanPlayers)
@@ -864,6 +914,11 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 player.Avatar.transform.position = player.NetworkPosition;
                 player.Avatar.SetLanHostVisualPosition(
                     HostAvatarPositionAt(player, now));
+                player.Avatar.PresentLanPose(player.VelocityUnitsPerSecond *
+                    HostLanVelocityWeight(player, now),
+                    HostAvatarAimYawAt(player, now),
+                    HostAvatarAimPitchAt(player, now),
+                    player.Stance.Crouched, player.Stance.Airborne, now);
             }
     }
 
@@ -909,7 +964,14 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             shotDirection.z) * Mathf.Rad2Deg;
         player.AimPitchDegrees = -Mathf.Asin(Mathf.Clamp(
             shotDirection.y, -1f, 1f)) * Mathf.Rad2Deg;
-        player.Avatar.PresentLanPose(player.VelocityUnitsPerSecond,
+        // An accepted shot uses the authoritative aim immediately. Keep the
+        // host's visual timeline at that direction for subsequent frames.
+        player.VisualFromAimYaw = player.AimYawDegrees;
+        player.VisualToAimYaw = player.AimYawDegrees;
+        player.VisualFromAimPitch = player.AimPitchDegrees;
+        player.VisualToAimPitch = player.AimPitchDegrees;
+        player.Avatar.PresentLanPose(player.VelocityUnitsPerSecond *
+            HostLanVelocityWeight(player, Time.time),
             player.AimYawDegrees, player.AimPitchDegrees,
             player.Stance.Crouched, player.Stance.Airborne, Time.time);
         Cs2WorldAction shotAction = weapon.Slot ==
@@ -1096,7 +1158,7 @@ public sealed class Cs2LocalMatch : MonoBehaviour
         for (int i = player.RefundablePurchases.Count - 1; i >= 0; i--)
         {
             LanPurchaseEntry entry = player.RefundablePurchases[i];
-            if (entry.ItemId != itemId) continue;
+            if (entry.ItemId != itemId || entry.Used) continue;
             entry.Used = true;
             return;
         }
@@ -1293,12 +1355,10 @@ public sealed class Cs2LocalMatch : MonoBehaviour
         {
             case FirstPersonViewmodel.WeaponSlot.Primary:
                 replaced = player.PrimaryWeapon;
-                if (replaced == itemId) return false;
                 player.PrimaryWeapon = itemId;
                 break;
             case FirstPersonViewmodel.WeaponSlot.Secondary:
                 replaced = player.SecondaryWeapon;
-                if (replaced == itemId) return false;
                 player.SecondaryWeapon = itemId;
                 break;
             case FirstPersonViewmodel.WeaponSlot.Grenade:
@@ -1311,13 +1371,13 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 break;
             case FirstPersonViewmodel.WeaponSlot.Equipment:
                 replaced = player.EquipmentWeapon;
-                if (replaced == itemId) return false;
                 player.EquipmentWeapon = itemId;
                 break;
             default: return false;
         }
         if (weapon.Slot != FirstPersonViewmodel.WeaponSlot.Grenade)
         {
+            if (replaced == itemId) replaced = null;
             player.WeaponId = itemId;
             player.Avatar.SetPresentedWeapon(itemId);
             if (!string.IsNullOrEmpty(replaced))
@@ -1337,6 +1397,56 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             result.ReplacedDropId = Cs2DroppedEquipment.SpawnMany(
                 result.ReplacedDropPosition, new[] { replaced });
         }
+        return true;
+    }
+
+    /// <summary>Validate a client's held-item drop against host ownership and
+    /// create its world item before changing the authoritative loadout.</summary>
+    public bool TryLanDropWeapon(int id, string itemId,
+        out Vector3 dropPosition, out int dropId)
+    {
+        dropPosition = Vector3.zero;
+        dropId = 0;
+        LanPlayerRecord player = FindLanPlayer(id);
+        Cs2WeaponCatalog.WeaponInfo weapon;
+        if (!lanHost || player == null || player.Avatar == null ||
+            !player.Avatar.Body.IsAlive ||
+            player.Avatar.Body.Team == Cs2MatchTeam.Neutral ||
+            !Cs2WeaponCatalog.TryGet(itemId, out weapon) ||
+            weapon.Slot == FirstPersonViewmodel.WeaponSlot.Melee ||
+            !OwnsLanWeapon(player, itemId)) return false;
+
+        dropPosition = player.NetworkPosition +
+            player.Avatar.transform.forward * 0.75f;
+        dropId = Cs2DroppedEquipment.SpawnMany(dropPosition,
+            new[] { itemId }, requireUse: true, donorPeerId: id);
+        if (Cs2DroppedEquipment.FindById(dropId) == null) return false;
+
+        switch (weapon.Slot)
+        {
+            case FirstPersonViewmodel.WeaponSlot.Primary:
+                player.PrimaryWeapon = null;
+                break;
+            case FirstPersonViewmodel.WeaponSlot.Secondary:
+                player.SecondaryWeapon = null;
+                break;
+            case FirstPersonViewmodel.WeaponSlot.Grenade:
+                player.Grenades.Remove(itemId);
+                break;
+            case FirstPersonViewmodel.WeaponSlot.Equipment:
+                player.EquipmentWeapon = null;
+                break;
+        }
+        MarkLanPurchaseUsed(player, itemId);
+        if (player.WeaponId == itemId && !OwnsLanWeapon(player, itemId))
+        {
+            player.WeaponId = !string.IsNullOrEmpty(player.PrimaryWeapon)
+                ? player.PrimaryWeapon : !string.IsNullOrEmpty(player.SecondaryWeapon)
+                    ? player.SecondaryWeapon : player.Grenades.Count > 0
+                        ? player.Grenades[0] : "weapon_knife";
+            player.Avatar.SetPresentedWeapon(player.WeaponId);
+        }
+        PublishScoreboard();
         return true;
     }
 
@@ -1472,6 +1582,7 @@ public sealed class Cs2LocalMatch : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        trainingMode = GetComponent<Cs2TrainingMode>() != null;
         viewer = GetComponent<FirstPersonViewer>();
         playerController = GetComponent<CharacterController>();
         playerLayer = gameObject.layer;
@@ -1492,6 +1603,8 @@ public sealed class Cs2LocalMatch : MonoBehaviour
         localDeathView = GetComponent<Cs2LocalDeathView>();
         if (localDeathView == null)
             localDeathView = gameObject.AddComponent<Cs2LocalDeathView>();
+        if (GetComponent<Cs2PlayerOverhead>() == null)
+            gameObject.AddComponent<Cs2PlayerOverhead>();
     }
 
     private void OnEnable()
@@ -1521,6 +1634,11 @@ public sealed class Cs2LocalMatch : MonoBehaviour
     {
         if (lanClient) yield break;
         yield return null;
+        if (trainingMode)
+        {
+            BeginTraining();
+            yield break;
+        }
         Physics.SyncTransforms();
         PhaseLabel = "BUILDING BOT NAV";
         navigation = Cs2BotNavigation.Create();
@@ -1551,6 +1669,12 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             sprays.Advance(playerBody.GetInstanceID(), Time.time, StanceFor(playerBody), scopedWeapon);
         }
         RefreshShots();
+        if (trainingMode)
+        {
+            PhaseLabel = "TRAINING";
+            ClockText = "--:--";
+            return;
+        }
         if (lanClient)
         {
             if (running) phaseTime = Mathf.Max(0f, phaseTime - Time.deltaTime);
@@ -2551,6 +2675,23 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             lanAttacker.Damage += result.HealthDamage;
     }
 
+    private void BeginTraining()
+    {
+        running = true;
+        Phase = Cs2RoundPhase.Live;
+        PhaseLabel = "TRAINING";
+        ClockText = "--:--";
+        playerBody.Configure("YOU", Cs2MatchTeam.Terrorists, true);
+        playerBody.ResetVitals(Cs2Damageable.MaxHealth, 0, false);
+        if (inventory != null)
+        {
+            inventory.BeginRound(false, false);
+            inventory.TryEquipTrainingWeapon("weapon_ak47");
+        }
+        if (viewer != null) viewer.SetCombatLocked(false);
+        RefreshShots();
+    }
+
     private void OnBodyDied(Cs2Damageable body, Cs2DamageResult result)
     {
         if (!running || Phase == Cs2RoundPhase.RoundOver || body != playerBody) return;
@@ -3086,6 +3227,10 @@ public sealed class Cs2LocalMatch : MonoBehaviour
             player.VisualToPosition = position;
             player.VisualStartTime = Time.time;
             player.VisualDuration = 0f;
+            player.VisualFromAimYaw = facing.eulerAngles.y;
+            player.VisualToAimYaw = facing.eulerAngles.y;
+            player.VisualFromAimPitch = 0f;
+            player.VisualToAimPitch = 0f;
             player.Avatar.Body.SetArmor(armor, helmet);
             player.Avatar.SetPresentedWeapon(player.WeaponId);
             player.AimYawDegrees = facing.eulerAngles.y;
@@ -3194,10 +3339,13 @@ public sealed class Cs2LocalMatch : MonoBehaviour
         Cs2MatchTeam attackerTeam = result.Attacker != null
             ? result.Attacker.Team : Cs2MatchTeam.Neutral;
         if (lanHost)
+        {
+            string hostName = GetLanHostPlayerState().Name;
             LanKill?.Invoke(new Cs2LanKillEvent
             {
-                Attacker = attacker,
-                Victim = result.Victim.DisplayName,
+                Attacker = result.Attacker == playerBody ? hostName : attacker,
+                Victim = result.Victim == playerBody
+                    ? hostName : result.Victim.DisplayName,
                 WeaponId = result.WeaponId,
                 AttackerTeam = attackerTeam,
                 VictimTeam = result.Victim.Team,
@@ -3205,6 +3353,7 @@ public sealed class Cs2LocalMatch : MonoBehaviour
                 PenetratedSurface = result.PenetratedSurface,
                 ThroughSmoke = result.ThroughSmoke
             });
+        }
         if (gameUi == null || gameUi.MatchOverlays == null) return;
         bool local = result.Attacker == playerBody || result.Victim == playerBody;
         gameUi.MatchOverlays.AddKill(attacker, result.Victim.DisplayName,
@@ -3359,7 +3508,7 @@ public sealed class Cs2LocalMatch : MonoBehaviour
         return (total / 60) + ":" + (total % 60).ToString("00");
     }
 
-    private static Texture2D WeaponIcon(string weaponId)
+    internal static Texture2D WeaponIcon(string weaponId)
     {
         Cs2WeaponCatalog.WeaponInfo info;
         if (!Cs2WeaponCatalog.TryGet(weaponId, out info)) return null;

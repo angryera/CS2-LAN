@@ -97,7 +97,10 @@ public sealed class Cs2ScopeController
             return;
         }
 
-        currentSourceFov = Mathf.Lerp(fovFrom, fovTo, zoomElapsed / zoomDuration);
+        float fraction = zoomElapsed / zoomDuration;
+        if (hasProfile && profile.Style == Cs2ScopeStyle.Dot)
+            fraction = fraction * fraction * (3f - 2f * fraction);
+        currentSourceFov = Mathf.Lerp(fovFrom, fovTo, fraction);
     }
 
     public static bool MatchesBehavior(out string detail)
@@ -124,9 +127,16 @@ public sealed class Cs2ScopeController
             return false;
         }
         scope.Tick(0.01f);
-        if (scope.CurrentSourceFov <= 45f || scope.CurrentSourceFov >= 88f)
+        if (Mathf.Abs(scope.CurrentSourceFov - 88.74f) > 0.02f)
         {
-            detail = "AUG zoom ignored its 0.1s zoom-in. fov=" + scope.CurrentSourceFov.ToString("0.00");
+            detail = "AUG zoom did not ease into its 0.1s transition. fov=" +
+                scope.CurrentSourceFov.ToString("0.00");
+            return false;
+        }
+        scope.Tick(0.04f);
+        if (Mathf.Abs(scope.CurrentSourceFov - 67.5f) > 0.02f)
+        {
+            detail = "AUG zoom midpoint is not synchronized with the scope pose";
             return false;
         }
         scope.Tick(1f);
@@ -311,7 +321,7 @@ public sealed class Cs2ScopeController
 
 /// <summary>
 /// Screen-space scope overlay. Created at play time so map scenes stay untouched.
-/// The sniper mask and the rifle ring are generated here; no material or shader asset.
+/// Sniper optics use the extracted CS2 HUD mask, lens, and line-blur textures.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class Cs2Scope : MonoBehaviour
@@ -319,11 +329,16 @@ public sealed class Cs2Scope : MonoBehaviour
     private readonly Cs2ScopeController state = new Cs2ScopeController();
     private Canvas canvas;
     private RectTransform sniperRoot;
-    private RectTransform dotRoot;
-    private RectTransform sniperWindow;
+    private RectTransform sniperCircle;
+    private RectTransform sniperLens;
+    private RectTransform sniperHorizontal;
+    private RectTransform sniperVertical;
+    private RectTransform sniperHorizontalBlur;
+    private RectTransform sniperVerticalBlur;
     private RectTransform[] sniperBars;
-    private RawImage dotImage;
-    private Texture2D sniperTexture;
+    private float sniperSpread;
+    private Cs2LocalMatch match;
+    private FirstPersonViewer viewer;
     private AudioSource zoomAudio;
     private AudioClip sgZoomIn;
     private AudioClip sgZoomOut;
@@ -358,14 +373,11 @@ public sealed class Cs2Scope : MonoBehaviour
     {
         if (!Application.isPlaying || canvas == null) return;
         PlayZoomSound();
-        bool show = state.OverlayVisible;
+        UpdateViewport();
+        bool show = state.OverlayVisible && state.Style == Cs2ScopeStyle.Sniper;
         if (canvas.enabled != show) canvas.enabled = show;
         if (!show) return;
-
-        bool sniper = state.Style == Cs2ScopeStyle.Sniper;
-        if (sniperRoot.gameObject.activeSelf != sniper) sniperRoot.gameObject.SetActive(sniper);
-        if (dotRoot.gameObject.activeSelf != !sniper) dotRoot.gameObject.SetActive(!sniper);
-        if (sniper) LayoutSniper();
+        LayoutSniper();
     }
 
     private void PlayZoomSound()
@@ -389,7 +401,6 @@ public sealed class Cs2Scope : MonoBehaviour
     private void OnDestroy()
     {
         Cs2AudioSettings.VolumesChanged -= RefreshZoomVolume;
-        DestroyTexture(sniperTexture);
     }
 
     private void RefreshZoomVolume()
@@ -400,8 +411,9 @@ public sealed class Cs2Scope : MonoBehaviour
 
     private void BuildOverlay()
     {
-        sniperTexture = BuildSniperScope(1024);
-        Texture2D officialDot = Resources.Load<Texture2D>("Scopes/scope_dot");
+        Texture2D circle = Resources.Load<Texture2D>("Scopes/scope_circle");
+        Texture2D lens = Resources.Load<Texture2D>("Scopes/scope_lens");
+        Texture2D lineBlur = Resources.Load<Texture2D>("Scopes/scope_line_blur");
         zoomAudio = gameObject.AddComponent<AudioSource>();
         zoomAudio.playOnAwake = false;
         zoomAudio.spatialBlend = 0f;
@@ -426,17 +438,23 @@ public sealed class Cs2Scope : MonoBehaviour
         RectTransform root = canvasObject.GetComponent<RectTransform>();
         sniperRoot = NewRect("Sniper scope", root);
         Stretch(sniperRoot);
+        sniperLens = NewRawImage("Scope lens", sniperRoot, lens,
+            new Color(1f, 1f, 1f, 200f / 255f)).rectTransform;
+        sniperHorizontal = NewImage("Scope horizontal line", sniperRoot,
+            null, Color.black).rectTransform;
+        sniperVertical = NewImage("Scope vertical line", sniperRoot,
+            null, Color.black).rectTransform;
+        sniperHorizontalBlur = NewRawImage("Scope horizontal blur", sniperRoot,
+            lineBlur, Color.black).rectTransform;
+        sniperHorizontalBlur.localEulerAngles = new Vector3(0f, 0f, 90f);
+        sniperVerticalBlur = NewRawImage("Scope vertical blur", sniperRoot,
+            lineBlur, Color.black).rectTransform;
         sniperBars = new RectTransform[4];
         for (int i = 0; i < 4; i++)
             sniperBars[i] = NewImage("Scope mask " + i, sniperRoot, null, Color.black).rectTransform;
-        sniperWindow = NewRawImage("Scope glass", sniperRoot, sniperTexture, Color.white).rectTransform;
+        sniperCircle = NewRawImage("Scope circular mask", sniperRoot,
+            circle, Color.white).rectTransform;
 
-        dotRoot = NewRect("Dot scope", root);
-        Stretch(dotRoot);
-        // scope.vmat is additive, intensity 6, using the white dot texture. No tint.
-        dotImage = NewRawImage("Scope dot", dotRoot, officialDot, Color.white);
-        dotImage.rectTransform.sizeDelta = new Vector2(96f, 96f);
-        dotRoot.gameObject.SetActive(false);
     }
 
     private void LayoutSniper()
@@ -445,16 +463,69 @@ public sealed class Cs2Scope : MonoBehaviour
         float width = area.width;
         float height = area.height;
         if (width < 2f || height < 2f) return;
-        float diameter = Mathf.Min(height * 0.78f, width * 0.62f);
-        float cover = Mathf.Max(0f, diameter - 4f);
-        float side = Mathf.Max(0f, (width - cover) * 0.5f);
-        float vert = Mathf.Max(0f, (height - cover) * 0.5f);
+        // The source scope leaves one fourteenth of screen height at each
+        // edge. Inaccuracy slightly closes that opening and blurs the lines.
+        float excess = ScopedInaccuracy();
+        float blend = 1f - Mathf.Exp(-19f * Mathf.Max(0f, Time.unscaledDeltaTime));
+        sniperSpread = Mathf.Lerp(sniperSpread, excess, blend);
+        float blurInset = Mathf.Min(0.22f, sniperSpread * (0.4f / 30f) * 0.04f);
+        float diameter = Mathf.Min(height * (6f / 7f - blurInset), width);
+        float side = Mathf.Max(0f, (width - diameter) * 0.5f);
+        float vert = Mathf.Max(0f, (height - diameter) * 0.5f);
+        Place(sniperLens, 0f, 0f, diameter, diameter);
+        float blurWidth = Mathf.Pow(sniperSpread, 0.75f) * height / 640f;
+        bool blurred = blurWidth > 1.5f;
+        sniperHorizontal.gameObject.SetActive(!blurred);
+        sniperVertical.gameObject.SetActive(!blurred);
+        sniperHorizontalBlur.gameObject.SetActive(blurred);
+        sniperVerticalBlur.gameObject.SetActive(blurred);
+        Place(sniperHorizontal, 0f, 0f, width, 1f);
+        Place(sniperVertical, 0f, 0f, 1f, height);
+        if (blurred)
+        {
+            float alpha = Mathf.Clamp(Mathf.Sqrt(1.8f /
+                Mathf.Max(1.8f, Mathf.Pow(sniperSpread, 0.75f))), 0.55f, 1f);
+            sniperHorizontalBlur.GetComponent<RawImage>().color =
+                new Color(0f, 0f, 0f, alpha);
+            sniperVerticalBlur.GetComponent<RawImage>().color =
+                new Color(0f, 0f, 0f, alpha);
+            Place(sniperHorizontalBlur, 0f, 0f, blurWidth * 2f, width);
+            Place(sniperVerticalBlur, 0f, 0f, blurWidth * 2f, height);
+        }
         Place(sniperBars[0], -width * 0.5f + side * 0.5f, 0f, side, height);
         Place(sniperBars[1], width * 0.5f - side * 0.5f, 0f, side, height);
         Place(sniperBars[2], 0f, height * 0.5f - vert * 0.5f, width, vert);
         Place(sniperBars[3], 0f, -height * 0.5f + vert * 0.5f, width, vert);
-        Place(sniperWindow, 0f, 0f, diameter, diameter);
-        sniperWindow.SetAsLastSibling();
+        Place(sniperCircle, 0f, 0f, diameter, diameter);
+    }
+
+    private float ScopedInaccuracy()
+    {
+        if (match == null) match = GetComponent<Cs2LocalMatch>();
+        if (match == null) return 0f;
+        Cs2ShotAccuracySnapshot accuracy;
+        Cs2RecoilWeapon weapon;
+        if (!match.TryReadCrosshairAccuracy(state.WeaponId, out accuracy) ||
+            !Cs2WeaponRecoilTable.TryGet(state.WeaponId, out weapon)) return 0f;
+        float excess = Mathf.Max(0f, accuracy.Inaccuracy + accuracy.Spread -
+            weapon.Stand(1) - weapon.Spread(1));
+        float fov = Mathf.Max(25f, state.CurrentSourceFov);
+        return Mathf.Min(100f, excess * 320f /
+            Mathf.Tan(fov * Mathf.Deg2Rad * 0.5f));
+    }
+
+    private void UpdateViewport()
+    {
+        if (viewer == null) viewer = GetComponent<FirstPersonViewer>();
+        Camera camera = viewer != null ? viewer.ViewCamera : null;
+        if (camera == null) return;
+        Rect pixels = camera.pixelRect;
+        Vector2 min = new Vector2(pixels.xMin / Mathf.Max(1f, Screen.width),
+            pixels.yMin / Mathf.Max(1f, Screen.height));
+        Vector2 max = new Vector2(pixels.xMax / Mathf.Max(1f, Screen.width),
+            pixels.yMax / Mathf.Max(1f, Screen.height));
+        sniperRoot.anchorMin = min;
+        sniperRoot.anchorMax = max;
     }
 
     private static void Place(RectTransform rect, float x, float y, float width, float height)
@@ -503,67 +574,4 @@ public sealed class Cs2Scope : MonoBehaviour
         return image;
     }
 
-    // panorama/images/hud/scope/scope_lens_tga.vtex_c is the real sniper plate,
-    // but it lives in pak01_118.vpk, which is not in the local archives.
-    private static Texture2D BuildSniperScope(int size)
-    {
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        texture.name = "CS2 sniper scope";
-        texture.wrapMode = TextureWrapMode.Clamp;
-        texture.filterMode = FilterMode.Bilinear;
-        Color32[] pixels = new Color32[size * size];
-        float center = (size - 1) * 0.5f;
-        float radius = size * 0.5f - 2.5f;
-        float gap = size * 0.014f;
-        float reach = radius - 6f;
-        float step = size * 0.07f;
-        float line = 2.4f;
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                float dx = x - center;
-                float dy = y - center;
-                float dist = Mathf.Sqrt(dx * dx + dy * dy);
-                byte alpha = 0;
-                if (dist >= radius)
-                    alpha = 255;
-                else if (dist >= radius - 1.5f)
-                    alpha = (byte)(Mathf.Clamp01((dist - (radius - 1.5f)) / 1.5f) * 255f);
-                else
-                {
-                    float ax = Mathf.Abs(dx);
-                    float ay = Mathf.Abs(dy);
-                    bool cross = (ay <= line && ax >= gap && ax <= reach) ||
-                        (ax <= line && ay >= gap && ay <= reach);
-                    if (cross || RangeTick(ax, ay, gap, reach, step, line) ||
-                        RangeTick(ay, ax, gap, reach, step, line))
-                        alpha = 255;
-                }
-                pixels[y * size + x] = new Color32(0, 0, 0, alpha);
-            }
-        }
-        texture.SetPixels32(pixels);
-        texture.Apply(false, true);
-        return texture;
-    }
-
-    private static bool RangeTick(float along, float across, float gap, float reach,
-        float step, float line)
-    {
-        if (along < gap + step * 0.5f || along > reach || across <= line) return false;
-        float n = Mathf.Round((along - gap) / step);
-        if (n < 1f) return false;
-        float at = gap + n * step;
-        if (Mathf.Abs(along - at) > 1.8f) return false;
-        float length = Mathf.Repeat(n, 4f) < 0.5f ? step * 0.42f : step * 0.22f;
-        return across <= length;
-    }
-
-    private static void DestroyTexture(Texture2D texture)
-    {
-        if (texture == null) return;
-        if (Application.isPlaying) Destroy(texture);
-        else DestroyImmediate(texture);
-    }
 }

@@ -11,6 +11,7 @@ using UnityEngine.SceneManagement;
 public sealed class Cs2SceneFlow : MonoBehaviour
 {
     public const string MainMenuScene = "MainMenu";
+    public const string TrainingScene = "training_range";
 
     private static Cs2SceneFlow instance;
     private Cs2LoadingScreen loadingScreen;
@@ -48,7 +49,8 @@ public sealed class Cs2SceneFlow : MonoBehaviour
 
     public static bool Play(string scene)
     {
-        if (IsLoading || !IsPlayableMap(scene)) return false;
+        if (IsLoading || (!IsPlayableMap(scene) &&
+            !(scene == TrainingScene && Application.CanStreamedLevelBeLoaded(scene)))) return false;
         ClearPendingSession();
         LeaveCurrentSession();
         return BeginLoad(scene, "Loading " + MapLabel(scene) + "...");
@@ -221,6 +223,7 @@ public sealed class Cs2SceneFlow : MonoBehaviour
 
     private static string MapLabel(string scene)
     {
+        if (scene == TrainingScene) return "Training Range";
         if (scene == "fy_2000") return "$2000$";
         if (scene == "de_dust2") return "Dust II";
         if (scene == "de_inferno") return "Inferno";

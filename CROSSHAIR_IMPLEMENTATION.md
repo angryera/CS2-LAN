@@ -51,7 +51,8 @@ movement, recoil, ammunition, or the spray book.
 
 Weapon policies are category and state based: melee, utility, reload, the
 viewer's no-clip flight sprint, and scoped use are configurable. The normal
-crosshair always hides when an actual scope overlay is visible to avoid two
+crosshair always hides for the four sniper rifles, even when unzoomed, and when
+an actual scope overlay is visible to avoid two
 reticles. It also hides while spectating, dead, or in blocking menus. On-foot
 Shift is a walk modifier, so it is not treated as sprinting.
 

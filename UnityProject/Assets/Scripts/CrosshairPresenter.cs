@@ -127,6 +127,10 @@ public sealed class CrosshairPresenter : MonoBehaviour
                 match.PlayerBody != null && !match.PlayerBody.IsAlive) ||
             string.IsNullOrEmpty(weaponId)) return false;
 
+        // CS2 sniper rifles have no hip-fire crosshair, including during the
+        // brief unzoom after a shot. Rifle dot scopes keep the normal crosshair.
+        if (Cs2WeaponZoomTable.IsSniper(weaponId)) return false;
+
         if (scope == null) scope = GetComponent<Cs2Scope>();
         // An active scope overlay is always authoritative: drawing both would
         // produce duplicate reticles even if the user's preference says show.

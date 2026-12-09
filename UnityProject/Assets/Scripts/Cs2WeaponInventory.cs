@@ -227,11 +227,102 @@ public sealed class Cs2WeaponInventory : MonoBehaviour
         return true;
     }
 
+    /// <summary>Drop the item currently in hand. A LAN client waits for the
+    /// host to validate ownership before changing its local inventory.</summary>
+    public bool TryDropActiveWeapon()
+    {
+        Cs2Damageable body = GetComponent<Cs2Damageable>();
+        if (body == null || !body.IsAlive ||
+            body.Team == Cs2MatchTeam.Neutral) return false;
+        if (viewmodel == null) viewmodel = GetComponent<FirstPersonViewmodel>();
+        if (viewmodel == null || viewmodel.IsConsumableUsePending) return false;
+        string itemId = viewmodel.ActiveWeaponId;
+        Cs2WeaponCatalog.WeaponInfo weapon;
+        if (!Cs2WeaponCatalog.TryGet(itemId, out weapon) ||
+            weapon.Slot == FirstPersonViewmodel.WeaponSlot.Melee ||
+            !IsOwned(itemId)) return false;
+
+        Cs2LanSession lan = Cs2LanSession.Instance;
+        if (lan != null && lan.IsClient)
+            return lan.RequestWeaponDrop(itemId);
+
+        Vector3 position = transform.position + transform.forward * 0.75f;
+        int dropId = Cs2DroppedEquipment.SpawnMany(position,
+            new[] { itemId }, requireUse: true,
+            donorPeerId: lan != null && lan.IsHost ? 0 : -1);
+        if (Cs2DroppedEquipment.FindById(dropId) == null) return false;
+        if (!RemoveCarriedWeapon(itemId))
+        {
+            Cs2DroppedEquipment.ConsumeById(dropId);
+            return false;
+        }
+        if (lan != null && lan.IsHost)
+            lan.BroadcastEquipmentDrop(position, itemId, dropId, true, 0);
+        return true;
+    }
+
+    public bool ApplyLanDrop(string itemId)
+    {
+        Cs2LanSession lan = Cs2LanSession.Instance;
+        return lan != null && lan.IsClient && RemoveCarriedWeapon(itemId);
+    }
+
+    private bool RemoveCarriedWeapon(string itemId)
+    {
+        Cs2WeaponCatalog.WeaponInfo weapon;
+        if (!Cs2WeaponCatalog.TryGet(itemId, out weapon) ||
+            weapon.Slot == FirstPersonViewmodel.WeaponSlot.Melee) return false;
+        int slot = (int)weapon.Slot;
+        if (weapon.Slot == FirstPersonViewmodel.WeaponSlot.Grenade)
+        {
+            if (!grenades.Contains(itemId)) return false;
+            if (itemId == "weapon_flashbang" && flashbangCount > 1)
+                flashbangCount--;
+            else
+            {
+                grenades.Remove(itemId);
+                if (itemId == "weapon_flashbang") flashbangCount = 0;
+            }
+            if (loadout[slot] == itemId && !grenades.Contains(itemId))
+            {
+                grenadeIndex = grenades.Count > 0
+                    ? Mathf.Clamp(grenadeIndex, 0, grenades.Count - 1) : -1;
+                loadout[slot] = grenadeIndex >= 0 ? grenades[grenadeIndex] : null;
+            }
+        }
+        else
+        {
+            if (loadout[slot] != itemId) return false;
+            loadout[slot] = null;
+            if (weapon.Slot == FirstPersonViewmodel.WeaponSlot.Secondary)
+                secondaryPurchased = false;
+        }
+
+        MarkLatestPurchaseUsed(itemId);
+        if (viewmodel != null && viewmodel.ActiveWeaponId == itemId)
+        {
+            viewmodel.ResetAfterDrop();
+            if (!IsOwned(itemId) &&
+                (loadout[(int)FirstPersonViewmodel.WeaponSlot.Grenade] == null ||
+                 !TryEquipSlot(FirstPersonViewmodel.WeaponSlot.Grenade)))
+                EquipFallbackAfterRefund();
+        }
+        InventoryChanged?.Invoke();
+        return true;
+    }
+
     /// <summary>Acquire a weapon from the world without spending money or
     /// changing buy limits. Enemy weapons are valid if their model is present.</summary>
     public bool TryPickupWorldItem(string itemId)
     {
         return PickupWorldItem(itemId, true);
+    }
+
+    /// <summary>Free range loadout change without dropping the replaced weapon.</summary>
+    public bool TryEquipTrainingWeapon(string itemId)
+    {
+        return GetComponent<Cs2TrainingMode>() != null &&
+            PickupWorldItem(itemId, false);
     }
 
     public bool ApplyLanPickup(string itemId)
@@ -275,8 +366,8 @@ public sealed class Cs2WeaponInventory : MonoBehaviour
         else
         {
             replaced = loadout[slot];
-            if (replaced == itemId ||
-                !viewmodel.EquipWeapon(itemId)) return false;
+            if (!viewmodel.EquipWeapon(itemId)) return false;
+            if (replaced == itemId) replaced = null;
             loadout[slot] = itemId;
             if (weapon.Slot == FirstPersonViewmodel.WeaponSlot.Secondary)
                 secondaryPurchased = itemId != (isCounterTerrorist
@@ -876,7 +967,7 @@ public sealed class Cs2WeaponInventory : MonoBehaviour
         for (int i = refundablePurchases.Count - 1; i >= 0; i--)
         {
             PurchaseEntry entry = refundablePurchases[i];
-            if (entry.ItemId != itemId) continue;
+            if (entry.ItemId != itemId || entry.Used) continue;
             entry.Used = true;
             return;
         }

@@ -236,9 +236,48 @@ public sealed class Cs2LanBuySocketPlayProbe : MonoBehaviour
             Check(Cs2DroppedEquipment.FindById(donatedDropId) == null &&
                 match.GetLanPlayerState(0).Money == startingMoney - akPrice,
                 "pickup failed to consume once or charged twice");
+            Send(27, writer => WriteString(writer, "weapon_ak47"));
+            yield return Expect(22);
+            int heldDropId;
+            using (BinaryReader heldDropPacket = Reader(packet))
+            {
+                Check(heldDropPacket.ReadByte() == 22,
+                    "held weapon drop packet missing");
+                heldDropPacket.ReadSingle(); heldDropPacket.ReadSingle();
+                heldDropPacket.ReadSingle();
+                Check(ReadString(heldDropPacket) == "weapon_ak47",
+                    "held weapon drop item mismatch");
+                heldDropId = heldDropPacket.ReadInt32();
+                Check(heldDropId > 0 && heldDropPacket.ReadBoolean() &&
+                    heldDropPacket.ReadInt32() == 1,
+                    "held weapon drop was not owner-gated");
+            }
+            yield return Expect(28);
+            using (BinaryReader heldDropGrant = Reader(packet))
+                Check(heldDropGrant.ReadByte() == 28 &&
+                    ReadString(heldDropGrant) == "weapon_ak47",
+                    "held weapon drop grant mismatch");
+            Cs2DroppedEquipment heldDrop =
+                Cs2DroppedEquipment.FindById(heldDropId);
+            Check(heldDrop != null &&
+                match.GetLanPlayerState(0).WeaponId != "weapon_ak47",
+                "host kept the dropped rifle in the player inventory");
+            Rigidbody heldDropBody = heldDrop.GetComponent<Rigidbody>();
+            if (heldDropBody != null) heldDropBody.isKinematic = true;
+            heldDrop.transform.position = match.GetLanPlayerState(0).Position +
+                Vector3.up * 0.8f;
+            yield return new WaitForSeconds(0.65f);
+            Send(23, writer => writer.Write(heldDropId));
+            yield return Expect(25);
+            yield return Expect(24);
+            using (BinaryReader repickup = Reader(packet))
+                Check(repickup.ReadByte() == 24 &&
+                    ReadString(repickup) == "weapon_ak47" &&
+                    repickup.ReadInt32() == heldDropId,
+                    "manually dropped rifle could not be picked up");
             Debug.Log("CS2 LAN buy socket probe PASS: " + assertions +
                 " assertions; real TCP handshake, team gate, buy, rebuy, " +
-                "autobuy, single/full refund, donation and pickup grants.");
+                "autobuy, single/full refund, donation, drop and pickup grants.");
             Finish(0);
         }
         finally

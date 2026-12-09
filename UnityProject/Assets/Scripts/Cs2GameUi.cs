@@ -301,6 +301,8 @@ public sealed class Cs2GameUi : MonoBehaviour
         teamSelect.SetOpen(false);
         lanMenu.SetOpen(false);
         scoreboard.SetOpen(false);
+        Cs2LanSession session = Cs2LanSession.Instance;
+        mapSelector.IncludeTraining = session == null || !session.IsLanActive;
         mapSelector.SetOpen(true);
         viewer.SetUiInputBlocked(true);
     }
@@ -364,6 +366,8 @@ public sealed class Cs2GameUi : MonoBehaviour
         }
         Cs2LanSession session = Cs2LanSession.Instance;
         if (session != null && session.IsClient) return;
+        if (session != null && session.IsHost &&
+            sceneName == Cs2SceneFlow.TrainingScene) return;
         if (Cs2SceneFlow.IsLoading) return;
         if (session != null && session.IsHost)
         {

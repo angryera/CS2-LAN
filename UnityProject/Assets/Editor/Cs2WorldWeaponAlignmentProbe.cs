@@ -17,6 +17,8 @@ public static class Cs2WorldWeaponAlignmentProbe
         { "weapon_m4a1", "weapon_ak47" };
     private static readonly string[] FireMotionWeapons =
         { "weapon_m4a1", "weapon_ak47", "weapon_glock" };
+    private static readonly string[] WeaponsWithoutCrouchHold =
+        { "weapon_m4a1", "weapon_awp", "weapon_deagle" };
     private static readonly float[] EquipTimingSeconds =
         { 0.056f, 0.15f, 0.25f };
     private const float MaximumGripError = 0.04f;
@@ -54,6 +56,9 @@ public static class Cs2WorldWeaponAlignmentProbe
                 foreach (string weapon in FireMotionWeapons)
                     checkedPoses += VerifyFireMotion(agent, weapon,
                         failures);
+                foreach (string weapon in WeaponsWithoutCrouchHold)
+                    checkedPoses += VerifyCrouchedWeaponHold(agent, weapon,
+                        failures);
             }
 
             if (failures.Count > 0)
@@ -63,7 +68,8 @@ public static class Cs2WorldWeaponAlignmentProbe
                     string.Join("\n", failures.ToArray()));
             Debug.Log("CS2 Viewer: world weapon alignment passed " +
                 checkedPoses + " poses on Leet and SAS with AK-47, Glock-18, " +
-                "HE grenade, M4/AK equip timing, and firearm recoil.");
+                "HE grenade, M4/AWP/Deagle crouch holds, M4/AK equip timing, " +
+                "and firearm recoil.");
             if (Application.isBatchMode) EditorApplication.Exit(0);
         }
         catch (Exception error)
@@ -197,6 +203,73 @@ public static class Cs2WorldWeaponAlignmentProbe
                 count += CheckStanceTransition(agent, weaponId, controller,
                     model, grip, socket, mount,
                     Cs2WorldAction.Reload, failures);
+            }
+            return count;
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(avatar);
+        }
+    }
+
+    private static int VerifyCrouchedWeaponHold(string agent,
+        string weaponId, List<string> failures)
+    {
+        string resource = "Agents/Animated/" + agent + "/animated";
+        GameObject prefab = Resources.Load<GameObject>(resource);
+        Require(prefab != null, "Missing animated agent " + resource);
+        Dictionary<string, AnimationClip> clips =
+            Cs2ThirdPersonAnimationProbe.ClipDictionary(
+                Resources.LoadAll<AnimationClip>(resource));
+        GameObject avatar = new GameObject(agent + " " + weaponId +
+            " crouch hold alignment");
+        try
+        {
+            GameObject instance = UnityEngine.Object.Instantiate(
+                prefab, avatar.transform, false);
+            instance.transform.localScale = Vector3.one * 0.92f;
+            Transform model = instance.transform;
+            Transform socket = Cs2ThirdPersonAnimationProbe.FindBone(model,
+                "wpn");
+            Transform grip = Cs2ThirdPersonAnimationProbe.FindBone(model,
+                "hand_R");
+            Require(socket != null && grip != null,
+                agent + " " + weaponId + " lacks a socket or right hand");
+            Cs2WeaponCatalog.WeaponInfo definition;
+            Require(Cs2WeaponCatalog.TryGet(weaponId, out definition),
+                "Missing weapon catalog entry " + weaponId);
+            string expectedHold = "idle_" + definition.ResourceKey;
+            Require(clips.ContainsKey(expectedHold),
+                agent + " " + weaponId + " lacks " + expectedHold);
+            Cs2WorldAnimation controller = new Cs2WorldAnimation(model, clips);
+            controller.SetWeapon(weaponId,
+                definition.Slot == FirstPersonViewmodel.WeaponSlot.Secondary,
+                definition.ReloadSeconds);
+            GameObject held = Cs2ThirdPersonAnimationProbe.AttachWeapon(
+                model, weaponId);
+            Transform mount = Cs2ThirdPersonAnimationProbe.FindBone(
+                held.transform, "weapon");
+            Require(mount != null, weaponId + " has no weapon mount");
+            Renderer[] renderers = held.GetComponentsInChildren<Renderer>(true);
+            Require(renderers.Length > 0,
+                weaponId + " has no visible renderer");
+
+            int count = 0;
+            Vector3[] velocities = { Vector3.zero, Vector3.forward * 1.8f };
+            foreach (Vector3 velocity in velocities)
+            {
+                string label = velocity.sqrMagnitude > 0f
+                    ? "crouch walk hold" : "crouch idle hold";
+                count += CheckPose(agent, weaponId, label, controller,
+                    model, clips, grip, socket, mount, renderers,
+                    velocity, true, 0f, 0f, Cs2WorldAction.None, 20,
+                    failures);
+                Require(controller.WeaponPoseName == expectedHold &&
+                    controller.WeaponHoldWeight > 0.95f,
+                    agent + " " + weaponId + " " + label +
+                    " lost its weapon-specific hold (source=" +
+                    controller.WeaponPoseName + ", weight=" +
+                    controller.WeaponHoldWeight.ToString("F3") + ")");
             }
             return count;
         }

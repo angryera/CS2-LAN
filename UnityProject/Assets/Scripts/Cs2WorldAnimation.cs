@@ -10,6 +10,16 @@ using UnityEngine;
 /// </summary>
 public sealed class Cs2WorldAnimation
 {
+    private struct TurnPose
+    {
+        public AnimationClip Standing;
+        public AnimationClip Crouched;
+        public float Phase;
+        public float Weight;
+        public float Degrees;
+        public int Direction;
+    }
+
     private static readonly string[] Directions =
         { "n", "ne", "e", "se", "s", "sw", "w", "nw" };
     private static Dictionary<string, string> sourcePaths;
@@ -43,6 +53,18 @@ public sealed class Cs2WorldAnimation
     private readonly AnimationClip[] inair = new AnimationClip[8];
     private readonly AnimationClip[] crouchJump = new AnimationClip[8];
     private readonly AnimationClip[] crouchInair = new AnimationClip[8];
+    private AnimationClip turnLeft90;
+    private AnimationClip turnLeft180;
+    private AnimationClip turnRight90;
+    private AnimationClip turnRight180;
+    private AnimationClip crouchTurnLeft90;
+    private AnimationClip crouchTurnLeft180;
+    private AnimationClip crouchTurnRight90;
+    private AnimationClip crouchTurnRight180;
+    private AnimationClip jumpStand;
+    private AnimationClip inairStand;
+    private AnimationClip crouchJumpStand;
+    private AnimationClip crouchInairStand;
     private AnimationClip idle;
     private AnimationClip crouchIdle;
     private AnimationClip fire;
@@ -51,9 +73,13 @@ public sealed class Cs2WorldAnimation
     private AnimationClip reload;
     private AnimationClip crouchReload;
     private AnimationClip equip;
+    private AnimationClip crouchEquip;
     private AnimationClip grenadePrime;
+    private AnimationClip crouchGrenadePrime;
     private AnimationClip grenadeThrow;
+    private AnimationClip crouchGrenadeThrow;
     private AnimationClip grenadeThrowUnderhand;
+    private AnimationClip crouchGrenadeThrowUnderhand;
     private AnimationClip knifeAttack;
     private AnimationClip crouchKnifeAttack;
     private AnimationClip knifeHeavyAttack;
@@ -62,17 +88,34 @@ public sealed class Cs2WorldAnimation
     private string family;
     private float reloadSeconds;
     private float phase;
+    private float idleSeconds;
     private float stance;
     private float presentedSpeed;
     private float airborneSeconds;
+    private float descendingAirborneSeconds;
     private float landingSeconds;
     private bool wasAirborne;
+    private bool hasEvaluatedPose;
     private bool jumpedAtTakeoff;
+    private bool crouchRequested;
+    private Cs2WorldAction lockedAction;
+    private AnimationClip lockedActionClip;
+    private uint lockedActionSequence;
+    private float previousActionElapsed;
+    private bool hasLockedAction;
+    private bool hasBodyYaw;
+    private float previousBodyYaw;
+    private TurnPose activeTurn;
+    private TurnPose fadingTurn;
     private float totalWeight;
 
     public float Speed => presentedSpeed;
+    public bool AnimateIdle { get; set; }
     public float CrouchWeight => stance;
     public float LocomotionPhase => phase;
+    public string TurnClipName => activeTurn.Standing != null &&
+        activeTurn.Weight > 0.0001f
+            ? clipNames[activeTurn.Standing] : null;
     public float ActionWeight { get; private set; }
     public float WeaponHoldWeight { get; private set; }
     public string WeaponPoseName => hold != null ? clipNames[hold] :
@@ -139,6 +182,9 @@ public sealed class Cs2WorldAnimation
             definition.Slot == FirstPersonViewmodel.WeaponSlot.Grenade;
         string nextFamily = knife ? "knife" : pistol ? "pistol" : "rifle";
         if (id == weaponId && family == nextFamily) return;
+        bool hadWeapon = weaponId != null;
+        string previousTurnFamily = family == "pistol" ? "pistol" : "rifle";
+        string nextTurnFamily = nextFamily == "pistol" ? "pistol" : "rifle";
         weaponId = id;
         family = nextFamily;
         reloadSeconds = Mathf.Max(0.1f, gameplayReloadSeconds);
@@ -155,6 +201,19 @@ public sealed class Cs2WorldAnimation
             crouchJump[i] = Get("jump_crouch_" + suffix);
             crouchInair[i] = Get("inair_crouch_" + suffix);
         }
+        jumpStand = Get("jump_stand_" + family);
+        inairStand = Get("inair_stand_" + family);
+        crouchJumpStand = Get("jump_crouch_stand_" + family);
+        crouchInairStand = Get("inair_crouch_stand_" + family);
+        string turnFamily = family == "pistol" ? "pistol" : "rifle";
+        turnLeft90 = Get("turn_left_loop_90_" + turnFamily);
+        turnLeft180 = Get("turn_left_loop_180_" + turnFamily);
+        turnRight90 = Get("turn_right_loop_90_" + turnFamily);
+        turnRight180 = Get("turn_right_loop_180_" + turnFamily);
+        crouchTurnLeft90 = Get("turn_left_loop_90_crouch_" + turnFamily);
+        crouchTurnLeft180 = Get("turn_left_loop_180_crouch_" + turnFamily);
+        crouchTurnRight90 = Get("turn_right_loop_90_crouch_" + turnFamily);
+        crouchTurnRight180 = Get("turn_right_loop_180_crouch_" + turnFamily);
         // The knife has its own grounded bank. Its world graph shares the
         // airborne locomotion bank with firearm poses, then changes the hold.
         if (knife)
@@ -167,6 +226,10 @@ public sealed class Cs2WorldAnimation
                 crouchJump[i] = Get("jump_crouch_" + suffix);
                 crouchInair[i] = Get("inair_crouch_" + suffix);
             }
+            jumpStand = Get("jump_stand_rifle");
+            inairStand = Get("inair_stand_rifle");
+            crouchJumpStand = Get("jump_crouch_stand_rifle");
+            crouchInairStand = Get("inair_crouch_stand_rifle");
         }
         // The original ten-clip import used these shortened names.
         if (walk[0] == null) walk[0] = Get("walk_" + family);
@@ -177,9 +240,13 @@ public sealed class Cs2WorldAnimation
         reload = null;
         crouchReload = null;
         equip = null;
+        crouchEquip = null;
         grenadePrime = null;
+        crouchGrenadePrime = null;
         grenadeThrow = null;
+        crouchGrenadeThrow = null;
         grenadeThrowUnderhand = null;
+        crouchGrenadeThrowUnderhand = null;
         knifeAttack = null;
         crouchKnifeAttack = null;
         knifeHeavyAttack = null;
@@ -199,16 +266,19 @@ public sealed class Cs2WorldAnimation
             reload = Get("reload_" + key);
             crouchReload = Get("reload_crouch_" + key);
             equip = Get("draw_" + key);
+            crouchEquip = Get("draw_crouch_" + key);
         }
         if (id == "weapon_ak47")
         {
             crouchHold = crouchHold ?? Get("idle_crouch_ak");
             crouchReload = crouchReload ?? Get("reload_crouch_ak");
+            crouchEquip = crouchEquip ?? Get("draw_crouch_ak");
         }
         else if (id == "weapon_glock")
         {
             crouchHold = crouchHold ?? Get("idle_crouch_glock");
             crouchReload = crouchReload ?? Get("reload_crouch_glock");
+            crouchEquip = crouchEquip ?? Get("draw_crouch_glock");
         }
         if (knife)
         {
@@ -223,21 +293,41 @@ public sealed class Cs2WorldAnimation
         {
             fire = null;
             grenadePrime = Get("pullpin_grenade");
+            crouchGrenadePrime = Get("pullpin_crouch_grenade");
             grenadeThrow = Get("throw_overhand_grenade");
+            crouchGrenadeThrow = Get("crouch_throw_far_grenade");
             grenadeThrowUnderhand = Get("throw_underhand_grenade");
+            crouchGrenadeThrowUnderhand = Get("crouch_throw_near_grenade");
+        }
+        ClearActionLock();
+        if (!hadWeapon)
+            ClearTurnState();
+        else if (previousTurnFamily != nextTurnFamily)
+        {
+            // A new turn bank must follow the new weapon family, but the old
+            // foot pose can fade out instead of snapping straight to idle.
+            if (activeTurn.Weight > fadingTurn.Weight)
+                fadingTurn = activeTurn;
+            activeTurn = default(TurnPose);
         }
         CacheReferencePelvisPoses();
     }
 
-    public void Reset()
+    public void Reset(float idleStartSeconds = 0f)
     {
         phase = 0f;
+        idleSeconds = idleStartSeconds;
         stance = 0f;
         presentedSpeed = 0f;
         airborneSeconds = 0f;
+        descendingAirborneSeconds = 0f;
         landingSeconds = 0f;
         wasAirborne = false;
+        hasEvaluatedPose = false;
         jumpedAtTakeoff = false;
+        crouchRequested = false;
+        ClearActionLock();
+        ClearTurnState();
         ActionWeight = 0f;
         WeaponHoldWeight = 0f;
         BaseClipName = null;
@@ -251,11 +341,25 @@ public sealed class Cs2WorldAnimation
         presentedSpeed = new Vector2(worldVelocity.x,
             worldVelocity.z).magnitude;
         stance = crouched ? 1f : 0f;
+        crouchRequested = crouched;
     }
 
     public float ActionDuration(Cs2WorldAction action)
     {
-        AnimationClip clip = ResolveAction(action);
+        return DurationOf(action, ActionClip(action));
+    }
+
+    public float ActionDuration(Cs2WorldAction action, uint actionSequence,
+        bool crouched)
+    {
+        AnimationClip clip = hasLockedAction && lockedAction == action &&
+            lockedActionSequence == actionSequence
+                ? lockedActionClip : ResolveAction(action, crouched);
+        return DurationOf(action, clip);
+    }
+
+    private float DurationOf(Cs2WorldAction action, AnimationClip clip)
+    {
         if (clip == null) return 0f;
         // First-person pullpin holds the last source pose while the button is
         // held. The ordered Throw/None action ends this state.
@@ -266,13 +370,16 @@ public sealed class Cs2WorldAnimation
 
     public void Evaluate(Vector3 worldVelocity, float aimYaw, float aimPitch,
         bool crouched, bool airborne, Cs2WorldAction action,
-        float actionElapsed, float deltaTime)
+        float actionElapsed, float deltaTime, uint actionSequence = 0)
     {
         float dt = Mathf.Max(0f, deltaTime);
+        if (AnimateIdle) idleSeconds += dt;
         float targetSpeed = new Vector2(worldVelocity.x, worldVelocity.z).magnitude;
         presentedSpeed = Mathf.Lerp(presentedSpeed, targetSpeed,
             1f - Mathf.Exp(-12f * dt));
+        crouchRequested = crouched;
         stance = Mathf.MoveTowards(stance, crouched ? 1f : 0f, dt * 6f);
+        UpdateActionLock(action, actionElapsed, actionSequence);
         Vector3 localVelocity = root.parent != null
             ? root.parent.InverseTransformDirection(worldVelocity) : worldVelocity;
         float directionAngle = Mathf.Repeat(
@@ -285,18 +392,24 @@ public sealed class Cs2WorldAnimation
         int cardinalFirst = (Mathf.FloorToInt(cardinal) & 3) * 2;
         int cardinalSecond = (cardinalFirst + 2) & 7;
 
-        // Network body yaw already rotates the gameplay root by the actual
-        // presented angle. The imported turn clips each add a fixed 45-degree
-        // skeleton rotation. Playing one for a 10-degree update makes the
-        // remote body overshoot and then snap back to its authoritative yaw.
-        // Keep the idle/locomotion base aligned with the presented root yaw.
-        if (airborne && !wasAirborne)
+        // A downhill contact miss can last one movement tick or one buffered
+        // LAN snapshot. Keep the walking pose through that short descending
+        // gap. A real upward jump and an initially airborne spawn show at once.
+        descendingAirborneSeconds = airborne
+            ? descendingAirborneSeconds + dt : 0f;
+        bool poseAirborne = airborne && (!hasEvaluatedPose || wasAirborne ||
+            worldVelocity.y > 0.8f || descendingAirborneSeconds >= 0.1f);
+        hasEvaluatedPose = true;
+
+        // The gameplay root owns body yaw. Only the loop turn clips may add
+        // footwork; the fixed 45-degree clips rotate the skeleton as well.
+        if (poseAirborne && !wasAirborne)
         {
             airborneSeconds = 0f;
             jumpedAtTakeoff = worldVelocity.y > 0.8f;
             landingSeconds = 0f;
         }
-        if (!airborne && wasAirborne)
+        if (!poseAirborne && wasAirborne)
         {
             landingSeconds = 0.12f;
             for (int i = 0; i < bones.Length; i++)
@@ -306,8 +419,9 @@ public sealed class Cs2WorldAnimation
                 landingScales[i] = bones[i].localScale;
             }
         }
-        if (airborne) airborneSeconds += dt;
-        wasAirborne = airborne;
+        if (poseAirborne) airborneSeconds += dt;
+        wasAirborne = poseAirborne;
+        UpdateTurnState(aimYaw, targetSpeed, poseAirborne, dt);
 
         float cycleMeters = Mathf.Lerp(2.3f, 1.7f, stance);
         if (targetSpeed > 0.08f)
@@ -316,26 +430,41 @@ public sealed class Cs2WorldAnimation
 
         totalWeight = 0f;
         BaseClipName = null;
-        if (airborne && (jump[cardinalFirst] != null ||
+        if (poseAirborne && (jump[cardinalFirst] != null ||
             inair[cardinalFirst] != null))
         {
-            AnimationClip[] takeoff = crouched && crouchJump[cardinalFirst] != null
+            bool crouchTakeoff = crouched && crouchJump[cardinalFirst] != null;
+            bool crouchFloating = crouched && crouchInair[cardinalFirst] != null;
+            AnimationClip[] takeoff = crouchTakeoff
                 ? crouchJump : jump;
-            AnimationClip[] floating = crouched && crouchInair[cardinalFirst] != null
+            AnimationClip[] floating = crouchFloating
                 ? crouchInair : inair;
+            AnimationClip takeoffStand = crouchTakeoff
+                ? crouchJumpStand : jumpStand;
+            AnimationClip floatingStand = crouchFloating
+                ? crouchInairStand : inairStand;
             AnimationClip takeoffReference = takeoff[cardinalFirst];
             bool takingOff = jumpedAtTakeoff && takeoffReference != null &&
                 airborneSeconds < takeoffReference.length;
             AnimationClip[] airClips = takingOff ? takeoff : floating;
-            if (airClips[cardinalFirst] == null) airClips = inair;
+            AnimationClip standClip = takingOff ? takeoffStand : floatingStand;
+            if (airClips[cardinalFirst] == null)
+            {
+                airClips = inair;
+                standClip = inairStand;
+            }
             // The official airborne bank uses cardinal directions, while
             // grounded locomotion has eight samples. Blend adjacent cardinals.
             float airTime = takingOff ? airborneSeconds :
                 Mathf.Max(0f, airborneSeconds -
                     (jumpedAtTakeoff && takeoffReference != null
                         ? takeoffReference.length : 0f));
+            float standWeight = standClip != null
+                ? 1f - Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(0.08f, 0.55f, targetSpeed)) : 0f;
+            AddSample(standClip, standWeight, airTime);
             AddDirectionalSeconds(airClips, cardinalFirst, cardinalSecond,
-                cardinal - Mathf.Floor(cardinal), 1f, airTime);
+                cardinal - Mathf.Floor(cardinal), 1f - standWeight, airTime);
         }
         else
         {
@@ -344,19 +473,29 @@ public sealed class Cs2WorldAnimation
             float running = Mathf.SmoothStep(0f, 1f,
                 Mathf.InverseLerp(2.15f, 3.35f, presentedSpeed));
             float standing = 1f - stance;
-            AddSample(idle, standing * (1f - moving), 0f);
+            float idleWeight = 1f - moving;
+            float turnWeight = Mathf.Clamp01(activeTurn.Weight + fadingTurn.Weight);
+            AddSample(idle, standing * idleWeight * (1f - turnWeight),
+                AnimateIdle ? LoopTime(idle, idleSeconds) : 0f);
             AddDirectional(walk, first, second, directionBlend,
                 standing * moving * (1f - running), phase);
             AddDirectional(run, first, second, directionBlend,
                 standing * moving * running, phase);
-            AddSample(crouchIdle ?? idle, stance * (1f - moving), 0f);
+            AnimationClip crouchedIdle = crouchIdle ?? idle;
+            AddSample(crouchedIdle, stance * idleWeight * (1f - turnWeight),
+                AnimateIdle ? LoopTime(crouchedIdle, idleSeconds) : 0f);
             AddDirectional(crouch, first, second, directionBlend,
                 stance * moving, phase);
+            AddTurnSamples(fadingTurn, standing * idleWeight,
+                stance * idleWeight);
+            AddTurnSamples(activeTurn, standing * idleWeight,
+                stance * idleWeight);
         }
         if (totalWeight == 0f)
-            AddSample(idle, 1f, 0f);
+            AddSample(idle, 1f,
+                AnimateIdle ? LoopTime(idle, idleSeconds) : 0f);
         ApplyBlendedPose();
-        if (!airborne && landingSeconds > 0f)
+        if (!poseAirborne && landingSeconds > 0f)
         {
             landingSeconds = Mathf.Max(0f, landingSeconds - dt);
             float blend = 1f - landingSeconds / 0.12f;
@@ -370,16 +509,136 @@ public sealed class Cs2WorldAnimation
                     bones[i].localScale, blend);
             }
         }
-        WeaponHoldWeight = hold != null ? 1f - stance : 0f;
-        ApplyUpperOverlay(hold, 0f, WeaponHoldWeight);
+        WeaponHoldWeight = hold != null
+            ? (crouchHold != null ? 1f - stance : 1f) : 0f;
+        ApplyUpperOverlay(hold,
+            AnimateIdle ? LoopTime(hold, idleSeconds) : 0f, WeaponHoldWeight);
         if (crouchHold != null)
         {
-            ApplyUpperOverlay(crouchHold, 0f, stance);
+            ApplyUpperOverlay(crouchHold,
+                AnimateIdle ? LoopTime(crouchHold, idleSeconds) : 0f, stance);
             WeaponHoldWeight += stance;
         }
         ApplyAction(action, actionElapsed);
         ApplyApproximateAim(aimYaw, aimPitch);
         ApplyFireRecoil(action, actionElapsed);
+        if (AnimateIdle && !poseAirborne && action == Cs2WorldAction.None)
+            ApplyIdleBreathing();
+    }
+
+    private static float LoopTime(AnimationClip clip, float seconds)
+    {
+        return clip != null && clip.length > 0.01f
+            ? Mathf.Repeat(seconds, clip.length) : 0f;
+    }
+
+    private void ClearTurnState()
+    {
+        hasBodyYaw = false;
+        previousBodyYaw = 0f;
+        activeTurn = default(TurnPose);
+        fadingTurn = default(TurnPose);
+    }
+
+    private void UpdateTurnState(float aimYaw, float targetSpeed,
+        bool airborne, float dt)
+    {
+        if (root.parent == null) return;
+        float bodyYaw = root.parent.eulerAngles.y;
+        if (!hasBodyYaw)
+        {
+            previousBodyYaw = bodyYaw;
+            hasBodyYaw = true;
+            return;
+        }
+        // An immediate muzzle refresh evaluates with zero elapsed time. Leave
+        // the prior yaw in place so the normal frame can animate that turn.
+        if (dt <= 0f) return;
+        float yawChange = Mathf.DeltaAngle(previousBodyYaw, bodyYaw);
+        previousBodyYaw = bodyYaw;
+        float degrees = Mathf.Abs(yawChange);
+        float angularSpeed = degrees / dt;
+        bool turning = !airborne && landingSeconds <= 0f &&
+            targetSpeed < 0.35f && presentedSpeed < 0.45f &&
+            degrees > 0.05f && degrees <= 1200f * dt + 2f &&
+            angularSpeed >= 15f;
+        if (turning)
+        {
+            int direction = yawChange > 0f ? 1 : -1;
+            if (activeTurn.Standing == null ||
+                activeTurn.Direction != direction ||
+                activeTurn.Weight <= 0.0001f)
+            {
+                // Estimate the turn size from the current yaw rate and the
+                // remaining aim gap, then keep that loop bank for this turn.
+                float expectedDegrees = Mathf.Max(
+                    angularSpeed * 0.4f,
+                    Mathf.Abs(Mathf.DeltaAngle(bodyYaw, aimYaw)));
+                StartTurn(direction, expectedDegrees >= 120f ? 180f : 90f);
+            }
+            if (activeTurn.Standing != null)
+            {
+                activeTurn.Phase = Mathf.Repeat(activeTurn.Phase +
+                    degrees / activeTurn.Degrees, 1f);
+                float targetWeight = Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(15f, 60f, angularSpeed));
+                activeTurn.Weight = Mathf.MoveTowards(activeTurn.Weight,
+                    targetWeight, dt * 9f);
+            }
+        }
+        else
+            activeTurn.Weight = Mathf.MoveTowards(activeTurn.Weight,
+                0f, dt * 7f);
+        fadingTurn.Weight = Mathf.MoveTowards(fadingTurn.Weight,
+            0f, dt * 12f);
+    }
+
+    private void StartTurn(int direction, float degrees)
+    {
+        if (activeTurn.Weight > 0.0001f) fadingTurn = activeTurn;
+        activeTurn = default(TurnPose);
+        activeTurn.Direction = direction;
+        activeTurn.Degrees = degrees;
+        if (direction > 0)
+        {
+            activeTurn.Standing = degrees >= 180f ? turnRight180 : turnRight90;
+            activeTurn.Crouched = degrees >= 180f
+                ? crouchTurnRight180 : crouchTurnRight90;
+        }
+        else
+        {
+            activeTurn.Standing = degrees >= 180f ? turnLeft180 : turnLeft90;
+            activeTurn.Crouched = degrees >= 180f
+                ? crouchTurnLeft180 : crouchTurnLeft90;
+        }
+    }
+
+    private void AddTurnSamples(TurnPose turn, float standingWeight,
+        float crouchedWeight)
+    {
+        if (turn.Weight <= 0.0001f) return;
+        if (turn.Standing != null)
+            AddSample(turn.Standing, standingWeight * turn.Weight,
+                turn.Phase * turn.Standing.length);
+        AnimationClip crouchedClip = turn.Crouched ?? turn.Standing;
+        if (crouchedClip != null)
+            AddSample(crouchedClip, crouchedWeight * turn.Weight,
+                turn.Phase * crouchedClip.length);
+    }
+
+    private void ApplyIdleBreathing()
+    {
+        if (spine3 == null || weaponPivot == null) return;
+        float stillness = 1f - Mathf.SmoothStep(0f, 1f,
+            Mathf.InverseLerp(0.05f, 0.45f, presentedSpeed));
+        if (stillness <= 0f) return;
+        float degrees = Mathf.Sin(idleSeconds * 2.3f) * 1.4f * stillness;
+        Vector3 right = root.parent != null ? root.parent.right : Vector3.right;
+        Quaternion breath = Quaternion.AngleAxis(degrees, right);
+        Vector3 pivot = spine3.position;
+        spine3.rotation = breath * spine3.rotation;
+        weaponPivot.position = pivot + breath * (weaponPivot.position - pivot);
+        weaponPivot.rotation = breath * weaponPivot.rotation;
     }
 
     private void AddDirectional(AnimationClip[] bank, int first, int second,
@@ -459,7 +718,7 @@ public sealed class Cs2WorldAnimation
 
     private void ApplyAction(Cs2WorldAction action, float elapsed)
     {
-        AnimationClip clip = ResolveAction(action);
+        AnimationClip clip = ActionClip(action);
         float duration = ActionDuration(action);
         ActionClipName = clip != null ? clipNames[clip] : null;
         ActionWeight = 0f;
@@ -513,7 +772,11 @@ public sealed class Cs2WorldAnimation
         // pose, although their weapon pivot is authored against the matching
         // standing or crouched idle pose. Carry it into the current gait pose.
         bool carryWeaponWithPelvis = pelvis != null && weaponPivot != null;
-        bool crouchedClip = clip == crouchHold || clip == crouchReload;
+        bool crouchedClip = clip == crouchHold || clip == crouchReload ||
+            clip == crouchEquip || clip == crouchGrenadePrime ||
+            clip == crouchGrenadeThrow ||
+            clip == crouchGrenadeThrowUnderhand ||
+            clip == crouchKnifeAttack || clip == crouchKnifeHeavyAttack;
         Vector3 referencePelvisPosition = root.TransformPoint(crouchedClip
             ? crouchReferencePelvisPosition : standingReferencePelvisPosition);
         Quaternion referencePelvisRotation = root.rotation * (crouchedClip
@@ -601,24 +864,76 @@ public sealed class Cs2WorldAnimation
         }
     }
 
+    private void ClearActionLock()
+    {
+        hasLockedAction = false;
+        lockedAction = Cs2WorldAction.None;
+        lockedActionClip = null;
+        lockedActionSequence = 0;
+        previousActionElapsed = 0f;
+    }
+
+    private void UpdateActionLock(Cs2WorldAction action, float elapsed,
+        uint actionSequence)
+    {
+        if (action == Cs2WorldAction.None || elapsed < 0f)
+        {
+            ClearActionLock();
+            return;
+        }
+        // Keep the standing/crouched clip chosen at action start so changing
+        // stance during a reload or throw cannot snap the hands. LAN actions
+        // may arrive partway through, so the sequence also identifies a new
+        // action even when its elapsed time did not move backward.
+        if (!hasLockedAction || lockedAction != action ||
+            lockedActionSequence != actionSequence ||
+            elapsed <= 0.0001f ||
+            elapsed + 0.0001f < previousActionElapsed)
+        {
+            lockedAction = action;
+            lockedActionClip = ResolveAction(action);
+            lockedActionSequence = actionSequence;
+            hasLockedAction = true;
+        }
+        previousActionElapsed = elapsed;
+    }
+
+    private AnimationClip ActionClip(Cs2WorldAction action)
+    {
+        return hasLockedAction && lockedAction == action
+            ? lockedActionClip : ResolveAction(action);
+    }
+
     private AnimationClip ResolveAction(Cs2WorldAction action)
+    {
+        return ResolveAction(action, crouchRequested || stance >= 0.5f);
+    }
+
+    private AnimationClip ResolveAction(Cs2WorldAction action, bool crouched)
     {
         switch (action)
         {
             case Cs2WorldAction.Fire: return fire;
             case Cs2WorldAction.Reload:
-                return stance >= 0.5f && crouchReload != null
+                return crouched && crouchReload != null
                     ? crouchReload : reload;
-            case Cs2WorldAction.Equip: return equip;
-            case Cs2WorldAction.GrenadePrime: return grenadePrime;
-            case Cs2WorldAction.GrenadeThrow: return grenadeThrow;
+            case Cs2WorldAction.Equip:
+                return crouched && crouchEquip != null ? crouchEquip : equip;
+            case Cs2WorldAction.GrenadePrime:
+                return crouched && crouchGrenadePrime != null
+                    ? crouchGrenadePrime : grenadePrime;
+            case Cs2WorldAction.GrenadeThrow:
+                return crouched && crouchGrenadeThrow != null
+                    ? crouchGrenadeThrow : grenadeThrow;
             case Cs2WorldAction.GrenadeThrowUnderhand:
-                return grenadeThrowUnderhand ?? grenadeThrow;
+                return crouched && crouchGrenadeThrowUnderhand != null
+                    ? crouchGrenadeThrowUnderhand
+                    : grenadeThrowUnderhand ?? grenadeThrow;
             case Cs2WorldAction.KnifeAttack:
-                return stance >= 0.5f && crouchKnifeAttack != null
+                return crouched && crouchKnifeAttack != null
                     ? crouchKnifeAttack : knifeAttack;
             case Cs2WorldAction.KnifeHeavyAttack:
-                return stance >= 0.5f && crouchKnifeHeavyAttack != null
+                return crouched && crouchKnifeHeavyAttack != null
                     ? crouchKnifeHeavyAttack : knifeHeavyAttack;
             default: return null;
         }

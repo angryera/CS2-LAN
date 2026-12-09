@@ -109,11 +109,22 @@ project's arena. Image sources are recorded in
 | 4 / 5 | Equip grenades / Zeus x27 when owned |
 | 6 / 7 / 8 / 9 / 0 | Equip owned HE / flash / smoke / decoy / Molotov or incendiary grenade |
 | Q | Switch to the previously equipped weapon |
+| G | Drop the equipped weapon, grenade, or Zeus (knife stays equipped) |
+| E | Pick up or swap a nearby dropped weapon |
 | Mouse wheel | Cycle owned weapons and grenades |
 | Left click | Fire or swing; hold to prime a grenade, release for a full throw |
 | Right click | Aim or scope, swing the knife, or prime an underhand grenade; use both buttons for a medium throw |
 | R | Reload the equipped gun; an empty automatic gun also reloads while fire is held |
 | Esc → bot counts | Adjust allied and opposing bots; starts a new round |
+
+Living players have labels above their heads. Teammates show their name,
+health percentage, equipped weapon, and carried grenades; opponents show only their name when
+visible. Teammate labels remain visible through cover, while opponent labels
+require a clear line of sight. LAN clients receive teammate grenade inventories
+in the host snapshot, so all players in a LAN session need the same build. Labels
+follow the animated head and shrink with distance while keeping their lower edge
+attached to that position on screen. Zoomed views size labels by apparent
+distance, and sniper scope labels are restricted to the lens opening.
 
 The camera uses CS2's default 90-degree horizontal view at 4:3, equivalent to a
 73.74-degree vertical view in Unity and a 106.26-degree horizontal view at 16:9.
@@ -156,7 +167,12 @@ shotgun indicators use the same weapon data and appear for multi-pellet weapons.
 Follow Recoil projects the pre-random-spread shot direction through the camera;
 the camera already contains part of the weapon punch, so the remaining offset is
 shown without applying that camera punch twice. The normal crosshair hides under
-scope overlays, while spectating, dead, or in gameplay-blocking menus. The
+scope overlays and whenever an AWP, SSG 08, SCAR-20, or G3SG1 is equipped,
+including while unzoomed. Scoped sniper views use the original CS2 circular
+mask, lens dirt, and line blur textures from `panorama/images/hud/scope/` in
+`pak01_dir.vpk`. The sniper viewmodel optic faces use alpha-blended glass instead
+of the weapon atlas's nearly black surface, so the map remains visible through
+the lens with a subtle blue edge reflection. The
 visibility settings also control reloading, melee, utility, and no-clip flight
 sprinting. On-foot Shift is a walk modifier in this viewer.
 
@@ -272,6 +288,9 @@ clock expires; the next round respawns all players. The pause menu lets you set
 0–9 allies and 1–10 opponents. Navigation builds when a map loads and may delay
 the first round on large maps. Opponents begin at their own team spawn across the
 map and advance toward the player's side once the live round starts.
+On `$2000$`, the team spawn coordinates are defined in `Cs2BotSpawns.cs` as
+staggered positions on the clear floor at each end of the arena. Bots play
+looped idle pose motion and a small breathing motion while waiting to move.
 On death, each bot switches from animation to a jointed ragdoll built on the
 visible skeleton. Its body and dropped weapon settle against map collision,
 including ramps and stairs. A new animated model is created at respawn.
@@ -315,8 +334,7 @@ LAN rounds use a 20-second buy phase and a 115-second live phase;
 Counter-Terrorists win when live time expires. Bots are disabled during LAN
 play. Leaving the session returns to the offline bot match.
 
-This is the first playable LAN elimination mode. Dropped weapons are visual
-props and cannot be picked up yet. Bomb planting and defusing, melee damage,
+This is the first playable LAN elimination mode. Bomb planting and defusing, melee damage,
 spectator camera cycling, and full server-side movement simulation are not
 synchronized yet. There is no matchmaking,
 account login, relay, or internet server. Use the **same build on every PC** and

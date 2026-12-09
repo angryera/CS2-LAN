@@ -9,6 +9,125 @@ public static class Cs2PhysicsValidation
 {
     private const BindingFlags PrivateStatic = BindingFlags.NonPublic | BindingFlags.Static;
 
+    [MenuItem("Tools/CS2 Viewer/Validate Player Slopes")]
+    public static void ValidatePlayerSlopes()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        GameObject ramp = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        ramp.name = "Player slope validation ramp";
+        ramp.transform.localScale = new Vector3(4f, 0.2f, 8f);
+        ramp.transform.rotation = Quaternion.Euler(30f, 0f, 0f);
+
+        GameObject player = new GameObject("Player slope validation capsule");
+        CharacterController controller = player.AddComponent<CharacterController>();
+        controller.height = 72f * FirstPersonViewer.MetersPerSourceUnit;
+        controller.radius = 16f * FirstPersonViewer.MetersPerSourceUnit;
+        controller.center = Vector3.up * (controller.height * 0.5f);
+        controller.slopeLimit = Mathf.Acos(0.7f) * Mathf.Rad2Deg;
+        controller.stepOffset = 18f * FirstPersonViewer.MetersPerSourceUnit;
+        Physics.SyncTransforms();
+
+        RaycastHit start;
+        if (!Physics.Raycast(new Vector3(0f, 3f, -1.5f), Vector3.down,
+                out start, 6f, Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore))
+            throw new InvalidOperationException("Slope validation ramp was not found.");
+        player.transform.position = start.point + Vector3.up * 0.5f;
+        Physics.SyncTransforms();
+        if ((controller.Move(Vector3.down * 0.7f) & CollisionFlags.Below) == 0)
+            throw new InvalidOperationException("Player did not land on the validation ramp.");
+        float startZ = player.transform.position.z;
+
+        const float horizontalStep = 0.08f;
+        int snappedSteps = 0;
+        for (int i = 0; i < 24; i++)
+        {
+            CollisionFlags flags = controller.Move(Vector3.forward * horizontalStep +
+                Vector3.down * (0.1f * FirstPersonViewer.MetersPerSourceUnit));
+            bool grounded = (flags & CollisionFlags.Below) != 0;
+            if (!grounded)
+            {
+                grounded = Cs2Grounding.TrySnapToGround(controller,
+                    horizontalStep, Vector3.forward);
+                if (grounded) snappedSteps++;
+            }
+            if (!grounded)
+            {
+                RaycastHit floor;
+                bool found = Physics.Raycast(player.transform.position + Vector3.up * 0.05f,
+                    Vector3.down, out floor, 1f, Physics.DefaultRaycastLayers,
+                    QueryTriggerInteraction.Ignore);
+                throw new InvalidOperationException("Player lost the downhill ramp at step " +
+                    i + ": flags=" + flags + ", position=" + player.transform.position +
+                    ", floor=" + found + ", distance=" + floor.distance +
+                    ", normal=" + floor.normal + ".");
+            }
+        }
+        if (snappedSteps == 0)
+            throw new InvalidOperationException("The downhill ramp did not exercise ground snap.");
+        if (player.transform.position.z < startZ + 1.7f)
+            throw new InvalidOperationException("Player did not travel down the ramp.");
+
+        for (int i = 0; i < 24; i++)
+        {
+            CollisionFlags flags = controller.Move(Vector3.back * horizontalStep +
+                Vector3.down * (0.1f * FirstPersonViewer.MetersPerSourceUnit));
+            if ((flags & CollisionFlags.Below) == 0 &&
+                !Cs2Grounding.TrySnapToGround(controller,
+                    horizontalStep, Vector3.back))
+                throw new InvalidOperationException("Player lost the uphill ramp at step " + i + ".");
+        }
+        if (player.transform.position.z > startZ + 0.2f)
+            throw new InvalidOperationException("Player did not travel back up the ramp.");
+
+        UnityEngine.Object.DestroyImmediate(player);
+        UnityEngine.Object.DestroyImmediate(ramp);
+        ValidateGroundSnapFootprint();
+        Debug.Log("CS2 Viewer: player slope validation passed; snapped " +
+            snappedSteps + " downhill steps and climbed 24 uphill steps.");
+    }
+
+    private static void ValidateGroundSnapFootprint()
+    {
+        // A narrow seam can leave the pivot ray over empty space even though
+        // the capsule still has walkable ground beneath its footprint.
+        GameObject left = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        GameObject right = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        left.transform.position = new Vector3(-0.55f, -0.1f, 0f);
+        right.transform.position = new Vector3(0.55f, -0.1f, 0f);
+        left.transform.localScale = right.transform.localScale =
+            new Vector3(1f, 0.2f, 2f);
+
+        GameObject player = new GameObject("Ground snap footprint capsule");
+        CharacterController controller = player.AddComponent<CharacterController>();
+        controller.height = 72f * FirstPersonViewer.MetersPerSourceUnit;
+        controller.radius = 16f * FirstPersonViewer.MetersPerSourceUnit;
+        controller.center = Vector3.up * (controller.height * 0.5f);
+        controller.slopeLimit = Mathf.Acos(0.7f) * Mathf.Rad2Deg;
+        controller.stepOffset = 18f * FirstPersonViewer.MetersPerSourceUnit;
+        player.transform.position = Vector3.up * 0.12f;
+        Physics.SyncTransforms();
+
+        RaycastHit centerHit;
+        if (Physics.Raycast(player.transform.position + Vector3.up * 0.05f,
+                Vector3.down, out centerHit, 0.5f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            throw new InvalidOperationException("Ground snap seam did not leave the center ray clear.");
+        if (!Cs2Grounding.TrySnapToGround(controller, 0.08f, Vector3.right))
+            throw new InvalidOperationException("Ground snap missed walkable ground beside a narrow seam.");
+
+        // The extra search depth for capsule clearance must not pull a player
+        // down to a flat platform when the actual gap exceeds the step drop.
+        player.transform.position = Vector3.up * 0.2f;
+        Physics.SyncTransforms();
+        if (Cs2Grounding.TrySnapToGround(controller, 0.02f, Vector3.right))
+            throw new InvalidOperationException("Ground snap crossed an excessive flat-surface drop.");
+
+        UnityEngine.Object.DestroyImmediate(player);
+        UnityEngine.Object.DestroyImmediate(left);
+        UnityEngine.Object.DestroyImmediate(right);
+    }
+
     [MenuItem("Tools/CS2 Viewer/Validate Physics")]
     public static void Run()
     {

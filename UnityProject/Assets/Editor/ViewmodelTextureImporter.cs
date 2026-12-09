@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using Newtonsoft.Json.Linq;
 
 /// <summary>
 /// Applies the glTF color-space roles to the external CS2 viewmodel images.
@@ -20,39 +21,6 @@ public sealed class ViewmodelTextureImporter : AssetPostprocessor
         Color = 1,
         LinearData = 2,
         Normal = 4,
-    }
-
-    [Serializable]
-    private sealed class GltfDocument
-    {
-        public GltfImage[] images;
-        public GltfTexture[] textures;
-        public GltfMaterial[] materials;
-    }
-
-    [Serializable]
-    private sealed class GltfImage { public string uri; }
-
-    [Serializable]
-    private sealed class GltfTexture { public int source; }
-
-    [Serializable]
-    private sealed class GltfTextureInfo { public int index; }
-
-    [Serializable]
-    private sealed class GltfPbr
-    {
-        public GltfTextureInfo baseColorTexture;
-        public GltfTextureInfo metallicRoughnessTexture;
-    }
-
-    [Serializable]
-    private sealed class GltfMaterial
-    {
-        public GltfPbr pbrMetallicRoughness;
-        public GltfTextureInfo normalTexture;
-        public GltfTextureInfo occlusionTexture;
-        public GltfTextureInfo emissiveTexture;
     }
 
     private sealed class RoleCache
@@ -123,35 +91,35 @@ public sealed class ViewmodelTextureImporter : AssetPostprocessor
     private static Dictionary<string, TextureRole> ReadRoles(string gltfPath)
     {
         var roles = new Dictionary<string, TextureRole>(StringComparer.OrdinalIgnoreCase);
-        GltfDocument gltf = JsonUtility.FromJson<GltfDocument>(File.ReadAllText(gltfPath));
-        if (gltf == null || gltf.materials == null ||
-            gltf.textures == null || gltf.images == null)
+        JObject gltf = JObject.Parse(File.ReadAllText(gltfPath));
+        JArray materials = gltf["materials"] as JArray;
+        JArray textures = gltf["textures"] as JArray;
+        JArray images = gltf["images"] as JArray;
+        if (materials == null || textures == null || images == null)
             return roles;
 
-        foreach (GltfMaterial material in gltf.materials)
+        foreach (JToken material in materials)
         {
             if (material == null) continue;
-            if (material.pbrMetallicRoughness != null)
-            {
-                Mark(material.pbrMetallicRoughness.baseColorTexture, TextureRole.Color);
-                Mark(material.pbrMetallicRoughness.metallicRoughnessTexture,
-                    TextureRole.LinearData);
-            }
-            Mark(material.normalTexture, TextureRole.Normal);
-            Mark(material.occlusionTexture, TextureRole.LinearData);
-            Mark(material.emissiveTexture, TextureRole.Color);
+            JToken pbr = material["pbrMetallicRoughness"];
+            Mark(pbr?["baseColorTexture"], TextureRole.Color);
+            Mark(pbr?["metallicRoughnessTexture"], TextureRole.LinearData);
+            Mark(material["normalTexture"], TextureRole.Normal);
+            Mark(material["occlusionTexture"], TextureRole.LinearData);
+            Mark(material["emissiveTexture"], TextureRole.Color);
         }
         return roles;
 
-        void Mark(GltfTextureInfo reference, TextureRole role)
+        void Mark(JToken reference, TextureRole role)
         {
-            if (reference == null || reference.index < 0 ||
-                reference.index >= gltf.textures.Length)
+            int? textureIndex = reference?["index"]?.Value<int>();
+            if (!textureIndex.HasValue || textureIndex.Value < 0 ||
+                textureIndex.Value >= textures.Count)
                 return;
-            int imageIndex = gltf.textures[reference.index].source;
-            if (imageIndex < 0 || imageIndex >= gltf.images.Length)
+            int? imageIndex = textures[textureIndex.Value]?["source"]?.Value<int>();
+            if (!imageIndex.HasValue || imageIndex.Value < 0 || imageIndex.Value >= images.Count)
                 return;
-            string uri = gltf.images[imageIndex].uri;
+            string uri = images[imageIndex.Value]?["uri"]?.Value<string>();
             if (string.IsNullOrEmpty(uri) || uri.StartsWith("data:", StringComparison.Ordinal))
                 return;
             string imagePath = Path.GetFullPath(Path.Combine(
@@ -166,15 +134,54 @@ public sealed class ViewmodelTextureImporter : AssetPostprocessor
     public static void ReimportAllViewmodelTextures()
     {
         int count = 0;
-        foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ViewmodelRoot.TrimEnd('/') }))
+        foreach (string path in GetAllViewmodelPngPaths())
         {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (!path.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
-                GetRole(path) == TextureRole.None)
+            if (GetRole(path) == TextureRole.None)
                 continue;
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
             count++;
         }
         Debug.Log("CS2 Viewer: Reimported " + count + " viewmodel textures with glTF color-space roles.");
+    }
+
+    [MenuItem("Tools/CS2 Viewer/Repair Viewmodel Texture Roles")]
+    public static void RepairIncorrectViewmodelTextures()
+    {
+        int checkedCount = 0;
+        int repairedCount = 0;
+        foreach (string path in GetAllViewmodelPngPaths())
+        {
+            TextureRole role = GetRole(path);
+            if (role == TextureRole.None) continue;
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new InvalidOperationException("Missing texture importer: " + path);
+            checkedCount++;
+            if (HasCorrectSettings(importer, role)) continue;
+            AssetDatabase.ImportAsset(path,
+                ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+            importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null || !HasCorrectSettings(importer, role))
+                throw new InvalidOperationException("Could not repair viewmodel texture role: " + path);
+            repairedCount++;
+            Debug.Log("CS2 Viewer: Repaired " + path + " as " + role);
+        }
+        Debug.Log("CS2 Viewer: Checked " + checkedCount +
+            " viewmodel textures; repaired " + repairedCount + " incorrect import roles.");
+    }
+
+    private static bool HasCorrectSettings(TextureImporter importer, TextureRole role)
+    {
+        if ((role & TextureRole.Normal) != 0)
+            return importer.textureType == TextureImporterType.NormalMap &&
+                !importer.sRGBTexture;
+        return importer.textureType == TextureImporterType.Default &&
+            importer.sRGBTexture == ((role & TextureRole.LinearData) == 0);
+    }
+
+    private static IEnumerable<string> GetAllViewmodelPngPaths()
+    {
+        string root = Path.Combine(Application.dataPath, "Resources", "Viewmodels");
+        foreach (string file in Directory.GetFiles(root, "*.png", SearchOption.AllDirectories))
+            yield return "Assets" + file.Substring(Application.dataPath.Length).Replace('\\', '/');
     }
 }

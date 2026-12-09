@@ -170,7 +170,9 @@ public sealed class Cs2MainMenu : MonoBehaviour
     private void SelectMap(string scene)
     {
         if (IsBusy || (CurrentView != View.PlayMaps && CurrentView != View.HostMaps)) return;
-        if (!Cs2SceneFlow.IsPlayableMap(scene))
+        if (!Cs2SceneFlow.IsPlayableMap(scene) &&
+            !(CurrentView == View.PlayMaps && scene == Cs2SceneFlow.TrainingScene &&
+              Application.CanStreamedLevelBeLoaded(scene)))
         {
             ShowLoadError("This map is not included in this build.");
             return;
@@ -303,7 +305,11 @@ public sealed class Cs2MainMenu : MonoBehaviour
     {
         CurrentView = view;
         if (HomeView != null) HomeView.SetActive(view == View.Home);
-        if (mapSelector != null) mapSelector.SetOpen(view == View.PlayMaps || view == View.HostMaps);
+        if (mapSelector != null)
+        {
+            mapSelector.IncludeTraining = view != View.HostMaps;
+            mapSelector.SetOpen(view == View.PlayMaps || view == View.HostMaps);
+        }
         if (settingsMenu != null) settingsMenu.SetOpen(view == View.Options);
         bool showServer = view == View.Host || view == View.Join;
         bool showLoading = view == View.Loading || view == View.Error;
